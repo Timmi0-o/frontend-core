@@ -13,6 +13,17 @@
 	margin-inline: auto !important;
 }
 
+/*
+ * В тёмной теме Sonner красит кнопку закрытия в --normal-bg вне слоя.
+ * Переменные читает его же правило, поэтому прозрачный фон из toast.css до него не доходит.
+ */
+[data-sonner-toaster] [data-sonner-toast] [data-close-button] {
+	--normal-bg: transparent;
+	--normal-border: transparent;
+	--normal-bg-hover: var(--surface-hover);
+	--normal-border-hover: transparent;
+}
+
 /* Смена текста: useToastWidthTransition ставит data-resizing и ведёт ширину от старой к новой. */
 [data-sonner-toaster] [data-sonner-toast][data-resizing]:not([data-swiping='true']) {
 	overflow: clip;
