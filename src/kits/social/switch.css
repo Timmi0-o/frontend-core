@@ -7,6 +7,7 @@
 		var(--switch-height) - var(--switch-inset) * 2 - var(--switch-border-width) * 2
 	);
 	--switch-thumb-width: calc(var(--switch-thumb-height) * 1.32);
+	--switch-thumb-press-stretch: 0.25rem;
 	position: relative;
 	display: inline-block;
 	box-sizing: border-box;
@@ -74,25 +75,38 @@
 	border-radius: 9999px;
 	background: #fff;
 	box-shadow: var(--switch-thumb-shadow);
-	transform: scale(1);
-	transform-origin: center;
 	transition:
 		left var(--motion-duration-base) var(--motion-easing-control),
 		top var(--motion-duration-base) var(--motion-easing-control),
 		width var(--motion-duration-base) var(--motion-easing-control),
 		height var(--motion-duration-base) var(--motion-easing-control),
-		transform var(--motion-duration-fast) var(--motion-easing-control),
 		background-color var(--motion-duration-fast) var(--motion-easing-control),
-		box-shadow var(--motion-duration-fast) var(--motion-easing-control);
+		box-shadow var(--motion-duration-base) var(--motion-easing-control);
 }
 
+/*
+ * Нажатие: thumb растягивается к центру трека, без scale. Scale обрезался overflow трека
+ * и шёл быстрее сдвига — отсюда рывок.
+ */
 [data-ui-kit='social']
 	[data-slot='switch']:not([data-variant='unstyled']):active:not([data-disabled])
 	[data-slot='switch-thumb']:not([data-variant='unstyled']) {
-	transform: scale(1.12);
+	width: calc(var(--switch-thumb-width) + var(--switch-thumb-press-stretch));
 	box-shadow:
 		0 1px 2px rgb(0 0 0 / 0.1),
 		0 2px 6px rgb(0 0 0 / 0.12);
+}
+
+[data-ui-kit='social']
+	[data-slot='switch'][data-checked]:not([data-variant='unstyled']):active:not([data-disabled])
+	[data-slot='switch-thumb']:not([data-variant='unstyled']) {
+	width: calc(
+		var(--switch-thumb-width) + var(--switch-border-width) * 2 + var(--switch-thumb-press-stretch)
+	);
+	left: calc(
+		100% - var(--switch-inset) - var(--switch-thumb-width) - var(--switch-border-width) -
+			var(--switch-thumb-press-stretch)
+	);
 }
 
 /*

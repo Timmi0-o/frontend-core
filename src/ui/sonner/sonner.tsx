@@ -6,6 +6,8 @@ import { Toaster as SonnerToaster } from 'sonner'
 import type { TSlotVariant } from '@/core/slot-variant'
 import { useInheritedUiKit } from '@/core/use-inherited-ui-kit'
 
+import { useToastWidthTransition } from './use-toast-width-transition'
+
 export interface IToasterProps {
 	id?: string
 	theme?: 'light' | 'dark'
@@ -32,7 +34,7 @@ const TOASTER_WIDTH_STYLE = {
  * ```tsx
  * import { Toaster, toast } from '@timmi0-o/frontend-core/ui-kit'
  *
- * <Toaster position="bottom-right" />
+ * <Toaster />
  * toast.success('Сохранено')
  * ```
  */
@@ -40,10 +42,12 @@ export const Toaster = ({
 	id,
 	theme = 'light',
 	variant = 'default',
-	position = 'bottom-right',
+	position = 'top-center',
 }: IToasterProps): ReactElement => {
 	const { hostRef, uiKit } = useInheritedUiKit()
 	const toasterRef = useRef<HTMLElement | null>(null)
+
+	useToastWidthTransition(toasterRef)
 
 	useLayoutEffect(() => {
 		if (!toasterRef.current) {
@@ -67,7 +71,7 @@ export const Toaster = ({
 				id={id}
 				theme={theme}
 				position={position}
-				closeButton={false}
+				closeButton
 				gap={8}
 				visibleToasts={3}
 				swipeDirections={[...TOAST_SWIPE_DIRECTIONS]}

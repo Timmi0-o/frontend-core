@@ -100,7 +100,20 @@ interface IKitColumnProps {
 }
 
 /** Число `DemoSection` в колонке. Нужно subgrid, чтобы ряды китов совпадали по высоте. */
-export const KIT_CATALOG_SECTION_COUNT = 34
+export const KIT_CATALOG_SECTION_COUNT = 36
+
+/** Имитация запроса для `toast.promise`: через `ms` резолвится или падает. */
+const waitDemoRequest = (ms: number, isSuccess: boolean): Promise<string> =>
+	new Promise((resolve, reject) => {
+		window.setTimeout(() => {
+			if (isSuccess) {
+				resolve('Ваучер №4821')
+				return
+			}
+
+			reject(new Error('Сервер не ответил'))
+		}, ms)
+	})
 
 /** Шапка колонки плюс секции каталога — сколько рядов занимает кит в общей сетке. */
 export const KIT_COLUMN_GRID_ROWS = 1 + KIT_CATALOG_SECTION_COUNT
@@ -869,40 +882,196 @@ export const KitColumn = ({ kitId, title, hint, uiKit }: IKitColumnProps): React
 					</div>
 				</DemoSection>
 
-				<DemoSection title="Tooltip + Toaster">
+				<DemoSection title="Tooltip">
+					<div className="kit-row">
+						<Tooltip>
+							<Tooltip.Trigger render={<Button variant="ghost" size="sm" />}>
+								Почему цена изменилась?
+							</Tooltip.Trigger>
+							<Tooltip.Content>
+								Цена обновляется после пересчёта доступности номера.
+							</Tooltip.Content>
+						</Tooltip>
+					</div>
+				</DemoSection>
+
+				<DemoSection title="Toaster">
 					<div className="kit-stack kit-stack--full">
+						<p className="kit-caption">Типы</p>
 						<div className="kit-row">
-							<Tooltip>
-								<Tooltip.Trigger render={<Button variant="ghost" size="sm" />}>
-									Почему цена изменилась?
-								</Tooltip.Trigger>
-								<Tooltip.Content>
-									Цена обновляется после пересчёта доступности номера.
-								</Tooltip.Content>
-							</Tooltip>
 							<Button
 								size="sm"
 								variant="outline"
-								onClick={() =>
-									toast.success('Бронь сохранена как черновик', {
-										toasterId: uiKit,
-									})
-								}
+								onClick={() => toast('Ссылка скопирована', { toasterId: uiKit })}
 							>
-								Показать success toast
+								default
+							</Button>
+							<Button
+								size="sm"
+								variant="outline"
+								onClick={() => toast.success('Бронь сохранена', { toasterId: uiKit })}
+							>
+								success
+							</Button>
+							<Button
+								size="sm"
+								variant="outline"
+								onClick={() => toast.info('Цена обновилась', { toasterId: uiKit })}
+							>
+								info
 							</Button>
 							<Button
 								size="sm"
 								variant="outline"
 								onClick={() =>
-									toast.error('Не удалось отправить ваучер', {
-										toasterId: uiKit,
-									})
+									toast.warning('Осталось 2 места', { toasterId: uiKit })
 								}
 							>
-								Показать error toast
+								warning
+							</Button>
+							<Button
+								size="sm"
+								variant="outline"
+								onClick={() =>
+									toast.error('Не удалось отправить ваучер', { toasterId: uiKit })
+								}
+							>
+								error
+							</Button>
+							<Button
+								size="sm"
+								variant="outline"
+								onClick={() =>
+									toast.loading('Отправляем ваучер…', { toasterId: uiKit, duration: 3000 })
+								}
+							>
+								loading
 							</Button>
 						</div>
+
+						<p className="kit-caption">Содержимое</p>
+						<div className="kit-row">
+							<Button
+								size="sm"
+								variant="outline"
+								onClick={() =>
+									toast.success('Оплата прошла', {
+										toasterId: uiKit,
+										description: 'Чек отправлен на user@example.com',
+									})
+								}
+							>
+								С описанием
+							</Button>
+							<Button
+								size="sm"
+								variant="outline"
+								onClick={() =>
+									toast('Запись отменена', {
+										toasterId: uiKit,
+										action: {
+											label: 'Вернуть',
+											onClick: () => toast.success('Запись восстановлена', { toasterId: uiKit }),
+										},
+									})
+								}
+							>
+								С действием
+							</Button>
+							<Button
+								size="sm"
+								variant="outline"
+								onClick={() =>
+									toast('Удалить черновик?', {
+										toasterId: uiKit,
+										description: 'Восстановить его будет нельзя.',
+										action: {
+											label: 'Удалить',
+											onClick: () => toast.success('Черновик удалён', { toasterId: uiKit }),
+										},
+										cancel: { label: 'Оставить', onClick: () => undefined },
+									})
+								}
+							>
+								Действие + отмена
+							</Button>
+							<Button
+								size="sm"
+								variant="outline"
+								onClick={() =>
+									toast.info(
+										'Расписание мастера изменилось: запись на пятницу перенесена на 12:30, клиент получит уведомление',
+										{ toasterId: uiKit },
+									)
+								}
+							>
+								Длинный текст
+							</Button>
+							<Button
+								size="sm"
+								variant="outline"
+								onClick={() =>
+									toast.warning('Нет соединения', {
+										toasterId: uiKit,
+										description: 'Висит, пока не смахнёте',
+										duration: Number.POSITIVE_INFINITY,
+									})
+								}
+							>
+								Без автозакрытия
+							</Button>
+						</div>
+
+						<p className="kit-caption">Промисы</p>
+						<div className="kit-row">
+							<Button
+								size="sm"
+								variant="outline"
+								onClick={() =>
+									toast.promise(waitDemoRequest(1800, true), {
+										toasterId: uiKit,
+										loading: 'Отправляем ваучер…',
+										success: (voucher) => `${voucher} отправлен`,
+										error: 'Не удалось отправить',
+									})
+								}
+							>
+								promise → success
+							</Button>
+							<Button
+								size="sm"
+								variant="outline"
+								onClick={() =>
+									toast.promise(waitDemoRequest(1800, false), {
+										toasterId: uiKit,
+										loading: 'Сохраняем расписание…',
+										success: 'Расписание сохранено',
+										error: (error: unknown) =>
+											error instanceof Error ? error.message : 'Ошибка',
+									})
+								}
+							>
+								promise → error
+							</Button>
+							<Button
+								size="sm"
+								variant="outline"
+								onClick={() => {
+									const toastId = toast.loading('Загружаем фото…', { toasterId: uiKit })
+
+									window.setTimeout(() => {
+										toast.success('Фото загружено', { id: toastId, toasterId: uiKit })
+									}, 1600)
+								}}
+							>
+								loading → update по id
+							</Button>
+							<Button size="sm" variant="ghost" onClick={() => toast.dismiss()}>
+								Закрыть все
+							</Button>
+						</div>
+
+						<p className="kit-caption">Свой текст</p>
 						<div className="kit-stack kit-stack--compact">
 							<Label htmlFor={`toast-title-${uiKit}`}>Заголовок</Label>
 							<Input

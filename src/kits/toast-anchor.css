@@ -13,6 +13,18 @@
 	margin-inline: auto !important;
 }
 
+/* Смена текста: useToastWidthTransition ставит data-resizing и ведёт ширину от старой к новой. */
+[data-sonner-toaster] [data-sonner-toast][data-resizing]:not([data-swiping='true']) {
+	overflow: clip;
+	transition:
+		transform 0.4s,
+		opacity 0.4s,
+		height 0.4s,
+		box-shadow 0.2s,
+		width var(--motion-duration-standard, 280ms)
+			var(--motion-easing-overlay-surface-expand, cubic-bezier(0.2, 0.9, 0.28, 1));
+}
+
 @media (max-width: 600px) {
 	[data-sonner-toaster] {
 		left: 0 !important;

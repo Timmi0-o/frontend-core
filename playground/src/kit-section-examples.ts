@@ -846,9 +846,28 @@ export const Example = () => {
 }
 `,
 
-	'tooltip-toaster': `import { useState } from 'react'
-import { Button, Input, Label, Textarea, Toaster, Tooltip } from '$KIT'
+	tooltip: `import { Button, Tooltip } from '$KIT'
+
+export const Example = () => {
+  return (
+    <Tooltip>
+      <Tooltip.Trigger render={<Button variant="ghost" size="sm" />}>
+        Почему цена изменилась?
+      </Tooltip.Trigger>
+      <Tooltip.Content>
+        Цена обновляется после пересчёта доступности номера.
+      </Tooltip.Content>
+    </Tooltip>
+  )
+}
+`,
+
+	toaster: `import { useState } from 'react'
+import { Button, Input, Label, Textarea, Toaster } from '$KIT'
 import { toast } from 'sonner'
+
+const sendVoucher = (): Promise<string> =>
+  new Promise((resolve) => setTimeout(() => resolve('Ваучер №4821'), 1800))
 
 export const Example = () => {
   const [toastTitle, setToastTitle] = useState('Настройки сохранены')
@@ -860,36 +879,80 @@ export const Example = () => {
       {/* Один Toaster на корень приложения; toasterId связывает toast с ним */}
       <Toaster id="app" />
 
-      <Tooltip>
-        <Tooltip.Trigger render={<Button variant="ghost" size="sm" />}>
-          Почему цена изменилась?
-        </Tooltip.Trigger>
-        <Tooltip.Content>
-          Цена обновляется после пересчёта доступности номера.
-        </Tooltip.Content>
-      </Tooltip>
+      {/* Типы: toast / success / info / warning / error / loading */}
+      <Button size="sm" variant="outline" onClick={() => toast('Ссылка скопирована', { toasterId: 'app' })}>
+        default
+      </Button>
+      <Button size="sm" variant="outline" onClick={() => toast.success('Бронь сохранена', { toasterId: 'app' })}>
+        success
+      </Button>
+      <Button size="sm" variant="outline" onClick={() => toast.info('Цена обновилась', { toasterId: 'app' })}>
+        info
+      </Button>
+      <Button size="sm" variant="outline" onClick={() => toast.warning('Осталось 2 места', { toasterId: 'app' })}>
+        warning
+      </Button>
+      <Button size="sm" variant="outline" onClick={() => toast.error('Не удалось отправить ваучер', { toasterId: 'app' })}>
+        error
+      </Button>
+      <Button size="sm" variant="outline" onClick={() => toast.loading('Отправляем ваучер…', { toasterId: 'app' })}>
+        loading
+      </Button>
 
+      {/* Описание, действие и отмена */}
       <Button
         size="sm"
         variant="outline"
         onClick={() =>
-          toast.success('Бронь сохранена как черновик', {
+          toast('Удалить черновик?', {
             toasterId: 'app',
+            description: 'Восстановить его будет нельзя.',
+            action: { label: 'Удалить', onClick: () => toast.success('Черновик удалён', { toasterId: 'app' }) },
+            cancel: { label: 'Оставить', onClick: () => undefined },
           })
         }
       >
-        Показать success toast
+        Действие + отмена
       </Button>
       <Button
         size="sm"
         variant="outline"
         onClick={() =>
-          toast.error('Не удалось отправить ваучер', {
+          toast.warning('Нет соединения', { toasterId: 'app', duration: Number.POSITIVE_INFINITY })
+        }
+      >
+        Без автозакрытия
+      </Button>
+
+      {/* Промис: loading → success / error */}
+      <Button
+        size="sm"
+        variant="outline"
+        onClick={() =>
+          toast.promise(sendVoucher(), {
             toasterId: 'app',
+            loading: 'Отправляем ваучер…',
+            success: (voucher) => \`\${voucher} отправлен\`,
+            error: 'Не удалось отправить',
           })
         }
       >
-        Показать error toast
+        promise
+      </Button>
+
+      {/* Обновить существующий тост по id */}
+      <Button
+        size="sm"
+        variant="outline"
+        onClick={() => {
+          const toastId = toast.loading('Загружаем фото…', { toasterId: 'app' })
+          setTimeout(() => toast.success('Фото загружено', { id: toastId, toasterId: 'app' }), 1600)
+        }}
+      >
+        loading → update по id
+      </Button>
+      <Button size="sm" variant="ghost" onClick={() => toast.dismiss()}>
+        Закрыть все
       </Button>
 
       <Label htmlFor="toast-title">Заголовок</Label>

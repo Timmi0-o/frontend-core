@@ -1,6 +1,6 @@
 {
 	"name": "@timmi0-o/frontend-core",
-	"version": "0.0.207",
+	"version": "0.0.208",
 	"description": "Shared frontend primitives: UI kits, hooks, abstract actions, utils",
 	"repository": {
 		"type": "git",
