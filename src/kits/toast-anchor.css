@@ -1,14 +1,16 @@
 /*
  * Sonner вставляет свои стили без @layer, поэтому они перекрывают toast.css из layer(components).
  * Эти правила остаются вне слоя и задают ширину по контенту и центр.
+ *
+ * Центр — через раскладку (left/right 0 + margin auto), не через transform:
+ * transform занят sonner под --y, свайп и улёт. С translateX(-50%) тост прыгал к краю на pointerdown.
  */
-[data-sonner-toaster] [data-sonner-toast]:not([data-swiping='true']) {
-	left: 50% !important;
-	right: auto !important;
+[data-sonner-toaster] [data-sonner-toast] {
+	left: 0 !important;
+	right: 0 !important;
 	width: max-content !important;
 	max-width: min(33rem, calc(100vw - 1.5rem)) !important;
-	margin: 0 !important;
-	transform: translateX(-50%) var(--y) !important;
+	margin-inline: auto !important;
 }
 
 @media (max-width: 600px) {
