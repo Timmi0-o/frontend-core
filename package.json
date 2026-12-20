@@ -59,7 +59,9 @@
 		"playground": "vite --config playground/vite.config.ts",
 		"prepublishOnly": "bun run build",
 		"publish:patch": "bun pm version patch --no-git-tag-version && bun publish",
-		"knip": "knip"
+		"knip": "knip",
+		"prepare": "husky",
+		"knip:check": "knip --include files,dependencies,devDependencies"
 	},
 	"dependencies": {
 		"clsx": "^2.1.1",
@@ -72,6 +74,7 @@
 		"@types/react-dom": "^19",
 		"@vitejs/plugin-react": "^5.0.0",
 		"framer-motion": "^13.1.1",
+		"husky": "^9.1.7",
 		"knip": "^6.57.0",
 		"next": "16.5.0",
 		"oxfmt": "^0.78.0",
