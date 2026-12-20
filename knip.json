@@ -1,0 +1,14 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "src/kits/{social,admin}/styles.css",
+    "playground/src/main.tsx"
+  ],
+  "project": [
+    "src/**/*.{ts,tsx}",
+    "playground/**/*.{ts,tsx}"
+  ],
+  "ignore": [
+    "dist/**"
+  ]
+}
