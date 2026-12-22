@@ -1,23 +1,24 @@
 [data-ui-kit='social'] {
-	--background: #edeef0;
-	--foreground: oklch(0.145 0 0);
-	--primary: oklch(0.205 0 0);
-	--primary-foreground: oklch(0.985 0 0);
-	--secondary: oklch(0.97 0 0);
-	--secondary-foreground: oklch(0.205 0 0);
-	--muted: oklch(0.97 0 0);
-	--muted-foreground: oklch(0.556 0 0);
-	--accent: oklch(0.97 0 0);
-	--accent-foreground: oklch(0.205 0 0);
-	--destructive: oklch(0.577 0.245 27.325);
-	--border: oklch(0.922 0 0);
-	--ring: oklch(0.45 0 0);
+	color-scheme: light;
+	--background: light-dark(#edeef0, #0c0d0f);
+	--foreground: light-dark(oklch(0.145 0 0), #e2e8f0);
+	--primary: light-dark(oklch(0.205 0 0), oklch(0.922 0 0));
+	--primary-foreground: light-dark(oklch(0.985 0 0), oklch(0.205 0 0));
+	--secondary: light-dark(oklch(0.97 0 0), oklch(0.269 0 0));
+	--secondary-foreground: light-dark(oklch(0.205 0 0), oklch(0.985 0 0));
+	--muted: light-dark(oklch(0.97 0 0), oklch(0.269 0 0));
+	--muted-foreground: light-dark(oklch(0.556 0 0), oklch(0.708 0 0));
+	--accent: light-dark(oklch(0.97 0 0), oklch(0.269 0 0));
+	--accent-foreground: light-dark(oklch(0.205 0 0), oklch(0.985 0 0));
+	--destructive: light-dark(oklch(0.577 0.245 27.325), oklch(0.704 0.191 22.216));
+	--border: light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%));
+	--ring: light-dark(oklch(0.45 0 0), oklch(0.78 0 0));
 	--radius: 0.75rem;
 	--radius-2xl: calc(var(--radius) * 1.8);
 
-	--text-primary: #1e293b;
-	--text-secondary: #64748b;
-	--text-muted: #94a3b8;
+	--text-primary: light-dark(#1e293b, #e2e8f0);
+	--text-secondary: light-dark(#64748b, #94a3b8);
+	--text-muted: light-dark(#94a3b8, #64748b);
 	--header: var(--text-primary);
 	--text: var(--text-secondary);
 	--text-contrast: var(--primary-foreground);
@@ -32,9 +33,9 @@
 	--light-gray: var(--text-muted);
 	--placeholder: var(--muted-foreground);
 
-	--glass-bg: rgb(255 255 255 / 0.94);
-	--glass-bg-strong: rgb(255 255 255 / 0.98);
-	--glass-border: rgb(60 60 67 / 0.08);
+	--glass-bg: light-dark(rgb(255 255 255 / 0.94), rgb(28 28 30 / 0.94));
+	--glass-bg-strong: light-dark(rgb(255 255 255 / 0.98), rgb(28 28 30 / 0.97));
+	--glass-border: light-dark(rgb(60 60 67 / 0.08), rgb(255 255 255 / 0.05));
 	--glass-sheen: inset 0 1px 0 rgb(24 24 27 / 0.1), inset 0 -1px 0 rgb(24 24 27 / 0.1);
 	--glass-shadow: var(--glass-sheen), 0 2px 6px rgb(0 0 0 / 0.035), 0 1px 2px rgb(0 0 0 / 0.025);
 	--glass-blur: 0px;
@@ -46,23 +47,26 @@
 	--menu-item-radius: 0.5rem;
 	--menu-padding: 0.25rem;
 	--menu-item-hover: color-mix(in srgb, var(--foreground) 12%, transparent);
-	--menu-section-fill: color-mix(in srgb, var(--foreground) 7%, var(--glass-bg-strong));
+	--menu-section-fill: light-dark(
+		color-mix(in srgb, var(--foreground) 7%, var(--glass-bg-strong)),
+		color-mix(in srgb, var(--foreground) 10%, var(--glass-bg-strong))
+	);
 	--menu-separator-block: 0.5rem;
 	--overlay-shadow:
 		var(--glass-sheen), 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 12px rgb(0 0 0 / 0.06),
 		0 8px 20px rgb(0 0 0 / 0.08);
-	--switch-track: rgb(228 228 231 / 0.8);
-	--switch-track-checked: var(--primary);
-	--surface-hover: rgb(24 24 27 / 0.04);
-	--surface-content-bg: rgb(255 255 255 / 1);
-	--surface-content-border: rgb(24 24 27 / 0.06);
+	--switch-track: light-dark(rgb(228 228 231 / 0.8), rgb(16 16 18 / 1));
+	--switch-track-checked: light-dark(var(--primary), rgb(250 250 250 / 0.94));
+	--surface-hover: light-dark(rgb(24 24 27 / 0.04), rgb(255 255 255 / 0.06));
+	--surface-content-bg: light-dark(rgb(255 255 255 / 1), rgb(28 28 30 / 1));
+	--surface-content-border: light-dark(rgb(24 24 27 / 0.06), rgb(255 255 255 / 0.1));
 	--surface-content-shadow:
 		var(--glass-sheen), 0 1px 2px rgb(0 0 0 / 0.04), 0 2px 6px rgb(0 0 0 / 0.04);
 	--surface-primary: var(--surface-content-bg);
 
 	--input-background: var(--glass-bg);
 	--input-background-hover: var(--glass-bg);
-	--input-border-strong: rgb(24 24 27 / 0.12);
+	--input-border-strong: light-dark(rgb(24 24 27 / 0.12), rgb(255 255 255 / 0.14));
 	--input-focus-ring: color-mix(in srgb, var(--ring) 50%, transparent);
 	--focus-ring: 0 0 0 3px var(--input-focus-ring);
 	--control-min-height: 44px;
@@ -87,10 +91,16 @@
 	--danger-soft-foreground: var(--destructive);
 	--danger-soft-hover: color-mix(in srgb, var(--destructive) 20%, transparent);
 	--success: #22c55e;
-	--success-foreground: #16a34a;
+	--success-foreground: light-dark(#16a34a, #86efac);
 	--status-danger-fg: var(--destructive);
-	--skeleton-base: color-mix(in srgb, var(--foreground) 6.5%, transparent);
-	--skeleton-highlight: color-mix(in srgb, var(--foreground) 14%, transparent);
+	--skeleton-base: light-dark(
+		color-mix(in srgb, var(--foreground) 6.5%, transparent),
+		color-mix(in srgb, var(--foreground) 8%, transparent)
+	);
+	--skeleton-highlight: light-dark(
+		color-mix(in srgb, var(--foreground) 14%, transparent),
+		color-mix(in srgb, var(--foreground) 16%, transparent)
+	);
 	--skeleton-shimmer-delay: 400ms;
 	--switch-thumb-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
 	--link-color: var(--foreground);
@@ -103,11 +113,20 @@
 	--button-secondary-active: color-mix(in srgb, var(--secondary) 70%, var(--foreground));
 	--button-tertiary-bg: var(--surface-hover);
 	--button-outline-hover: var(--surface-hover);
-	--button-ghost-fg: color-mix(in srgb, var(--foreground) 80%, transparent);
+	--button-ghost-fg: light-dark(color-mix(in srgb, var(--foreground) 80%, transparent), #d4d4d8);
 	--button-ghost-hover: var(--surface-hover);
-	--button-danger-bg: color-mix(in srgb, var(--destructive) 10%, var(--background));
-	--button-danger-hover: color-mix(in srgb, var(--destructive) 20%, var(--background));
-	--button-danger-active: color-mix(in srgb, var(--destructive) 28%, var(--background));
+	--button-danger-bg: light-dark(
+		color-mix(in srgb, var(--destructive) 10%, var(--background)),
+		color-mix(in srgb, var(--destructive) 20%, var(--background))
+	);
+	--button-danger-hover: light-dark(
+		color-mix(in srgb, var(--destructive) 20%, var(--background)),
+		color-mix(in srgb, var(--destructive) 30%, var(--background))
+	);
+	--button-danger-active: light-dark(
+		color-mix(in srgb, var(--destructive) 28%, var(--background)),
+		color-mix(in srgb, var(--destructive) 36%, var(--background))
+	);
 	--button-primary-shadow: var(--glass-sheen), 0 1px 2px rgb(0 0 0 / 0.08);
 	--button-radius: 9999px;
 
@@ -142,56 +161,15 @@
 html.dark [data-ui-kit='social'],
 .dark [data-ui-kit='social'],
 [data-theme='dark'] [data-ui-kit='social'] {
-	--background: #0c0d0f;
-	--foreground: #e2e8f0;
-	--primary: oklch(0.922 0 0);
-	--primary-foreground: oklch(0.205 0 0);
-	--secondary: oklch(0.269 0 0);
-	--secondary-foreground: oklch(0.985 0 0);
-	--muted: oklch(0.269 0 0);
-	--muted-foreground: oklch(0.708 0 0);
-	--accent: oklch(0.269 0 0);
-	--accent-foreground: oklch(0.985 0 0);
-	--destructive: oklch(0.704 0.191 22.216);
-	--border: oklch(1 0 0 / 10%);
-	--ring: oklch(0.78 0 0);
-
-	--text-primary: #e2e8f0;
-	--text-secondary: #94a3b8;
-	--text-muted: #64748b;
-	--header: var(--text-primary);
-	--text: var(--text-secondary);
-	--text-contrast: var(--primary-foreground);
-
-	--glass-bg: rgb(28 28 30 / 0.94);
-	--glass-bg-strong: rgb(28 28 30 / 0.97);
-	--glass-border: rgb(255 255 255 / 0.05);
+	color-scheme: dark;
 	--glass-sheen: inset 0 1px 0 rgb(255 255 255 / 0.05), inset 0 -1px 0 rgb(255 255 255 / 0.05);
 	--glass-shadow: var(--glass-sheen), 0 2px 8px rgb(0 0 0 / 0.28), 0 1px 2px rgb(0 0 0 / 0.18);
 	--overlay-shadow:
 		var(--glass-sheen), 0 1px 2px rgb(0 0 0 / 0.24), 0 4px 14px rgb(0 0 0 / 0.32),
 		0 10px 28px rgb(0 0 0 / 0.28);
-	--switch-track: rgb(16 16 18 / 1);
-	--switch-track-checked: rgb(250 250 250 / 0.94);
 	--switch-thumb-checked: rgb(24 24 27 / 1);
 	--switch-thumb-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
-	--menu-section-fill: color-mix(in srgb, var(--foreground) 10%, var(--glass-bg-strong));
-	--surface-hover: rgb(255 255 255 / 0.06);
-	--surface-content-bg: rgb(28 28 30 / 1);
-	--surface-content-border: rgb(255 255 255 / 0.1);
 	--surface-content-shadow:
 		var(--glass-sheen), 0 1px 2px rgb(0 0 0 / 0.18), 0 2px 6px rgb(0 0 0 / 0.2);
-	--surface-primary: var(--surface-content-bg);
-
-	--input-border-strong: rgb(255 255 255 / 0.14);
-	--input-focus-ring: color-mix(in srgb, var(--ring) 50%, transparent);
-	--overlay: rgb(0 0 0 / 0.5);
-	--skeleton-base: color-mix(in srgb, var(--foreground) 8%, transparent);
-	--skeleton-highlight: color-mix(in srgb, var(--foreground) 16%, transparent);
-	--button-ghost-fg: #d4d4d8;
-	--button-danger-bg: color-mix(in srgb, var(--destructive) 20%, var(--background));
-	--button-danger-hover: color-mix(in srgb, var(--destructive) 30%, var(--background));
-	--button-danger-active: color-mix(in srgb, var(--destructive) 36%, var(--background));
 	--button-primary-shadow: var(--glass-sheen), 0 1px 2px rgb(0 0 0 / 0.35);
-	--success-foreground: #86efac;
 }
