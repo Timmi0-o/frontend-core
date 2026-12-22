@@ -16,11 +16,16 @@
 
 [data-ui-kit]
 	[data-slot='button-group'][data-variant='default']
-	> [data-slot='button']:not([data-variant='unstyled']):hover,
-[data-ui-kit]
-	[data-slot='button-group'][data-variant='default']
 	> [data-slot='button']:not([data-variant='unstyled']):focus-visible {
 	z-index: 1;
+}
+
+@media (hover: hover) {
+	[data-ui-kit]
+		[data-slot='button-group'][data-variant='default']
+		> [data-slot='button']:not([data-variant='unstyled']):hover {
+		z-index: 1;
+	}
 }
 
 [data-ui-kit]
@@ -89,11 +94,16 @@
 
 [data-ui-kit]
 	[data-slot='button-group'][data-variant='secondary']
-	> [data-slot='button']:not([data-variant='unstyled']):hover,
-[data-ui-kit]
-	[data-slot='button-group'][data-variant='secondary']
 	> [data-slot='button']:not([data-variant='unstyled']):focus-visible {
 	z-index: 1;
+}
+
+@media (hover: hover) {
+	[data-ui-kit]
+		[data-slot='button-group'][data-variant='secondary']
+		> [data-slot='button']:not([data-variant='unstyled']):hover {
+		z-index: 1;
+	}
 }
 
 [data-ui-kit]
@@ -106,18 +116,18 @@
 
 [data-ui-kit]
 	[data-slot='button-group'][data-variant='secondary']
-	> [data-slot='button']:not([data-variant='unstyled'])[data-variant='primary']:hover,
-[data-ui-kit]
-	[data-slot='button-group'][data-variant='secondary']
 	> [data-slot='button']:not([data-variant='unstyled'])[data-variant='primary']:active {
 	background: color-mix(in srgb, var(--primary) 90%, transparent);
 }
 
-[data-ui-kit]
-	[data-slot='button-group'][data-variant='secondary']
-	> [data-slot='button']:not([data-variant='unstyled'])[data-variant='outline']:hover:not(
-		:disabled
-	):not([data-pending]),
+@media (hover: hover) {
+	[data-ui-kit]
+		[data-slot='button-group'][data-variant='secondary']
+		> [data-slot='button']:not([data-variant='unstyled'])[data-variant='primary']:hover {
+		background: color-mix(in srgb, var(--primary) 90%, transparent);
+	}
+}
+
 [data-ui-kit]
 	[data-slot='button-group'][data-variant='secondary']
 	> [data-slot='button']:not(
@@ -126,12 +136,24 @@
 	background: var(--surface-hover);
 }
 
-[data-ui-kit]
-	[data-slot='button-group'][data-variant='secondary']
-	> [data-slot='button']:not([data-variant='unstyled'])[data-variant='secondary']:hover:not(
-		:disabled
-	):not([data-pending]) {
-	background: color-mix(in srgb, var(--secondary) 80%, transparent);
+@media (hover: hover) {
+	[data-ui-kit]
+		[data-slot='button-group'][data-variant='secondary']
+		> [data-slot='button']:not([data-variant='unstyled'])[data-variant='outline']:hover:not(
+			:disabled
+		):not([data-pending]) {
+		background: var(--surface-hover);
+	}
+}
+
+@media (hover: hover) {
+	[data-ui-kit]
+		[data-slot='button-group'][data-variant='secondary']
+		> [data-slot='button']:not([data-variant='unstyled'])[data-variant='secondary']:hover:not(
+			:disabled
+		):not([data-pending]) {
+		background: color-mix(in srgb, var(--secondary) 80%, transparent);
+	}
 }
 
 [data-ui-kit]

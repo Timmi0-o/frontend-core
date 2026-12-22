@@ -94,14 +94,19 @@
 	color: var(--muted);
 }
 
-[data-ui-kit='admin'] [data-slot='dropdown-menu-item']:not([data-variant='unstyled']):hover,
 [data-ui-kit='admin']
 	[data-slot='dropdown-menu-item']:not([data-variant='unstyled'])[data-highlighted],
 [data-ui-kit='admin']
-	[data-slot='dropdown-menu-checkbox-item']:not([data-variant='unstyled']):hover,
-[data-ui-kit='admin']
 	[data-slot='dropdown-menu-checkbox-item']:not([data-variant='unstyled'])[data-highlighted] {
 	background: var(--default);
+}
+
+@media (hover: hover) {
+	[data-ui-kit='admin'] [data-slot='dropdown-menu-item']:not([data-variant='unstyled']):hover,
+	[data-ui-kit='admin']
+		[data-slot='dropdown-menu-checkbox-item']:not([data-variant='unstyled']):hover {
+		background: var(--default);
+	}
 }
 
 [data-ui-kit='admin'] [data-slot='dropdown-menu-item']:not([data-variant='unstyled']):active,

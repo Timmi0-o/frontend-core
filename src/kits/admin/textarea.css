@@ -17,8 +17,10 @@
 	color: var(--placeholder);
 }
 
-[data-ui-kit='admin'] [data-slot='textarea']:not([data-variant='unstyled']):hover:not(:disabled) {
-	background: var(--input-background-hover);
+@media (hover: hover) {
+	[data-ui-kit='admin'] [data-slot='textarea']:not([data-variant='unstyled']):hover:not(:disabled) {
+		background: var(--input-background-hover);
+	}
 }
 
 [data-ui-kit='admin'] [data-slot='textarea']:not([data-variant='unstyled']):focus {
@@ -33,12 +35,14 @@
 	box-shadow: none;
 }
 
-[data-ui-kit='admin']
-	[data-slot='textarea']:not([data-variant='unstyled'])[data-variant='secondary']:hover:not(
-		:disabled
-	):not(:focus) {
-	border-color: var(--border);
-	background: color-mix(in oklab, var(--field-secondary-background) 92%, var(--foreground) 8%);
+@media (hover: hover) {
+	[data-ui-kit='admin']
+		[data-slot='textarea']:not([data-variant='unstyled'])[data-variant='secondary']:hover:not(
+			:disabled
+		):not(:focus) {
+		border-color: var(--border);
+		background: color-mix(in oklab, var(--field-secondary-background) 92%, var(--foreground) 8%);
+	}
 }
 
 [data-ui-kit='admin']

@@ -2,6 +2,7 @@
 
 import { Dialog } from '@base-ui/react/dialog'
 import {
+	useMemo,
 	useCallback,
 	useLayoutEffect,
 	useState,
@@ -90,10 +91,15 @@ const ModalRoot = ({
 		[onOpenChange],
 	)
 
+	const contextValue = useMemo(
+		() => ({ isOpen: open, onOpenChange, setHasVisibleTitle }),
+		[open, onOpenChange, setHasVisibleTitle],
+	)
+
 	return (
 		<Dialog.Root open={open} onOpenChange={handleOpenChange}>
 			<span ref={hostRef} hidden />
-			<ModalContext.Provider value={{ isOpen: open, onOpenChange, setHasVisibleTitle }}>
+			<ModalContext.Provider value={contextValue}>
 				{portalContainer ? (
 					<Dialog.Portal container={portalContainer}>
 						<div data-ui-kit={uiKit} style={overlayLayerStyle(overlayZ)}>

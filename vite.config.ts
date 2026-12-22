@@ -17,10 +17,19 @@ const kitEntries = {
 
 const kits = ['social', 'admin'] as const
 
-const isServerEntry = (fileName: string): boolean =>
-	fileName.startsWith('actions/') ||
-	fileName.startsWith('utils/') ||
-	fileName === 'shared-server.js'
+const CLIENT_CORE_CHUNKS = new Set([
+	'core/create-compound-context.js',
+	'core/use-inherited-ui-kit.js',
+	'core/overlay-layer.js',
+	'core/overlay-floating-dismiss-lock.js',
+])
+
+const isClientChunk = (fileName: string): boolean =>
+	fileName.startsWith('ui/') ||
+	fileName.startsWith('hooks/') ||
+	fileName.startsWith('kits/') ||
+	fileName.startsWith('motion/') ||
+	CLIENT_CORE_CHUNKS.has(fileName)
 
 /**
  * Собирает styles.css каждого кита в dist с разрешёнными @import.
@@ -85,12 +94,12 @@ export default defineConfig({
 		lib: {
 			entry: kitEntries,
 			formats: ['es'],
-			fileName: (_format, entryName) => `${entryName}.js`,
 		},
 		cssCodeSplit: true,
 		emptyOutDir: true,
 		rollupOptions: {
 			external: [
+				'clsx',
 				'react',
 				'react-dom',
 				'react/jsx-runtime',
@@ -106,19 +115,12 @@ export default defineConfig({
 				'zod',
 			],
 			output: {
-				chunkFileNames: (chunkInfo) => {
-					const moduleIds = chunkInfo.moduleIds ?? []
-					const isServerChunk =
-						moduleIds.some((id) => id.includes('/src/actions/')) &&
-						!moduleIds.some(
-							(id) =>
-								id.includes('/src/ui/') || id.includes('/src/hooks/') || id.includes('/src/kits/'),
-						)
-
-					return isServerChunk ? 'shared-server.js' : 'shared.js'
-				},
+				preserveModules: true,
+				preserveModulesRoot: 'src',
+				hoistTransitiveImports: false,
+				entryFileNames: '[name].js',
 				banner: (chunk) =>
-					chunk.fileName.endsWith('.js') && !isServerEntry(chunk.fileName) ? `'use client';\n` : '',
+					chunk.fileName.endsWith('.js') && isClientChunk(chunk.fileName) ? `'use client';\n` : '',
 			},
 		},
 	},

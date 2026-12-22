@@ -37,9 +37,11 @@
 		border-color var(--motion-duration-fast) var(--motion-easing-control);
 }
 
-[data-ui-kit='social']
-	[data-slot='time-picker-input']:not([data-variant='unstyled']):hover:not(:disabled) {
-	background: var(--input-background-hover);
+@media (hover: hover) {
+	[data-ui-kit='social']
+		[data-slot='time-picker-input']:not([data-variant='unstyled']):hover:not(:disabled) {
+		background: var(--input-background-hover);
+	}
 }
 
 [data-ui-kit='social'] [data-slot='time-picker-input']:not([data-variant='unstyled'])[data-open] {
@@ -125,8 +127,10 @@
 	border-radius: 9999px;
 }
 
-[data-ui-kit='social'] [data-slot='time-picker-clear']:not([data-variant='unstyled']):hover {
-	color: var(--foreground);
+@media (hover: hover) {
+	[data-ui-kit='social'] [data-slot='time-picker-clear']:not([data-variant='unstyled']):hover {
+		color: var(--foreground);
+	}
 }
 
 [data-ui-kit='social'] [data-slot='time-picker-clear']:not([data-variant='unstyled']) svg {

@@ -8,9 +8,16 @@
 [data-sonner-toaster] [data-sonner-toast] {
 	left: 0 !important;
 	right: 0 !important;
-	width: max-content !important;
 	max-width: min(33rem, calc(100vw - 1.5rem)) !important;
 	margin-inline: auto !important;
+}
+
+/*
+ * Специфичность (0, 3, 0) без !important: перекрывает unlayered width из Sonner (0, 2, 0),
+ * но остаётся ниже Web Animations API в каскаде, чтобы Element.animate() мог анимировать width.
+ */
+[data-sonner-toaster] [data-sonner-toast][data-sonner-toast] {
+	width: max-content;
 }
 
 /*
@@ -24,16 +31,9 @@
 	--normal-border-hover: transparent;
 }
 
-/* Смена текста: useToastWidthTransition ставит data-resizing и ведёт ширину от старой к новой. */
+/* Смена текста: useToastWidthTransition ставит data-resizing и анимирует ширину через WAAPI. */
 [data-sonner-toaster] [data-sonner-toast][data-resizing]:not([data-swiping='true']) {
 	overflow: clip;
-	transition:
-		transform 0.4s,
-		opacity 0.4s,
-		height 0.4s,
-		box-shadow 0.2s,
-		width var(--motion-duration-standard, 280ms)
-			var(--motion-easing-overlay-surface-expand, cubic-bezier(0.2, 0.9, 0.28, 1));
 }
 
 @media (max-width: 600px) {

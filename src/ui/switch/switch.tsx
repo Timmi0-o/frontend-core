@@ -1,7 +1,7 @@
 'use client'
 
 import { Switch as SwitchPrimitive } from '@base-ui/react/switch'
-import { createContext, useContext, useId, type ReactElement, type ReactNode } from 'react'
+import { useMemo, createContext, useContext, useId, type ReactElement, type ReactNode } from 'react'
 
 import { cn } from '@/core/cn'
 import { createCompoundContext, type ICompoundChildProps } from '@/core/create-compound-context'
@@ -42,8 +42,10 @@ const SwitchField = ({
 }: ISwitchFieldProps): ReactElement => {
 	const switchId = useId()
 
+	const fieldContextValue = useMemo(() => ({ switchId, isDisabled }), [switchId, isDisabled])
+
 	return (
-		<SwitchFieldContext.Provider value={{ switchId, isDisabled }}>
+		<SwitchFieldContext.Provider value={fieldContextValue}>
 			<div
 				data-slot="switch-field"
 				data-variant={variant}
@@ -80,8 +82,10 @@ const SwitchRoot = ({
 	const field = useContext(SwitchFieldContext)
 	const resolvedDisabled = field?.isDisabled ?? isDisabled
 
+	const contextValue = useMemo(() => ({ isDisabled: resolvedDisabled }), [resolvedDisabled])
+
 	return (
-		<Context.Provider value={{ isDisabled: resolvedDisabled }}>
+		<Context.Provider value={contextValue}>
 			<SwitchPrimitive.Root
 				id={field?.switchId}
 				checked={isChecked}

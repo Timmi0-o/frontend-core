@@ -43,3 +43,14 @@
 	border-right: 1px solid var(--glass-border);
 	border-bottom: 1px solid var(--glass-border);
 }
+
+@media (hover: none) and (pointer: coarse) {
+	[data-ui-kit='social']
+		[data-slot='tooltip-content']:not([data-variant='unstyled']):is(
+			[data-starting-style],
+			[data-ending-style]
+		) {
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+}

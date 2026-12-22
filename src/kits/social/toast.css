@@ -128,8 +128,10 @@
 	transition: background-color var(--motion-duration-fast) var(--motion-easing-control);
 }
 
-[data-ui-kit='social'] [data-sonner-toast] [data-button]:hover {
-	background: color-mix(in srgb, var(--foreground) 11%, transparent);
+@media (hover: hover) {
+	[data-ui-kit='social'] [data-sonner-toast] [data-button]:hover {
+		background: color-mix(in srgb, var(--foreground) 11%, transparent);
+	}
 }
 
 [data-ui-kit='social'] [data-sonner-toast] [data-cancel] {
@@ -138,8 +140,10 @@
 	font-weight: 500;
 }
 
-[data-ui-kit='social'] [data-sonner-toast] [data-cancel]:hover {
-	background: var(--surface-hover);
+@media (hover: hover) {
+	[data-ui-kit='social'] [data-sonner-toast] [data-cancel]:hover {
+		background: var(--surface-hover);
+	}
 }
 
 [data-ui-kit='social'] [data-sonner-toast] [data-button]:focus-visible,
@@ -172,9 +176,11 @@
 	align-self: center;
 }
 
-[data-ui-kit='social'] [data-sonner-toast] [data-close-button]:hover {
-	background: var(--surface-hover);
-	color: var(--text-primary);
+@media (hover: hover) {
+	[data-ui-kit='social'] [data-sonner-toast] [data-close-button]:hover {
+		background: var(--surface-hover);
+		color: var(--text-primary);
+	}
 }
 
 [data-ui-kit='social'] [data-sonner-toast] [data-close-button] svg {
@@ -200,7 +206,6 @@
 	[data-ui-kit='social'][data-sonner-toaster] [data-sonner-toast] {
 		left: 0 !important;
 		right: 0 !important;
-		width: max-content !important;
 		max-width: calc(100vw - 1.5rem) !important;
 		margin-inline: auto !important;
 		translate: none !important;

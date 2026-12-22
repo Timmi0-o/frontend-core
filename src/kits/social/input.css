@@ -16,9 +16,11 @@
 		border-color var(--motion-duration-fast) var(--motion-easing-control);
 }
 
-[data-ui-kit='social']
-	[data-slot='input']:not([data-variant='unstyled']):hover:not([data-disabled]) {
-	border-color: color-mix(in srgb, var(--ring) 40%, transparent);
+@media (hover: hover) {
+	[data-ui-kit='social']
+		[data-slot='input']:not([data-variant='unstyled']):hover:not([data-disabled]) {
+		border-color: color-mix(in srgb, var(--ring) 40%, transparent);
+	}
 }
 
 [data-ui-kit='social'] [data-slot='input']:not([data-variant='unstyled']):focus-within {
@@ -94,13 +96,21 @@
 
 [data-ui-kit='social'] [data-slot='input-field']:not([data-variant='unstyled']):-webkit-autofill,
 [data-ui-kit='social']
-	[data-slot='input-field']:not([data-variant='unstyled']):-webkit-autofill:hover,
-[data-ui-kit='social']
 	[data-slot='input-field']:not([data-variant='unstyled']):-webkit-autofill:focus {
 	border-radius: inherit;
 	-webkit-text-fill-color: var(--foreground);
 	caret-color: var(--foreground);
 	box-shadow: inset 0 0 0 1000px color-mix(in srgb, #1a73e8 14%, var(--glass-bg));
+}
+
+@media (hover: hover) {
+	[data-ui-kit='social']
+		[data-slot='input-field']:not([data-variant='unstyled']):-webkit-autofill:hover {
+		border-radius: inherit;
+		-webkit-text-fill-color: var(--foreground);
+		caret-color: var(--foreground);
+		box-shadow: inset 0 0 0 1000px color-mix(in srgb, #1a73e8 14%, var(--glass-bg));
+	}
 }
 
 [data-ui-kit='social'] [data-slot='input-field']:not([data-variant='unstyled'])::placeholder {
@@ -195,9 +205,11 @@
 	cursor: pointer;
 }
 
-[data-ui-kit='social']
-	[data-slot='input-group-password-toggle']:not([data-variant='unstyled']):hover:not(:disabled) {
-	color: var(--foreground);
+@media (hover: hover) {
+	[data-ui-kit='social']
+		[data-slot='input-group-password-toggle']:not([data-variant='unstyled']):hover:not(:disabled) {
+		color: var(--foreground);
+	}
 }
 
 [data-ui-kit='social']
@@ -221,9 +233,11 @@
 	cursor: pointer;
 }
 
-[data-ui-kit='social']
-	[data-slot='input-clear']:not([data-variant='unstyled']):hover:not(:disabled) {
-	color: var(--foreground);
+@media (hover: hover) {
+	[data-ui-kit='social']
+		[data-slot='input-clear']:not([data-variant='unstyled']):hover:not(:disabled) {
+		color: var(--foreground);
+	}
 }
 
 [data-ui-kit='social'] [data-slot='input-clear'] svg {

@@ -2,6 +2,7 @@
 
 import { Menu as MenuPrimitive } from '@base-ui/react/menu'
 import {
+	useMemo,
 	cloneElement,
 	createContext,
 	isValidElement,
@@ -456,15 +457,18 @@ const AdaptiveDropdownMenuMobile = ({
 		[disabled, isControlled, onOpenChange, onOpenChangeComplete],
 	)
 
+	const contextValue = useMemo(
+		() => ({
+			isOpen,
+			isDisabled: disabled,
+			title,
+			setIsOpen,
+		}),
+		[isOpen, disabled, title, setIsOpen],
+	)
+
 	return (
-		<AdaptiveDropdownMenuSheetContext.Provider
-			value={{
-				isOpen,
-				isDisabled: disabled,
-				title,
-				setIsOpen,
-			}}
-		>
+		<AdaptiveDropdownMenuSheetContext.Provider value={contextValue}>
 			<div
 				data-slot="dropdown-menu"
 				data-variant={variant}

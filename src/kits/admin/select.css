@@ -37,16 +37,18 @@
 		box-shadow var(--motion-duration-fast) var(--motion-easing-control);
 }
 
-[data-ui-kit='admin']
-	[data-slot='select-trigger']:not([data-variant='unstyled']):not([data-variant='light']):not(
-		[data-variant='secondary']
-	):hover:not(:disabled):not([data-disabled]),
-[data-ui-kit='admin']
-	[data-slot='select']
-	[data-slot='popover-trigger']:not([data-variant='unstyled']):not([data-variant='light']):not(
-		[data-variant='secondary']
-	):hover:not(:disabled) {
-	background: var(--input-background-hover);
+@media (hover: hover) {
+	[data-ui-kit='admin']
+		[data-slot='select-trigger']:not([data-variant='unstyled']):not([data-variant='light']):not(
+			[data-variant='secondary']
+		):hover:not(:disabled):not([data-disabled]),
+	[data-ui-kit='admin']
+		[data-slot='select']
+		[data-slot='popover-trigger']:not([data-variant='unstyled']):not([data-variant='light']):not(
+			[data-variant='secondary']
+		):hover:not(:disabled) {
+		background: var(--input-background-hover);
+	}
 }
 
 [data-ui-kit='admin']
@@ -67,12 +69,14 @@
 	color: var(--text-primary);
 }
 
-[data-ui-kit='admin']
-	[data-slot='select-trigger']:not([data-variant='unstyled'])[data-variant='light']:hover:not(
-		:disabled
-	):not([data-disabled]):not([data-open]) {
-	border-color: var(--border);
-	background: var(--field-hover);
+@media (hover: hover) {
+	[data-ui-kit='admin']
+		[data-slot='select-trigger']:not([data-variant='unstyled'])[data-variant='light']:hover:not(
+			:disabled
+		):not([data-disabled]):not([data-open]) {
+		border-color: var(--border);
+		background: var(--field-hover);
+	}
 }
 
 [data-ui-kit='admin']
@@ -141,12 +145,14 @@
 	box-shadow: none;
 }
 
-[data-ui-kit='admin']
-	[data-slot='select-trigger']:not([data-variant='unstyled'])[data-variant='secondary']:hover:not(
-		:disabled
-	):not([data-disabled]):not([data-open]) {
-	border-color: var(--border);
-	background: color-mix(in oklab, var(--field-secondary-background) 92%, var(--foreground) 8%);
+@media (hover: hover) {
+	[data-ui-kit='admin']
+		[data-slot='select-trigger']:not([data-variant='unstyled'])[data-variant='secondary']:hover:not(
+			:disabled
+		):not([data-disabled]):not([data-open]) {
+		border-color: var(--border);
+		background: color-mix(in oklab, var(--field-secondary-background) 92%, var(--foreground) 8%);
+	}
 }
 
 [data-ui-kit='admin']
@@ -245,8 +251,10 @@
 	border-radius: 9999px;
 }
 
-[data-ui-kit='admin'] [data-slot='select-clear']:not([data-variant='unstyled']):hover {
-	color: var(--text-primary);
+@media (hover: hover) {
+	[data-ui-kit='admin'] [data-slot='select-clear']:not([data-variant='unstyled']):hover {
+		color: var(--text-primary);
+	}
 }
 
 [data-ui-kit='admin'] [data-slot='select-clear']:not([data-variant='unstyled']) svg {
@@ -316,8 +324,10 @@
 		box-shadow var(--motion-duration-fast) var(--motion-easing-control);
 }
 
-[data-ui-kit='admin'] [data-slot='select-option']:not([data-variant='unstyled']):hover {
-	background: var(--default);
+@media (hover: hover) {
+	[data-ui-kit='admin'] [data-slot='select-option']:not([data-variant='unstyled']):hover {
+		background: var(--default);
+	}
 }
 
 [data-ui-kit='admin'] [data-slot='select-option']:not([data-variant='unstyled']):active {
@@ -328,9 +338,11 @@
 	background: transparent;
 }
 
-[data-ui-kit='admin']
-	[data-slot='select-option']:not([data-variant='unstyled'])[data-selected]:hover {
-	background: var(--default);
+@media (hover: hover) {
+	[data-ui-kit='admin']
+		[data-slot='select-option']:not([data-variant='unstyled'])[data-selected]:hover {
+		background: var(--default);
+	}
 }
 
 [data-ui-kit='admin'] [data-slot='select-option']:not([data-variant='unstyled'])[data-disabled] {
@@ -339,9 +351,11 @@
 	pointer-events: none;
 }
 
-[data-ui-kit='admin']
-	[data-slot='select-option']:not([data-variant='unstyled'])[data-disabled]:hover {
-	background: transparent;
+@media (hover: hover) {
+	[data-ui-kit='admin']
+		[data-slot='select-option']:not([data-variant='unstyled'])[data-disabled]:hover {
+		background: transparent;
+	}
 }
 
 [data-ui-kit='admin'] [data-slot='select-option']:not([data-variant='unstyled'])[data-rich] {

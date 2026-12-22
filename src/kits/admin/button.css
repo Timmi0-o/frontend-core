@@ -60,10 +60,15 @@
 }
 
 [data-ui-kit='admin']
-	[data-slot='button']:not([data-variant='unstyled'])[data-variant='primary']:hover,
-[data-ui-kit='admin']
 	[data-slot='button']:not([data-variant='unstyled'])[data-variant='primary']:active {
 	background: var(--hard-main-blue);
+}
+
+@media (hover: hover) {
+	[data-ui-kit='admin']
+		[data-slot='button']:not([data-variant='unstyled'])[data-variant='primary']:hover {
+		background: var(--hard-main-blue);
+	}
 }
 
 [data-ui-kit='admin']
@@ -72,9 +77,11 @@
 	color: var(--button-secondary-fg);
 }
 
-[data-ui-kit='admin']
-	[data-slot='button']:not([data-variant='unstyled'])[data-variant='secondary']:hover {
-	background: var(--button-secondary-hover);
+@media (hover: hover) {
+	[data-ui-kit='admin']
+		[data-slot='button']:not([data-variant='unstyled'])[data-variant='secondary']:hover {
+		background: var(--button-secondary-hover);
+	}
 }
 
 [data-ui-kit='admin']
@@ -87,9 +94,11 @@
 	color: var(--text-primary);
 }
 
-[data-ui-kit='admin']
-	[data-slot='button']:not([data-variant='unstyled'])[data-variant='tertiary']:hover {
-	background: var(--button-secondary-hover);
+@media (hover: hover) {
+	[data-ui-kit='admin']
+		[data-slot='button']:not([data-variant='unstyled'])[data-variant='tertiary']:hover {
+		background: var(--button-secondary-hover);
+	}
 }
 
 [data-ui-kit='admin']
@@ -103,9 +112,11 @@
 	color: var(--text-primary);
 }
 
-[data-ui-kit='admin']
-	[data-slot='button']:not([data-variant='unstyled'])[data-variant='outline']:hover {
-	background: var(--button-outline-hover);
+@media (hover: hover) {
+	[data-ui-kit='admin']
+		[data-slot='button']:not([data-variant='unstyled'])[data-variant='outline']:hover {
+		background: var(--button-outline-hover);
+	}
 }
 
 [data-ui-kit='admin']
@@ -118,9 +129,11 @@
 	color: var(--button-ghost-fg);
 }
 
-[data-ui-kit='admin']
-	[data-slot='button']:not([data-variant='unstyled'])[data-variant='ghost']:hover {
-	background: var(--button-ghost-hover);
+@media (hover: hover) {
+	[data-ui-kit='admin']
+		[data-slot='button']:not([data-variant='unstyled'])[data-variant='ghost']:hover {
+		background: var(--button-ghost-hover);
+	}
 }
 
 [data-ui-kit='admin']
@@ -134,11 +147,17 @@
 }
 
 [data-ui-kit='admin']
-	[data-slot='button']:not([data-variant='unstyled'])[data-variant='light']:hover,
-[data-ui-kit='admin']
 	[data-slot='button']:not([data-variant='unstyled'])[data-variant='light']:active {
 	background: var(--accent-soft-hover);
 	color: var(--accent-soft-foreground);
+}
+
+@media (hover: hover) {
+	[data-ui-kit='admin']
+		[data-slot='button']:not([data-variant='unstyled'])[data-variant='light']:hover {
+		background: var(--accent-soft-hover);
+		color: var(--accent-soft-foreground);
+	}
 }
 
 [data-ui-kit='admin'] [data-slot='button']:not([data-variant='unstyled'])[data-variant='danger'] {
@@ -146,9 +165,11 @@
 	color: var(--text-contrast);
 }
 
-[data-ui-kit='admin']
-	[data-slot='button']:not([data-variant='unstyled'])[data-variant='danger']:hover {
-	background: var(--button-danger-hover);
+@media (hover: hover) {
+	[data-ui-kit='admin']
+		[data-slot='button']:not([data-variant='unstyled'])[data-variant='danger']:hover {
+		background: var(--button-danger-hover);
+	}
 }
 
 [data-ui-kit='admin']
@@ -163,11 +184,17 @@
 }
 
 [data-ui-kit='admin']
-	[data-slot='button']:not([data-variant='unstyled'])[data-variant='soft-danger']:hover,
-[data-ui-kit='admin']
 	[data-slot='button']:not([data-variant='unstyled'])[data-variant='soft-danger']:active {
 	background: var(--danger-soft-hover);
 	color: var(--danger-soft-foreground);
+}
+
+@media (hover: hover) {
+	[data-ui-kit='admin']
+		[data-slot='button']:not([data-variant='unstyled'])[data-variant='soft-danger']:hover {
+		background: var(--danger-soft-hover);
+		color: var(--danger-soft-foreground);
+	}
 }
 
 [data-ui-kit='admin'] [data-slot='button']:not([data-variant='unstyled'])[data-size='xxs'] {

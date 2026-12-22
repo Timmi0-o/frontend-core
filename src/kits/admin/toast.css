@@ -129,8 +129,10 @@
 	transition: background-color var(--motion-duration-micro) var(--motion-easing-control);
 }
 
-[data-ui-kit='admin'] [data-sonner-toast] [data-button]:hover {
-	background: color-mix(in srgb, var(--foreground) 11%, transparent);
+@media (hover: hover) {
+	[data-ui-kit='admin'] [data-sonner-toast] [data-button]:hover {
+		background: color-mix(in srgb, var(--foreground) 11%, transparent);
+	}
 }
 
 [data-ui-kit='admin'] [data-sonner-toast] [data-cancel] {
@@ -139,8 +141,10 @@
 	font-weight: 500;
 }
 
-[data-ui-kit='admin'] [data-sonner-toast] [data-cancel]:hover {
-	background: var(--button-ghost-hover);
+@media (hover: hover) {
+	[data-ui-kit='admin'] [data-sonner-toast] [data-cancel]:hover {
+		background: var(--button-ghost-hover);
+	}
 }
 
 [data-ui-kit='admin'] [data-sonner-toast] [data-button]:focus-visible,
@@ -173,9 +177,11 @@
 	align-self: center;
 }
 
-[data-ui-kit='admin'] [data-sonner-toast] [data-close-button]:hover {
-	background: var(--surface-hover);
-	color: var(--overlay-foreground);
+@media (hover: hover) {
+	[data-ui-kit='admin'] [data-sonner-toast] [data-close-button]:hover {
+		background: var(--surface-hover);
+		color: var(--overlay-foreground);
+	}
 }
 
 [data-ui-kit='admin'] [data-sonner-toast] [data-close-button] svg {
@@ -201,7 +207,6 @@
 	[data-ui-kit='admin'][data-sonner-toaster] [data-sonner-toast] {
 		left: 0 !important;
 		right: 0 !important;
-		width: max-content !important;
 		max-width: calc(100vw - 1.5rem) !important;
 		margin-inline: auto !important;
 		translate: none !important;

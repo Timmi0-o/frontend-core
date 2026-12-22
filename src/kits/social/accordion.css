@@ -40,11 +40,13 @@
 	transition: background-color var(--motion-duration-fast) var(--motion-easing-control);
 }
 
-[data-ui-kit='social']
-	[data-slot='accordion-trigger']:not([data-variant='unstyled']):hover:not(:disabled):not(
-		[data-disabled]
-	) {
-	background: var(--surface-hover);
+@media (hover: hover) {
+	[data-ui-kit='social']
+		[data-slot='accordion-trigger']:not([data-variant='unstyled']):hover:not(:disabled):not(
+			[data-disabled]
+		) {
+		background: var(--surface-hover);
+	}
 }
 
 [data-ui-kit='social']

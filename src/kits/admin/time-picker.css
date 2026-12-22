@@ -35,9 +35,11 @@
 		box-shadow var(--motion-duration-fast) var(--motion-easing-control);
 }
 
-[data-ui-kit='admin']
-	[data-slot='time-picker-input']:not([data-variant='unstyled']):hover:not(:disabled) {
-	background: var(--input-background-hover);
+@media (hover: hover) {
+	[data-ui-kit='admin']
+		[data-slot='time-picker-input']:not([data-variant='unstyled']):hover:not(:disabled) {
+		background: var(--input-background-hover);
+	}
 }
 
 [data-ui-kit='admin'] [data-slot='time-picker-input']:not([data-variant='unstyled'])[data-open] {
@@ -51,12 +53,14 @@
 	background: var(--background);
 }
 
-[data-ui-kit='admin']
-	[data-slot='time-picker-input']:not([data-variant='unstyled'])[data-variant='light']:hover:not(
-		:disabled
-	):not([data-open]) {
-	border-color: var(--border);
-	background: var(--field-hover);
+@media (hover: hover) {
+	[data-ui-kit='admin']
+		[data-slot='time-picker-input']:not([data-variant='unstyled'])[data-variant='light']:hover:not(
+			:disabled
+		):not([data-open]) {
+		border-color: var(--border);
+		background: var(--field-hover);
+	}
 }
 
 [data-ui-kit='admin']
@@ -139,8 +143,10 @@
 	border-radius: 9999px;
 }
 
-[data-ui-kit='admin'] [data-slot='time-picker-clear']:not([data-variant='unstyled']):hover {
-	color: var(--text-primary);
+@media (hover: hover) {
+	[data-ui-kit='admin'] [data-slot='time-picker-clear']:not([data-variant='unstyled']):hover {
+		color: var(--text-primary);
+	}
 }
 
 [data-ui-kit='admin'] [data-slot='time-picker-clear']:not([data-variant='unstyled']) svg {

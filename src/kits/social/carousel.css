@@ -65,9 +65,11 @@
 	box-shadow: 0 4px 6px rgb(0 0 0 / 0.08);
 }
 
-[data-ui-kit='social'] [data-slot='carousel-previous']:not([data-variant='unstyled']):hover,
-[data-ui-kit='social'] [data-slot='carousel-next']:not([data-variant='unstyled']):hover {
-	background: var(--light-main-blue);
+@media (hover: hover) {
+	[data-ui-kit='social'] [data-slot='carousel-previous']:not([data-variant='unstyled']):hover,
+	[data-ui-kit='social'] [data-slot='carousel-next']:not([data-variant='unstyled']):hover {
+		background: var(--light-main-blue);
+	}
 }
 
 [data-ui-kit='social'] [data-slot='carousel-previous']:not([data-variant='unstyled']) {
@@ -85,7 +87,9 @@
 	opacity: 0.6;
 }
 
-[data-ui-kit='social'] [data-slot='carousel-previous']:not([data-variant='unstyled']):hover svg,
-[data-ui-kit='social'] [data-slot='carousel-next']:not([data-variant='unstyled']):hover svg {
-	opacity: 1;
+@media (hover: hover) {
+	[data-ui-kit='social'] [data-slot='carousel-previous']:not([data-variant='unstyled']):hover svg,
+	[data-ui-kit='social'] [data-slot='carousel-next']:not([data-variant='unstyled']):hover svg {
+		opacity: 1;
+	}
 }

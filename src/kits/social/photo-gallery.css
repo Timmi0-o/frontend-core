@@ -61,9 +61,11 @@
 	transition: background-color var(--motion-duration-fast) var(--motion-easing-control);
 }
 
-[data-ui-kit='social']
-	[data-slot='photo-gallery-icon-button']:not([data-variant='unstyled']):hover:not(:disabled) {
-	background: rgb(255 255 255 / 0.25);
+@media (hover: hover) {
+	[data-ui-kit='social']
+		[data-slot='photo-gallery-icon-button']:not([data-variant='unstyled']):hover:not(:disabled) {
+		background: rgb(255 255 255 / 0.25);
+	}
 }
 
 [data-ui-kit='social']
@@ -279,4 +281,11 @@
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
+}
+
+@media (hover: none) and (pointer: coarse) {
+	[data-ui-kit='social'] [data-slot='photo-gallery-counter']:not([data-variant='unstyled']) {
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
 }

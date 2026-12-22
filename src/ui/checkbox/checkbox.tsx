@@ -1,7 +1,7 @@
 'use client'
 
 import { Checkbox as CheckboxPrimitive } from '@base-ui/react/checkbox'
-import { type FocusEventHandler, type ReactElement, type ReactNode } from 'react'
+import { useMemo, type FocusEventHandler, type ReactElement, type ReactNode } from 'react'
 
 import { cn } from '@/core/cn'
 import { createCompoundContext, type ICompoundChildProps } from '@/core/create-compound-context'
@@ -67,21 +67,35 @@ const CheckboxRoot = ({
 }: ICheckboxRootProps): ReactElement => {
 	const appearance: TCheckboxAppearance = variant === 'radio' ? 'radio' : 'checkbox'
 
+	const contextValue = useMemo(
+		() => ({
+			size,
+			variant: appearance,
+			textColor,
+			checked,
+			indeterminate,
+			isDisabled: isDisabled === true,
+			readOnly,
+			name,
+			onBlur,
+			onCheckedChange: onCheckedChange ?? noopCheckedChange,
+		}),
+		[
+			size,
+			appearance,
+			textColor,
+			checked,
+			indeterminate,
+			isDisabled,
+			readOnly,
+			name,
+			onBlur,
+			onCheckedChange,
+		],
+	)
+
 	return (
-		<Context.Provider
-			value={{
-				size,
-				variant: appearance,
-				textColor,
-				checked,
-				indeterminate,
-				isDisabled: isDisabled === true,
-				readOnly,
-				name,
-				onBlur,
-				onCheckedChange: onCheckedChange ?? noopCheckedChange,
-			}}
-		>
+		<Context.Provider value={contextValue}>
 			<label
 				data-slot="checkbox"
 				data-variant={variant}

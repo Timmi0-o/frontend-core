@@ -1,6 +1,7 @@
 'use client'
 
 import {
+	useMemo,
 	forwardRef,
 	useContext,
 	type LabelHTMLAttributes,
@@ -53,15 +54,18 @@ const TextFieldRoot = ({
 }: ITextFieldRootProps): ReactElement => {
 	const inputId = id ?? name
 
+	const contextValue = useMemo(
+		() => ({
+			required,
+			invalid,
+			errorMessage,
+			inputId,
+		}),
+		[required, invalid, errorMessage, inputId],
+	)
+
 	return (
-		<Context.Provider
-			value={{
-				required,
-				invalid,
-				errorMessage,
-				inputId,
-			}}
-		>
+		<Context.Provider value={contextValue}>
 			<div data-slot="text-field" data-variant={variant} className={cn(className)}>
 				{children}
 			</div>

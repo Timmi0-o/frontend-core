@@ -22,8 +22,10 @@
 		color var(--motion-duration-fast) var(--motion-easing-control);
 }
 
-[data-ui-kit='social'] [data-slot='chip']:not([data-variant='unstyled'])[data-clickable]:hover {
-	background: color-mix(in srgb, var(--secondary) 80%, transparent);
+@media (hover: hover) {
+	[data-ui-kit='social'] [data-slot='chip']:not([data-variant='unstyled'])[data-clickable]:hover {
+		background: color-mix(in srgb, var(--secondary) 80%, transparent);
+	}
 }
 
 [data-ui-kit='social'] [data-slot='chip']:not([data-variant='unstyled'])[data-variant='secondary'] {

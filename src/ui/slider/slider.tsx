@@ -1,7 +1,7 @@
 'use client'
 
 import { Slider as SliderPrimitive } from '@base-ui/react/slider'
-import { type ReactElement, type ReactNode } from 'react'
+import { useMemo, type ReactElement, type ReactNode } from 'react'
 
 import { cn } from '@/core/cn'
 import { createCompoundContext, type ICompoundChildProps } from '@/core/create-compound-context'
@@ -90,8 +90,13 @@ const SliderRoot = ({
 		minStepsBetweenValues,
 	)
 
+	const contextValue = useMemo(
+		() => ({ formatValue, size, variant, tone }),
+		[formatValue, size, variant, tone],
+	)
+
 	return (
-		<Context.Provider value={{ formatValue, size, variant, tone }}>
+		<Context.Provider value={contextValue}>
 			<SliderPrimitive.Root
 				value={value}
 				defaultValue={defaultValue}

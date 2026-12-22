@@ -218,19 +218,31 @@ const SwiperCarouselRoot = ({
 		onBreakpoint?.(instance, breakpointParams)
 	}
 
+	const contextValue = useMemo(
+		() => ({
+			swiper,
+			canSlidePrevious,
+			canSlideNext,
+			navigationButtonClassName,
+			previousLabel,
+			nextLabel,
+			previousIcon,
+			nextIcon,
+		}),
+		[
+			swiper,
+			canSlidePrevious,
+			canSlideNext,
+			navigationButtonClassName,
+			previousLabel,
+			nextLabel,
+			previousIcon,
+			nextIcon,
+		],
+	)
+
 	return (
-		<Context.Provider
-			value={{
-				swiper,
-				canSlidePrevious,
-				canSlideNext,
-				navigationButtonClassName,
-				previousLabel,
-				nextLabel,
-				previousIcon,
-				nextIcon,
-			}}
-		>
+		<Context.Provider value={contextValue}>
 			<div
 				data-slot="carousel"
 				data-variant={variant}

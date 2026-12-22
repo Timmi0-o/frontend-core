@@ -1,6 +1,7 @@
 'use client'
 
 import {
+	useMemo,
 	forwardRef,
 	useCallback,
 	useLayoutEffect,
@@ -113,18 +114,21 @@ const InputRoot = ({
 		onClear?.()
 	}, [isDisabled, onClear])
 
+	const contextValue = useMemo(
+		() => ({
+			size,
+			invalid,
+			isDisabled,
+			isClearable,
+			hasValue,
+			setHasValue,
+			clear,
+		}),
+		[size, invalid, isDisabled, isClearable, hasValue, setHasValue, clear],
+	)
+
 	return (
-		<Context.Provider
-			value={{
-				size,
-				invalid,
-				isDisabled,
-				isClearable,
-				hasValue,
-				setHasValue,
-				clear,
-			}}
-		>
+		<Context.Provider value={contextValue}>
 			<div
 				ref={rootRef}
 				data-slot="input"

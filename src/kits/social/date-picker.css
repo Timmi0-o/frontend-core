@@ -40,9 +40,11 @@
 		border-color var(--motion-duration-fast) var(--motion-easing-control);
 }
 
-[data-ui-kit='social']
-	[data-slot='date-picker-input']:not([data-variant='unstyled']):hover:not(:disabled) {
-	background: var(--input-background-hover);
+@media (hover: hover) {
+	[data-ui-kit='social']
+		[data-slot='date-picker-input']:not([data-variant='unstyled']):hover:not(:disabled) {
+		background: var(--input-background-hover);
+	}
 }
 
 [data-ui-kit='social'] [data-slot='date-picker-input']:not([data-variant='unstyled'])[data-open] {
@@ -57,11 +59,17 @@
 }
 
 [data-ui-kit='social']
-	[data-slot='date-picker-input']:not([data-variant='unstyled'])[data-variant='light']:hover,
-[data-ui-kit='social']
 	[data-slot='date-picker-input']:not([data-variant='unstyled'])[data-variant='light'][data-open] {
 	border-color: var(--main-blue);
 	background: var(--background);
+}
+
+@media (hover: hover) {
+	[data-ui-kit='social']
+		[data-slot='date-picker-input']:not([data-variant='unstyled'])[data-variant='light']:hover {
+		border-color: var(--main-blue);
+		background: var(--background);
+	}
 }
 
 [data-ui-kit='social']
@@ -327,12 +335,14 @@
 		color var(--motion-duration-fast) var(--motion-easing-control);
 }
 
-[data-ui-kit='social']
-	[data-slot='date-picker-nav-previous']:not([data-variant='unstyled']):hover:not(:disabled),
-[data-ui-kit='social']
-	[data-slot='date-picker-nav-next']:not([data-variant='unstyled']):hover:not(:disabled) {
-	background: var(--hover-light-main-blue);
-	color: var(--main-blue);
+@media (hover: hover) {
+	[data-ui-kit='social']
+		[data-slot='date-picker-nav-previous']:not([data-variant='unstyled']):hover:not(:disabled),
+	[data-ui-kit='social']
+		[data-slot='date-picker-nav-next']:not([data-variant='unstyled']):hover:not(:disabled) {
+		background: var(--hover-light-main-blue);
+		color: var(--main-blue);
+	}
 }
 
 [data-ui-kit='social']
@@ -367,14 +377,22 @@
 	color: var(--text);
 }
 
-[data-ui-kit='social'] [data-slot='date-picker-month-toggle']:not([data-variant='unstyled']):hover,
-[data-ui-kit='social'] [data-slot='date-picker-year-toggle']:not([data-variant='unstyled']):hover,
 [data-ui-kit='social']
 	[data-slot='date-picker-month-toggle']:not([data-variant='unstyled'])[data-open],
 [data-ui-kit='social']
 	[data-slot='date-picker-year-toggle']:not([data-variant='unstyled'])[data-open] {
 	background: var(--background-secondary);
 	color: var(--header);
+}
+
+@media (hover: hover) {
+	[data-ui-kit='social']
+		[data-slot='date-picker-month-toggle']:not([data-variant='unstyled']):hover,
+	[data-ui-kit='social']
+		[data-slot='date-picker-year-toggle']:not([data-variant='unstyled']):hover {
+		background: var(--background-secondary);
+		color: var(--header);
+	}
 }
 
 [data-ui-kit='social']
@@ -439,16 +457,18 @@
 	text-transform: none;
 }
 
-[data-ui-kit='social']
-	[data-slot='date-picker-month']:not([data-variant='unstyled']):hover:not(:disabled):not(
-		[data-selected]
-	),
-[data-ui-kit='social']
-	[data-slot='date-picker-year']:not([data-variant='unstyled']):hover:not(:disabled):not(
-		[data-selected]
-	) {
-	background: color-mix(in srgb, var(--main-blue) 10%, transparent);
-	color: var(--main-blue);
+@media (hover: hover) {
+	[data-ui-kit='social']
+		[data-slot='date-picker-month']:not([data-variant='unstyled']):hover:not(:disabled):not(
+			[data-selected]
+		),
+	[data-ui-kit='social']
+		[data-slot='date-picker-year']:not([data-variant='unstyled']):hover:not(:disabled):not(
+			[data-selected]
+		) {
+		background: color-mix(in srgb, var(--main-blue) 10%, transparent);
+		color: var(--main-blue);
+	}
 }
 
 [data-ui-kit='social']
@@ -549,12 +569,14 @@
 	color: var(--placeholder);
 }
 
-[data-ui-kit='social']
-	[data-slot='date-picker-day']:not([data-variant='unstyled']):hover:not(:disabled):not(
-		[data-empty]
-	):not([data-selected]) {
-	background: color-mix(in srgb, var(--main-blue) 10%, transparent);
-	color: var(--main-blue);
+@media (hover: hover) {
+	[data-ui-kit='social']
+		[data-slot='date-picker-day']:not([data-variant='unstyled']):hover:not(:disabled):not(
+			[data-empty]
+		):not([data-selected]) {
+		background: color-mix(in srgb, var(--main-blue) 10%, transparent);
+		color: var(--main-blue);
+	}
 }
 
 [data-ui-kit='social']
@@ -628,9 +650,11 @@
 	color: var(--main-blue);
 }
 
-[data-ui-kit='social']
-	[data-slot='calendar-today']:not([data-variant='unstyled']):hover:not(:disabled) {
-	color: var(--hard-main-blue);
+@media (hover: hover) {
+	[data-ui-kit='social']
+		[data-slot='calendar-today']:not([data-variant='unstyled']):hover:not(:disabled) {
+		color: var(--hard-main-blue);
+	}
 }
 
 [data-ui-kit='social'] [data-slot='calendar-today']:not([data-variant='unstyled']):disabled {

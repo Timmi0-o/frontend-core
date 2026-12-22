@@ -59,10 +59,12 @@
 	color: var(--foreground);
 }
 
-[data-ui-kit='social']
-	[data-slot='checkbox']:hover:not([data-disabled])
-	[data-slot='checkbox-control']:not([data-variant='unstyled'])[data-unchecked] {
-	border-color: color-mix(in srgb, var(--ring) 50%, transparent);
+@media (hover: hover) {
+	[data-ui-kit='social']
+		[data-slot='checkbox']:hover:not([data-disabled])
+		[data-slot='checkbox-control']:not([data-variant='unstyled'])[data-unchecked] {
+		border-color: color-mix(in srgb, var(--ring) 50%, transparent);
+	}
 }
 
 [data-ui-kit='social'] [data-slot='checkbox-control']:not([data-variant='unstyled']):focus-visible {

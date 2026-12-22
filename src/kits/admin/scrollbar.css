@@ -33,10 +33,12 @@
 	border-radius: 999px;
 }
 
-[data-ui-kit='admin']::-webkit-scrollbar-thumb:hover,
-[data-ui-kit='admin']
-	*:not([data-slot='modal-overlay']):not([data-slot='bottom-sheet-overlay']):not(
-		[data-slot='drawer-overlay']
-	)::-webkit-scrollbar-thumb:hover {
-	background-color: var(--scrollbar-thumb-hover);
+@media (hover: hover) {
+	[data-ui-kit='admin']::-webkit-scrollbar-thumb:hover,
+	[data-ui-kit='admin']
+		*:not([data-slot='modal-overlay']):not([data-slot='bottom-sheet-overlay']):not(
+			[data-slot='drawer-overlay']
+		)::-webkit-scrollbar-thumb:hover {
+		background-color: var(--scrollbar-thumb-hover);
+	}
 }

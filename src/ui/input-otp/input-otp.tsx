@@ -2,6 +2,7 @@
 
 import { OTPInput, OTPInputContext } from 'input-otp'
 import {
+	useMemo,
 	forwardRef,
 	useContext,
 	type HTMLAttributes,
@@ -59,8 +60,13 @@ const InputOTPRoot = forwardRef<HTMLInputElement, IInputOTPRootProps>(
 		},
 		ref,
 	): ReactElement => {
+		const contextValue = useMemo(
+			() => ({ size, isDisabled, isInvalid }),
+			[size, isDisabled, isInvalid],
+		)
+
 		return (
-			<Context.Provider value={{ size, isDisabled, isInvalid }}>
+			<Context.Provider value={contextValue}>
 				<div
 					data-slot="input-otp"
 					data-size={size}

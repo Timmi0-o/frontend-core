@@ -1,6 +1,7 @@
 'use client'
 
 import {
+	useMemo,
 	forwardRef,
 	useCallback,
 	useState,
@@ -81,14 +82,17 @@ const InputGroupRoot = ({
 		setIsPasswordVisible((current) => !current)
 	}, [])
 
+	const contextValue = useMemo(
+		() => ({
+			isPasswordVisible,
+			isDisabled,
+			togglePasswordVisibility,
+		}),
+		[isPasswordVisible, isDisabled, togglePasswordVisibility],
+	)
+
 	return (
-		<Context.Provider
-			value={{
-				isPasswordVisible,
-				isDisabled,
-				togglePasswordVisibility,
-			}}
-		>
+		<Context.Provider value={contextValue}>
 			<Input.Root
 				size={size}
 				invalid={isInvalid}

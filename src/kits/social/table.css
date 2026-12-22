@@ -257,10 +257,12 @@
 	user-select: none;
 }
 
-[data-ui-kit='social']
-	[data-slot='table-root']
-	[data-slot='table-header-cell-content']:not([data-variant='unstyled'])[data-sortable]:hover {
-	color: var(--header);
+@media (hover: hover) {
+	[data-ui-kit='social']
+		[data-slot='table-root']
+		[data-slot='table-header-cell-content']:not([data-variant='unstyled'])[data-sortable]:hover {
+		color: var(--header);
+	}
 }
 
 [data-ui-kit='social']

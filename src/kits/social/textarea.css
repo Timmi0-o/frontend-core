@@ -23,8 +23,11 @@
 	color: var(--muted-foreground);
 }
 
-[data-ui-kit='social'] [data-slot='textarea']:not([data-variant='unstyled']):hover:not(:disabled) {
-	border-color: color-mix(in srgb, var(--ring) 40%, transparent);
+@media (hover: hover) {
+	[data-ui-kit='social']
+		[data-slot='textarea']:not([data-variant='unstyled']):hover:not(:disabled) {
+		border-color: color-mix(in srgb, var(--ring) 40%, transparent);
+	}
 }
 
 [data-ui-kit='social'] [data-slot='textarea']:not([data-variant='unstyled']):focus {

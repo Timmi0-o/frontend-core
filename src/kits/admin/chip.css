@@ -25,8 +25,10 @@
 		color var(--motion-duration-fast) var(--motion-easing-control);
 }
 
-[data-ui-kit='admin'] [data-slot='chip']:not([data-variant='unstyled'])[data-clickable]:hover {
-	background: var(--default-hover);
+@media (hover: hover) {
+	[data-ui-kit='admin'] [data-slot='chip']:not([data-variant='unstyled'])[data-clickable]:hover {
+		background: var(--default-hover);
+	}
 }
 
 [data-ui-kit='admin'] [data-slot='chip']:not([data-variant='unstyled'])[data-variant='secondary'] {
@@ -34,11 +36,13 @@
 	color: var(--default-soft-foreground);
 }
 
-[data-ui-kit='admin']
-	[data-slot='chip']:not(
-		[data-variant='unstyled']
-	)[data-variant='secondary'][data-clickable]:hover {
-	background: var(--default-soft-hover);
+@media (hover: hover) {
+	[data-ui-kit='admin']
+		[data-slot='chip']:not(
+			[data-variant='unstyled']
+		)[data-variant='secondary'][data-clickable]:hover {
+		background: var(--default-soft-hover);
+	}
 }
 
 [data-ui-kit='admin'] [data-slot='chip']:not([data-variant='unstyled'])[data-variant='accent'] {
@@ -61,9 +65,13 @@
 	color: var(--warning-soft-foreground);
 }
 
-[data-ui-kit='admin']
-	[data-slot='chip']:not([data-variant='unstyled'])[data-variant='warning'][data-clickable]:hover {
-	background: var(--warning-soft-hover);
+@media (hover: hover) {
+	[data-ui-kit='admin']
+		[data-slot='chip']:not(
+			[data-variant='unstyled']
+		)[data-variant='warning'][data-clickable]:hover {
+		background: var(--warning-soft-hover);
+	}
 }
 
 [data-ui-kit='admin'] [data-slot='chip']:not([data-variant='unstyled'])[data-variant='danger'] {
@@ -71,9 +79,11 @@
 	color: var(--danger-foreground);
 }
 
-[data-ui-kit='admin']
-	[data-slot='chip']:not([data-variant='unstyled'])[data-variant='danger'][data-clickable]:hover {
-	background: var(--danger-hover);
+@media (hover: hover) {
+	[data-ui-kit='admin']
+		[data-slot='chip']:not([data-variant='unstyled'])[data-variant='danger'][data-clickable]:hover {
+		background: var(--danger-hover);
+	}
 }
 
 [data-ui-kit='admin']
@@ -82,11 +92,13 @@
 	color: var(--danger-soft-foreground);
 }
 
-[data-ui-kit='admin']
-	[data-slot='chip']:not(
-		[data-variant='unstyled']
-	)[data-variant='soft-danger'][data-clickable]:hover {
-	background: var(--danger-soft-hover);
+@media (hover: hover) {
+	[data-ui-kit='admin']
+		[data-slot='chip']:not(
+			[data-variant='unstyled']
+		)[data-variant='soft-danger'][data-clickable]:hover {
+		background: var(--danger-soft-hover);
+	}
 }
 
 [data-ui-kit='admin'] [data-slot='chip']:not([data-variant='unstyled'])[data-variant='info'] {

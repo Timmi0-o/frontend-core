@@ -45,9 +45,11 @@
 	white-space: nowrap;
 }
 
-[data-ui-kit='admin'] [data-slot='breadcrumbs-link']:not([data-variant='unstyled']):hover {
-	color: var(--muted);
-	text-decoration: underline;
+@media (hover: hover) {
+	[data-ui-kit='admin'] [data-slot='breadcrumbs-link']:not([data-variant='unstyled']):hover {
+		color: var(--muted);
+		text-decoration: underline;
+	}
 }
 
 [data-ui-kit='admin'] [data-slot='breadcrumbs-current']:not([data-variant='unstyled']) {
@@ -71,9 +73,11 @@
 	text-decoration: none;
 }
 
-[data-ui-kit='admin'] [data-slot='breadcrumbs-home']:not([data-variant='unstyled']):hover {
-	background: var(--default);
-	color: var(--foreground);
+@media (hover: hover) {
+	[data-ui-kit='admin'] [data-slot='breadcrumbs-home']:not([data-variant='unstyled']):hover {
+		background: var(--default);
+		color: var(--foreground);
+	}
 }
 
 [data-ui-kit='admin'] [data-slot='breadcrumbs-home']:not([data-variant='unstyled']) svg {
@@ -125,15 +129,17 @@
 	padding: 0;
 }
 
-[data-ui-kit='admin']
-	[data-slot='breadcrumbs'][data-variant='solid']
-	[data-slot='breadcrumbs-link']:not([data-variant='unstyled']):hover,
-[data-ui-kit='admin']
-	[data-slot='breadcrumbs'][data-variant='solid']
-	[data-slot='breadcrumbs-home']:not([data-variant='unstyled']):hover {
-	background: var(--default-hover);
-	color: var(--foreground);
-	text-decoration: none;
+@media (hover: hover) {
+	[data-ui-kit='admin']
+		[data-slot='breadcrumbs'][data-variant='solid']
+		[data-slot='breadcrumbs-link']:not([data-variant='unstyled']):hover,
+	[data-ui-kit='admin']
+		[data-slot='breadcrumbs'][data-variant='solid']
+		[data-slot='breadcrumbs-home']:not([data-variant='unstyled']):hover {
+		background: var(--default-hover);
+		color: var(--foreground);
+		text-decoration: none;
+	}
 }
 
 [data-ui-kit='admin']
@@ -172,11 +178,13 @@
 	font-weight: 500;
 }
 
-[data-ui-kit='admin']
-	[data-slot='breadcrumbs'][data-variant='light']
-	[data-slot='breadcrumbs-link']:not([data-variant='unstyled']):hover {
-	color: var(--accent);
-	text-decoration: none;
+@media (hover: hover) {
+	[data-ui-kit='admin']
+		[data-slot='breadcrumbs'][data-variant='light']
+		[data-slot='breadcrumbs-link']:not([data-variant='unstyled']):hover {
+		color: var(--accent);
+		text-decoration: none;
+	}
 }
 
 [data-ui-kit='admin']
@@ -186,9 +194,11 @@
 	font-weight: 500;
 }
 
-[data-ui-kit='admin']
-	[data-slot='breadcrumbs'][data-variant='light']
-	[data-slot='breadcrumbs-home']:not([data-variant='unstyled']):hover {
-	background: var(--default);
-	color: var(--foreground);
+@media (hover: hover) {
+	[data-ui-kit='admin']
+		[data-slot='breadcrumbs'][data-variant='light']
+		[data-slot='breadcrumbs-home']:not([data-variant='unstyled']):hover {
+		background: var(--default);
+		color: var(--foreground);
+	}
 }

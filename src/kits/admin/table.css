@@ -89,9 +89,11 @@
 	cursor: pointer;
 }
 
-[data-ui-kit='admin']
-	[data-slot='table-header-cell']:not([data-variant='unstyled']):has([data-sortable]):hover {
-	color: var(--foreground);
+@media (hover: hover) {
+	[data-ui-kit='admin']
+		[data-slot='table-header-cell']:not([data-variant='unstyled']):has([data-sortable]):hover {
+		color: var(--foreground);
+	}
 }
 
 [data-ui-kit='admin']

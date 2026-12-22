@@ -37,9 +37,11 @@
 		border-color var(--motion-duration-fast) var(--motion-easing-control);
 }
 
-[data-ui-kit='social']
-	[data-slot='date-time-picker-input']:not([data-variant='unstyled']):hover:not(:disabled) {
-	background: var(--input-background-hover);
+@media (hover: hover) {
+	[data-ui-kit='social']
+		[data-slot='date-time-picker-input']:not([data-variant='unstyled']):hover:not(:disabled) {
+		background: var(--input-background-hover);
+	}
 }
 
 [data-ui-kit='social']
@@ -230,9 +232,11 @@
 	cursor: pointer;
 }
 
-[data-ui-kit='social']
-	[data-slot='date-time-picker-time-option']:not([data-variant='unstyled']):hover {
-	background: color-mix(in srgb, var(--text-primary) 6%, transparent);
+@media (hover: hover) {
+	[data-ui-kit='social']
+		[data-slot='date-time-picker-time-option']:not([data-variant='unstyled']):hover {
+		background: color-mix(in srgb, var(--text-primary) 6%, transparent);
+	}
 }
 
 [data-ui-kit='social']

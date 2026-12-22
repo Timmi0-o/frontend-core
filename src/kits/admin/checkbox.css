@@ -60,11 +60,13 @@
 	color: var(--text-primary);
 }
 
-[data-ui-kit='admin']
-	[data-slot='checkbox']:hover:not([data-disabled])
-	[data-slot='checkbox-control']:not([data-variant='unstyled'])[data-unchecked] {
-	border-color: var(--field-border-hover);
-	background: var(--field-hover);
+@media (hover: hover) {
+	[data-ui-kit='admin']
+		[data-slot='checkbox']:hover:not([data-disabled])
+		[data-slot='checkbox-control']:not([data-variant='unstyled'])[data-unchecked] {
+		border-color: var(--field-border-hover);
+		background: var(--field-hover);
+	}
 }
 
 [data-ui-kit='admin'] [data-slot='checkbox-control']:not([data-variant='unstyled']):focus-visible {

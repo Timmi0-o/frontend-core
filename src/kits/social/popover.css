@@ -91,3 +91,12 @@
 	font-size: 0.875rem;
 	overflow: hidden;
 }
+
+@media (hover: none) and (pointer: coarse) {
+	[data-ui-kit='social']
+		[data-slot='popover-content']:is([data-starting-style], [data-ending-style])
+		[data-slot='popover-panel']:not([data-variant='unstyled']) {
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+}

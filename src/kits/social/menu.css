@@ -59,17 +59,22 @@
 	opacity: 0.92;
 }
 
-[data-ui-kit='social'] [data-slot='dropdown-menu-item']:not([data-variant='unstyled']):hover,
 [data-ui-kit='social']
 	[data-slot='dropdown-menu-item']:not([data-variant='unstyled'])[data-highlighted],
 [data-ui-kit='social']
-	[data-slot='dropdown-menu-checkbox-item']:not([data-variant='unstyled']):hover,
-[data-ui-kit='social']
 	[data-slot='dropdown-menu-checkbox-item']:not([data-variant='unstyled'])[data-highlighted],
-[data-ui-kit='social'] [data-slot='context-menu-item']:not([data-variant='unstyled']):hover,
 [data-ui-kit='social']
 	[data-slot='context-menu-item']:not([data-variant='unstyled'])[data-highlighted] {
 	background: var(--menu-item-hover);
+}
+
+@media (hover: hover) {
+	[data-ui-kit='social'] [data-slot='dropdown-menu-item']:not([data-variant='unstyled']):hover,
+	[data-ui-kit='social']
+		[data-slot='dropdown-menu-checkbox-item']:not([data-variant='unstyled']):hover,
+	[data-ui-kit='social'] [data-slot='context-menu-item']:not([data-variant='unstyled']):hover {
+		background: var(--menu-item-hover);
+	}
 }
 
 [data-ui-kit='social']

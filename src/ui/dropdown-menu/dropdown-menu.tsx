@@ -1,4 +1,5 @@
-'use client'
+import { useMemo } from 'react'
+;('use client')
 
 import { Menu as MenuPrimitive } from '@base-ui/react/menu'
 import type { ReactElement, ReactNode } from 'react'
@@ -29,10 +30,12 @@ const DropdownMenuRoot = ({
 }: IDropdownMenuRootProps): ReactNode => {
 	const { hostRef, uiKit } = useInheritedUiKit()
 
+	const contextValue = useMemo(() => ({ uiKit }), [uiKit])
+
 	return (
 		<MenuPrimitive.Root data-slot="dropdown-menu" data-variant={variant} modal={modal} {...props}>
 			<span ref={hostRef} hidden />
-			<Context.Provider value={{ uiKit }}>{children as ReactNode}</Context.Provider>
+			<Context.Provider value={contextValue}>{children as ReactNode}</Context.Provider>
 		</MenuPrimitive.Root>
 	)
 }

@@ -154,11 +154,13 @@
 	font-size: 1rem;
 }
 
-[data-ui-kit='social']
-	[data-slot='tab']:not([data-variant='unstyled']):hover:not(:disabled):not([data-disabled]):not(
-		[data-type='action']
-	):not([data-active]) {
-	color: var(--foreground);
+@media (hover: hover) {
+	[data-ui-kit='social']
+		[data-slot='tab']:not([data-variant='unstyled']):hover:not(:disabled):not([data-disabled]):not(
+			[data-type='action']
+		):not([data-active]) {
+		color: var(--foreground);
+	}
 }
 
 [data-ui-kit='social'] [data-slot='tab']:not([data-variant='unstyled']):focus-visible {

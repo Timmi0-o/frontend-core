@@ -18,16 +18,20 @@
 		box-shadow var(--motion-duration-fast) var(--motion-easing-control);
 }
 
-[data-ui-kit='admin']
-	[data-slot='switch']:not([data-variant='unstyled']):hover:not([data-disabled]):not(
-		[data-checked]
-	) {
-	background: color-mix(in oklab, var(--default), transparent 20%);
+@media (hover: hover) {
+	[data-ui-kit='admin']
+		[data-slot='switch']:not([data-variant='unstyled']):hover:not([data-disabled]):not(
+			[data-checked]
+		) {
+		background: color-mix(in oklab, var(--default), transparent 20%);
+	}
 }
 
-[data-ui-kit='admin']
-	[data-slot='switch']:not([data-variant='unstyled']):hover:not([data-disabled])[data-checked] {
-	background: var(--accent-hover);
+@media (hover: hover) {
+	[data-ui-kit='admin']
+		[data-slot='switch']:not([data-variant='unstyled']):hover:not([data-disabled])[data-checked] {
+		background: var(--accent-hover);
+	}
 }
 
 [data-ui-kit='admin'] [data-slot='switch']:not([data-variant='unstyled']):focus-visible {

@@ -131,14 +131,18 @@
 	right: calc(var(--drawer-inset, 0px) + 12px);
 }
 
-[data-ui-kit='admin']
-	[data-slot='modal-close-button']:not([data-variant='unstyled']):not([data-custom-control]):hover,
-[data-ui-kit='admin']
-	[data-slot='drawer-close-button']:not([data-variant='unstyled']):not(
-		[data-custom-control]
-	):hover {
-	background: color-mix(in srgb, var(--foreground) 10%, var(--default));
-	color: var(--foreground);
+@media (hover: hover) {
+	[data-ui-kit='admin']
+		[data-slot='modal-close-button']:not([data-variant='unstyled']):not(
+			[data-custom-control]
+		):hover,
+	[data-ui-kit='admin']
+		[data-slot='drawer-close-button']:not([data-variant='unstyled']):not(
+			[data-custom-control]
+		):hover {
+		background: color-mix(in srgb, var(--foreground) 10%, var(--default));
+		color: var(--foreground);
+	}
 }
 
 html.dark
@@ -162,27 +166,39 @@ html.dark
 	background: var(--default);
 }
 
-html.dark
-	[data-ui-kit='admin']
-	[data-slot='modal-close-button']:not([data-variant='unstyled']):not([data-custom-control]):hover,
-.dark
-	[data-ui-kit='admin']
-	[data-slot='modal-close-button']:not([data-variant='unstyled']):not([data-custom-control]):hover,
-[data-theme='dark']
-	[data-ui-kit='admin']
-	[data-slot='modal-close-button']:not([data-variant='unstyled']):not([data-custom-control]):hover,
-html.dark
-	[data-ui-kit='admin']
-	[data-slot='drawer-close-button']:not([data-variant='unstyled']):not([data-custom-control]):hover,
-.dark
-	[data-ui-kit='admin']
-	[data-slot='drawer-close-button']:not([data-variant='unstyled']):not([data-custom-control]):hover,
-[data-theme='dark']
-	[data-ui-kit='admin']
-	[data-slot='drawer-close-button']:not([data-variant='unstyled']):not(
-		[data-custom-control]
-	):hover {
-	background: color-mix(in srgb, var(--foreground) 10%, var(--default));
+@media (hover: hover) {
+	html.dark
+		[data-ui-kit='admin']
+		[data-slot='modal-close-button']:not([data-variant='unstyled']):not(
+			[data-custom-control]
+		):hover,
+	.dark
+		[data-ui-kit='admin']
+		[data-slot='modal-close-button']:not([data-variant='unstyled']):not(
+			[data-custom-control]
+		):hover,
+	[data-theme='dark']
+		[data-ui-kit='admin']
+		[data-slot='modal-close-button']:not([data-variant='unstyled']):not(
+			[data-custom-control]
+		):hover,
+	html.dark
+		[data-ui-kit='admin']
+		[data-slot='drawer-close-button']:not([data-variant='unstyled']):not(
+			[data-custom-control]
+		):hover,
+	.dark
+		[data-ui-kit='admin']
+		[data-slot='drawer-close-button']:not([data-variant='unstyled']):not(
+			[data-custom-control]
+		):hover,
+	[data-theme='dark']
+		[data-ui-kit='admin']
+		[data-slot='drawer-close-button']:not([data-variant='unstyled']):not(
+			[data-custom-control]
+		):hover {
+		background: color-mix(in srgb, var(--foreground) 10%, var(--default));
+	}
 }
 
 [data-ui-kit='admin']

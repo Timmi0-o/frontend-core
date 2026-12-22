@@ -1,4 +1,5 @@
-'use client'
+import { useMemo } from 'react'
+;('use client')
 
 import { ContextMenu as ContextMenuPrimitive } from '@base-ui/react/context-menu'
 import type { ReactElement, ReactNode } from 'react'
@@ -49,10 +50,12 @@ const ContextMenuRoot = ({
 }: IContextMenuRootProps): ReactNode => {
 	const { hostRef, uiKit } = useInheritedUiKit()
 
+	const contextValue = useMemo(() => ({ uiKit }), [uiKit])
+
 	return (
 		<ContextMenuPrimitive.Root data-slot="context-menu" data-variant={variant} {...props}>
 			<span ref={hostRef} hidden />
-			<Context.Provider value={{ uiKit }}>{children as ReactNode}</Context.Provider>
+			<Context.Provider value={contextValue}>{children as ReactNode}</Context.Provider>
 		</ContextMenuPrimitive.Root>
 	)
 }

@@ -63,9 +63,11 @@
 	box-shadow: var(--button-primary-shadow);
 }
 
-[data-ui-kit='social']
-	[data-slot='button']:not([data-variant='unstyled'])[data-variant='primary']:hover {
-	background: color-mix(in srgb, var(--primary) 90%, transparent);
+@media (hover: hover) {
+	[data-ui-kit='social']
+		[data-slot='button']:not([data-variant='unstyled'])[data-variant='primary']:hover {
+		background: color-mix(in srgb, var(--primary) 90%, transparent);
+	}
 }
 
 [data-ui-kit='social']
@@ -75,12 +77,17 @@
 }
 
 [data-ui-kit='social']
-	[data-slot='button']:not([data-variant='unstyled'])[data-variant='secondary']:hover,
-[data-ui-kit='social']
 	[data-slot='button']:not(
 		[data-variant='unstyled']
 	)[data-variant='secondary'][aria-expanded='true'] {
 	background: color-mix(in srgb, var(--secondary) 80%, transparent);
+}
+
+@media (hover: hover) {
+	[data-ui-kit='social']
+		[data-slot='button']:not([data-variant='unstyled'])[data-variant='secondary']:hover {
+		background: color-mix(in srgb, var(--secondary) 80%, transparent);
+	}
 }
 
 [data-ui-kit='social']
@@ -89,9 +96,11 @@
 	color: var(--foreground);
 }
 
-[data-ui-kit='social']
-	[data-slot='button']:not([data-variant='unstyled'])[data-variant='tertiary']:hover {
-	background: color-mix(in srgb, var(--foreground) 8%, transparent);
+@media (hover: hover) {
+	[data-ui-kit='social']
+		[data-slot='button']:not([data-variant='unstyled'])[data-variant='tertiary']:hover {
+		background: color-mix(in srgb, var(--foreground) 8%, transparent);
+	}
 }
 
 [data-ui-kit='social'] [data-slot='button']:not([data-variant='unstyled'])[data-variant='outline'] {
@@ -102,12 +111,17 @@
 }
 
 [data-ui-kit='social']
-	[data-slot='button']:not([data-variant='unstyled'])[data-variant='outline']:hover,
-[data-ui-kit='social']
 	[data-slot='button']:not(
 		[data-variant='unstyled']
 	)[data-variant='outline'][aria-expanded='true'] {
 	background: var(--surface-hover);
+}
+
+@media (hover: hover) {
+	[data-ui-kit='social']
+		[data-slot='button']:not([data-variant='unstyled'])[data-variant='outline']:hover {
+		background: var(--surface-hover);
+	}
 }
 
 [data-ui-kit='social'] [data-slot='button']:not([data-variant='unstyled'])[data-variant='ghost'] {
@@ -116,11 +130,17 @@
 }
 
 [data-ui-kit='social']
-	[data-slot='button']:not([data-variant='unstyled'])[data-variant='ghost']:hover,
-[data-ui-kit='social']
 	[data-slot='button']:not([data-variant='unstyled'])[data-variant='ghost'][aria-expanded='true'] {
 	background: var(--surface-hover);
 	color: var(--foreground);
+}
+
+@media (hover: hover) {
+	[data-ui-kit='social']
+		[data-slot='button']:not([data-variant='unstyled'])[data-variant='ghost']:hover {
+		background: var(--surface-hover);
+		color: var(--foreground);
+	}
 }
 
 [data-ui-kit='social'] [data-slot='button']:not([data-variant='unstyled'])[data-variant='light'] {
@@ -130,9 +150,11 @@
 	text-underline-offset: 4px;
 }
 
-[data-ui-kit='social']
-	[data-slot='button']:not([data-variant='unstyled'])[data-variant='light']:hover {
-	text-decoration: underline;
+@media (hover: hover) {
+	[data-ui-kit='social']
+		[data-slot='button']:not([data-variant='unstyled'])[data-variant='light']:hover {
+		text-decoration: underline;
+	}
 }
 
 [data-ui-kit='social'] [data-slot='button']:not([data-variant='unstyled'])[data-variant='danger'] {
@@ -140,9 +162,11 @@
 	color: var(--destructive);
 }
 
-[data-ui-kit='social']
-	[data-slot='button']:not([data-variant='unstyled'])[data-variant='danger']:hover {
-	background: var(--button-danger-hover);
+@media (hover: hover) {
+	[data-ui-kit='social']
+		[data-slot='button']:not([data-variant='unstyled'])[data-variant='danger']:hover {
+		background: var(--button-danger-hover);
+	}
 }
 
 [data-ui-kit='social']
@@ -157,9 +181,11 @@
 	color: var(--danger-soft-foreground);
 }
 
-[data-ui-kit='social']
-	[data-slot='button']:not([data-variant='unstyled'])[data-variant='soft-danger']:hover {
-	background: var(--danger-soft-hover);
+@media (hover: hover) {
+	[data-ui-kit='social']
+		[data-slot='button']:not([data-variant='unstyled'])[data-variant='soft-danger']:hover {
+		background: var(--danger-soft-hover);
+	}
 }
 
 [data-ui-kit='social'] [data-slot='button']:not([data-variant='unstyled'])[data-size='xxs'] {

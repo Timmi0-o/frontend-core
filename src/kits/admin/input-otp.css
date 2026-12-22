@@ -8,8 +8,10 @@
 	color: var(--header);
 }
 
-[data-ui-kit='admin'] [data-slot='input-otp-slot']:not([data-variant='unstyled']):hover {
-	background: var(--input-background-hover);
+@media (hover: hover) {
+	[data-ui-kit='admin'] [data-slot='input-otp-slot']:not([data-variant='unstyled']):hover {
+		background: var(--input-background-hover);
+	}
 }
 
 [data-ui-kit='admin'] [data-slot='input-otp-slot']:not([data-variant='unstyled'])[data-active] {

@@ -224,14 +224,14 @@
 @keyframes tg-overlay-surface-in {
 	0% {
 		opacity: 0;
-		transform: scale(var(--overlay-surface-scale-in));
-		animation-timing-function: var(--motion-easing-overlay-surface-expand);
+		transform: scale(0.8);
+		animation-timing-function: cubic-bezier(0.2, 0.9, 0.28, 1);
 	}
 
 	65% {
 		opacity: 1;
-		transform: scale(var(--overlay-surface-scale-peak));
-		animation-timing-function: var(--motion-easing-overlay-surface-settle);
+		transform: scale(1.01);
+		animation-timing-function: cubic-bezier(0.1, 0.75, 0.06, 1);
 	}
 
 	100% {
@@ -248,7 +248,7 @@
 
 	to {
 		opacity: 0;
-		transform: scale(var(--overlay-surface-scale-out));
+		transform: scale(0.9);
 	}
 }
 
