@@ -5,7 +5,7 @@
 	box-sizing: border-box;
 }
 
-[data-slot='drawer-surface'] {
+.fc-drawer-surface {
 	display: contents;
 }
 
@@ -14,108 +14,103 @@
  * Глобальный [data-base-ui-inert] нельзя: Base UI вешает его на контент
  * страницы при открытой модалке, и страница уезжает выше диалога.
  */
-[data-base-ui-inert]:has(+ [data-slot='popover-positioner']),
-[data-base-ui-inert]:has(+ [data-slot='dropdown-menu-positioner']),
-[data-base-ui-inert]:has(+ [data-slot='context-menu-positioner']) {
+[data-base-ui-inert]:has(+ .fc-popover-positioner),
+[data-base-ui-inert]:has(+ .fc-dropdown-menu-positioner),
+[data-base-ui-inert]:has(+ .fc-context-menu-positioner) {
 	z-index: 1205;
 }
 
 /* Жест скролла не уходит на страницу из оверлеев, списков и календаря. */
-[data-ui-kit]
-	:where(
-		[data-slot='calendar'],
-		[data-slot='date-picker-popover'],
-		[data-slot='date-picker-years'],
-		[data-slot='modal-body'],
-		[data-slot='bottom-sheet-content'],
-		[data-slot='bottom-sheet-body'],
-		[data-slot='drawer-content'],
-		[data-slot='drawer-surface'],
-		[data-slot='drawer-body'],
-		[data-slot='select-dropdown'],
-		[data-slot='select-dropdown-list'],
-		[data-slot='autocomplete-dropdown'],
-		[data-slot='autocomplete-dropdown-list'],
-		[data-slot='dropdown-menu-content'],
-		[data-slot='context-menu-content'],
-		[data-slot='popover-panel'],
-		[data-slot='photo-gallery-root']
-	) {
+:where(
+	.fc-calendar,
+	.fc-date-picker-popover,
+	.fc-date-picker-years,
+	.fc-modal-body,
+	.fc-bottom-sheet-content,
+	.fc-bottom-sheet-body,
+	.fc-drawer-content,
+	.fc-drawer-surface,
+	.fc-drawer-body,
+	.fc-select-dropdown,
+	.fc-select-dropdown-list,
+	.fc-autocomplete-dropdown,
+	.fc-autocomplete-dropdown-list,
+	.fc-dropdown-menu-content,
+	.fc-context-menu-content,
+	.fc-popover-panel,
+	.fc-photo-gallery-root
+) {
 	overscroll-behavior: contain;
 }
 
 /* Тонкий скроллбар в акценте кита — только у реальных скролл-контейнеров. */
-[data-ui-kit]
-	:where(
-		[data-slot='date-picker-years'],
-		[data-slot='modal-body'],
-		[data-slot='bottom-sheet-body'],
-		[data-slot='drawer-body'],
-		[data-slot='select-dropdown'],
-		[data-slot='select-dropdown-list'],
-		[data-slot='autocomplete-dropdown'],
-		[data-slot='autocomplete-dropdown-list'],
-		[data-slot='table-scroll'],
-		[data-slot='textarea'],
-		[data-slot='dropdown-menu-content'],
-		[data-slot='context-menu-content']
-	) {
+:where(
+	.fc-date-picker-years,
+	.fc-modal-body,
+	.fc-bottom-sheet-body,
+	.fc-drawer-body,
+	.fc-select-dropdown,
+	.fc-select-dropdown-list,
+	.fc-autocomplete-dropdown,
+	.fc-autocomplete-dropdown-list,
+	.fc-table-scroll,
+	.fc-textarea,
+	.fc-dropdown-menu-content,
+	.fc-context-menu-content
+) {
 	scrollbar-width: thin;
 	scrollbar-color: color-mix(in srgb, var(--main-blue) 55%, transparent) transparent;
 }
 
-[data-ui-kit]
-	:where(
-		[data-slot='date-picker-years'],
-		[data-slot='modal-body'],
-		[data-slot='bottom-sheet-body'],
-		[data-slot='drawer-body'],
-		[data-slot='select-dropdown'],
-		[data-slot='select-dropdown-list'],
-		[data-slot='autocomplete-dropdown'],
-		[data-slot='autocomplete-dropdown-list'],
-		[data-slot='table-scroll'],
-		[data-slot='textarea'],
-		[data-slot='dropdown-menu-content'],
-		[data-slot='context-menu-content']
-	)::-webkit-scrollbar {
+:where(
+	.fc-date-picker-years,
+	.fc-modal-body,
+	.fc-bottom-sheet-body,
+	.fc-drawer-body,
+	.fc-select-dropdown,
+	.fc-select-dropdown-list,
+	.fc-autocomplete-dropdown,
+	.fc-autocomplete-dropdown-list,
+	.fc-table-scroll,
+	.fc-textarea,
+	.fc-dropdown-menu-content,
+	.fc-context-menu-content
+)::-webkit-scrollbar {
 	width: 4px;
 	height: 4px;
 }
 
-[data-ui-kit]
-	:where(
-		[data-slot='date-picker-years'],
-		[data-slot='modal-body'],
-		[data-slot='bottom-sheet-body'],
-		[data-slot='drawer-body'],
-		[data-slot='select-dropdown'],
-		[data-slot='select-dropdown-list'],
-		[data-slot='autocomplete-dropdown'],
-		[data-slot='autocomplete-dropdown-list'],
-		[data-slot='table-scroll'],
-		[data-slot='textarea'],
-		[data-slot='dropdown-menu-content'],
-		[data-slot='context-menu-content']
-	)::-webkit-scrollbar-track {
+:where(
+	.fc-date-picker-years,
+	.fc-modal-body,
+	.fc-bottom-sheet-body,
+	.fc-drawer-body,
+	.fc-select-dropdown,
+	.fc-select-dropdown-list,
+	.fc-autocomplete-dropdown,
+	.fc-autocomplete-dropdown-list,
+	.fc-table-scroll,
+	.fc-textarea,
+	.fc-dropdown-menu-content,
+	.fc-context-menu-content
+)::-webkit-scrollbar-track {
 	background: transparent;
 }
 
-[data-ui-kit]
-	:where(
-		[data-slot='date-picker-years'],
-		[data-slot='modal-body'],
-		[data-slot='bottom-sheet-body'],
-		[data-slot='drawer-body'],
-		[data-slot='select-dropdown'],
-		[data-slot='select-dropdown-list'],
-		[data-slot='autocomplete-dropdown'],
-		[data-slot='autocomplete-dropdown-list'],
-		[data-slot='table-scroll'],
-		[data-slot='textarea'],
-		[data-slot='dropdown-menu-content'],
-		[data-slot='context-menu-content']
-	)::-webkit-scrollbar-thumb {
+:where(
+	.fc-date-picker-years,
+	.fc-modal-body,
+	.fc-bottom-sheet-body,
+	.fc-drawer-body,
+	.fc-select-dropdown,
+	.fc-select-dropdown-list,
+	.fc-autocomplete-dropdown,
+	.fc-autocomplete-dropdown-list,
+	.fc-table-scroll,
+	.fc-textarea,
+	.fc-dropdown-menu-content,
+	.fc-context-menu-content
+)::-webkit-scrollbar-thumb {
 	background-color: color-mix(in srgb, var(--main-blue) 55%, transparent);
 	border-radius: 999px;
 }

@@ -14,6 +14,7 @@ import {
 } from 'react'
 
 import { cn } from '@/core/cn'
+import { getSlotClassName } from '@/core/slot-class-name'
 import type { TSlotVariant } from '@/core/slot-variant'
 import { useMobileCondition, type TMobileCondition } from '@/hooks/use-mobile-condition'
 
@@ -304,7 +305,11 @@ const AdaptiveDialogTitle = ({
 
 	if (shell === 'sheet') {
 		return (
-			<h2 data-slot="modal-title" data-variant={variant} className={className}>
+			<h2
+				data-slot="modal-title"
+				data-variant={variant}
+				className={cn(getSlotClassName('modal-title', variant), className)}
+			>
 				{children}
 			</h2>
 		)

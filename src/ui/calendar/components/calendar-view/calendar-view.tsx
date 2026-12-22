@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactElement } from 'react'
 
 import { cn } from '@/core/cn'
+import { getSlotClassName } from '@/core/slot-class-name'
 import type {
 	TDatePickerVariant,
 	TDatePickerViewMode,
@@ -93,20 +94,25 @@ const CalendarDaysPanel = ({
 	const caption = new Intl.DateTimeFormat(locale, MONTH_CAPTION_FORMAT_OPTIONS).format(month)
 
 	return (
-		<div data-slot="date-picker-month-panel">
-			{isCaptionVisible ? <p data-slot="date-picker-month-caption">{caption}</p> : null}
-			<div data-slot="date-picker-weekdays">
+		<div data-slot="date-picker-month-panel" className="fc-date-picker-month-panel">
+			{isCaptionVisible ? (
+				<p data-slot="date-picker-month-caption" className="fc-date-picker-month-caption">
+					{caption}
+				</p>
+			) : null}
+			<div data-slot="date-picker-weekdays" className="fc-date-picker-weekdays">
 				{weekdays.map((weekday, index) => (
 					<div
 						key={weekday}
 						data-slot="date-picker-weekday"
 						data-weekend={isWeekendDay(new Date(2024, 0, 1 + index)) ? '' : undefined}
+						className="fc-date-picker-weekday"
 					>
 						{weekday}
 					</div>
 				))}
 			</div>
-			<div data-slot="date-picker-days">
+			<div data-slot="date-picker-days" className="fc-date-picker-days">
 				{days.map((day) => {
 					if (isHideOutsideDays && day.isOutsideMonth) {
 						return (
@@ -115,6 +121,7 @@ const CalendarDaysPanel = ({
 								data-slot="date-picker-day"
 								data-empty=""
 								aria-hidden="true"
+								className="fc-date-picker-day"
 							/>
 						)
 					}
@@ -142,6 +149,7 @@ const CalendarDaysPanel = ({
 							data-weekend={isWeekendDay(day.date) ? '' : undefined}
 							onClick={() => handleSelectDate(day.date)}
 							onPointerEnter={() => onRangeDayPointerEnter?.(day.date)}
+							className="fc-date-picker-day"
 						>
 							{day.date.getDate()}
 						</button>
@@ -371,18 +379,19 @@ export const CalendarView = ({
 			data-view={viewMode}
 			data-range-picking={rangePickStartDate != null ? '' : undefined}
 			data-month-count={viewMode === 'days' && isMultiMonth ? String(monthCount) : undefined}
-			className={cn(className)}
+			className={cn(getSlotClassName('date-picker-popover', variant), className)}
 			onWheel={(event) => {
 				event.stopPropagation()
 			}}
 		>
-			<div data-slot="date-picker-nav">
+			<div data-slot="date-picker-nav" className="fc-date-picker-nav">
 				<button
 					type="button"
 					data-slot="date-picker-nav-previous"
 					onClick={handleNavigatePrevious}
 					disabled={isPrevDisabled}
 					aria-label={previousLabel}
+					className="fc-date-picker-nav-previous"
 				>
 					<ChevronLeftIcon />
 				</button>
@@ -394,6 +403,7 @@ export const CalendarView = ({
 							data-open={viewMode === 'months' ? '' : undefined}
 							onClick={handleToggleMonthPicker}
 							aria-expanded={viewMode === 'months'}
+							className="fc-date-picker-month-toggle"
 						>
 							{monthLabel}
 						</button>
@@ -404,6 +414,7 @@ export const CalendarView = ({
 						data-open={isYearView ? '' : undefined}
 						onClick={handleToggleYearPicker}
 						aria-expanded={isYearView}
+						className="fc-date-picker-year-toggle"
 					>
 						{yearToggleLabel}
 					</button>
@@ -414,13 +425,14 @@ export const CalendarView = ({
 					onClick={handleNavigateNext}
 					disabled={isNextDisabled}
 					aria-label={nextLabel}
+					className="fc-date-picker-nav-next"
 				>
 					<ChevronRightIcon />
 				</button>
 			</div>
 
 			{viewMode === 'months' ? (
-				<div data-slot="date-picker-months">
+				<div data-slot="date-picker-months" className="fc-date-picker-months">
 					{monthLabels.map((monthName, monthIndex) => (
 						<button
 							key={monthName}
@@ -430,6 +442,7 @@ export const CalendarView = ({
 							data-selected={visibleMonth.getMonth() === monthIndex ? '' : undefined}
 							data-disabled={isMonthDisabled(monthIndex) ? '' : undefined}
 							onClick={() => handleSelectMonth(monthIndex)}
+							className="fc-date-picker-month"
 						>
 							{monthName}
 						</button>
@@ -449,6 +462,7 @@ export const CalendarView = ({
 							container.scrollTop < container.scrollHeight - container.clientHeight - 1,
 						)
 					}}
+					className="fc-date-picker-years"
 				>
 					{yearRange.map((year) => {
 						const isDisabled = isYearDisabled(year)
@@ -463,6 +477,7 @@ export const CalendarView = ({
 								data-current={currentYear === year ? '' : undefined}
 								data-disabled={isDisabled ? '' : undefined}
 								onClick={() => handleSelectYear(year)}
+								className="fc-date-picker-year"
 							>
 								{year}
 							</button>
@@ -476,6 +491,9 @@ export const CalendarView = ({
 					ref={daysPanelsRef}
 					data-slot={isMultiMonth ? 'date-picker-month-panels' : 'date-picker-days-root'}
 					onPointerLeave={handleRangeDayPointerLeave}
+					className={getSlotClassName(
+						isMultiMonth ? 'date-picker-month-panels' : 'date-picker-days-root',
+					)}
 				>
 					{visibleMonths.map((month) => (
 						<CalendarDaysPanel
@@ -507,6 +525,7 @@ export const CalendarView = ({
 					data-slot="calendar-today"
 					disabled={isTodayDisabled}
 					onClick={handleSelectToday}
+					className="fc-calendar-today"
 				>
 					{todayLabel}
 				</button>

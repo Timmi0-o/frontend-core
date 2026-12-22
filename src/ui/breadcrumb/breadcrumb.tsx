@@ -3,6 +3,7 @@
 import type { ComponentProps, ReactElement } from 'react'
 
 import { cn } from '@/core/cn'
+import { getSlotClassName } from '@/core/slot-class-name'
 import type { TSlotVariant } from '@/core/slot-variant'
 
 /**
@@ -34,7 +35,7 @@ export const Breadcrumb = ({
 			{...props}
 			data-slot="breadcrumbs"
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('breadcrumbs', variant), className)}
 		/>
 	)
 }
@@ -75,7 +76,12 @@ export const BreadcrumbItem = ({
 	...props
 }: ComponentProps<'li'> & { variant?: TSlotVariant }): ReactElement => {
 	return (
-		<li data-slot="breadcrumbs-item" data-variant={variant} className={cn(className)} {...props} />
+		<li
+			data-slot="breadcrumbs-item"
+			data-variant={variant}
+			className={cn(getSlotClassName('breadcrumbs-item', variant), className)}
+			{...props}
+		/>
 	)
 }
 
@@ -93,7 +99,12 @@ export const BreadcrumbLink = ({
 	...props
 }: ComponentProps<'a'> & { variant?: TSlotVariant }): ReactElement => {
 	return (
-		<a data-slot="breadcrumbs-link" data-variant={variant} className={cn(className)} {...props} />
+		<a
+			data-slot="breadcrumbs-link"
+			data-variant={variant}
+			className={cn(getSlotClassName('breadcrumbs-link', variant), className)}
+			{...props}
+		/>
 	)
 }
 
@@ -115,7 +126,7 @@ export const BreadcrumbPage = ({
 			data-slot="breadcrumbs-current"
 			data-variant={variant}
 			aria-current="page"
-			className={cn(className)}
+			className={cn(getSlotClassName('breadcrumbs-current', variant), className)}
 			{...props}
 		/>
 	)
@@ -139,7 +150,7 @@ export const BreadcrumbSeparator = ({
 		<span
 			data-slot="breadcrumbs-separator"
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('breadcrumbs-separator', variant), className)}
 			{...props}
 		>
 			{children}
@@ -165,7 +176,7 @@ export const BreadcrumbEllipsis = ({
 		<span
 			data-slot="breadcrumb-ellipsis"
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('breadcrumb-ellipsis', variant), className)}
 			{...props}
 		>
 			{children}

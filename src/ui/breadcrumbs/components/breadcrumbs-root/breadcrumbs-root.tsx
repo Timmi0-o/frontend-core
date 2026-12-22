@@ -3,6 +3,7 @@
 import { Children, isValidElement, type ReactElement, type ReactNode } from 'react'
 
 import { cn } from '@/core/cn'
+import { getSlotClassName } from '@/core/slot-class-name'
 
 import {
 	BREADCRUMBS_DISPLAY_NAMES,
@@ -43,7 +44,7 @@ export const BreadcrumbsRoot = ({
 		<nav
 			data-slot="breadcrumbs"
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('breadcrumbs', variant), className)}
 			aria-label={ariaLabel}
 		>
 			<ol>

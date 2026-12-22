@@ -1,4 +1,4 @@
-[data-ui-kit='social'] [data-slot='skeleton']:not([data-variant='unstyled']) {
+.fc-skeleton {
 	position: relative;
 	overflow: hidden;
 	border-radius: var(--radius-2xl);
@@ -6,7 +6,7 @@
 	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 4%, transparent);
 }
 
-[data-ui-kit='social'] [data-slot='skeleton']:not([data-variant='unstyled'])::after {
+.fc-skeleton::after {
 	content: '';
 	pointer-events: none;
 	position: absolute;
@@ -38,7 +38,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	[data-ui-kit='social'] [data-slot='skeleton']:not([data-variant='unstyled'])::after {
+	.fc-skeleton::after {
 		animation: none;
 		opacity: 0;
 	}

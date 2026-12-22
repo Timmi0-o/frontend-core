@@ -16,6 +16,7 @@ import {
 } from 'react'
 
 import { cn } from '@/core/cn'
+import { getSlotClassName } from '@/core/slot-class-name'
 import { useMobileCondition, type TMobileCondition } from '@/hooks/use-mobile-condition'
 import { AdaptiveDialog } from '@/ui/adaptive-dialog/adaptive-dialog'
 import { assertMenuSectionChildren } from '@/ui/menu/assert-menu-section-children'
@@ -136,7 +137,7 @@ const AdaptiveDropdownMenuSheetTrigger = ({
 	return (
 		<button
 			id={id}
-			className={resolvedClassName}
+			className={cn(getSlotClassName('dropdown-menu-trigger', variant), resolvedClassName)}
 			style={resolvedStyle}
 			type="button"
 			disabled={isDisabled}
@@ -189,7 +190,7 @@ const AdaptiveDropdownMenuSheetContent = ({
 					data-slot="adaptive-dropdown-menu-sheet"
 					data-vaul-no-drag=""
 					role="menu"
-					className={cn(className)}
+					className={cn('fc-adaptive-dropdown-menu-sheet', className)}
 				>
 					{children}
 				</div>
@@ -302,9 +303,22 @@ const AdaptiveDropdownMenuSheetCheckboxItem = ({
 
 	const checkboxChildren = (
 		<>
-			<span data-slot="dropdown-menu-checkbox-item-label">{children}</span>
-			<span data-slot="dropdown-menu-checkbox-item-indicator">
-				{isChecked ? <span data-slot="dropdown-menu-checkbox-check" /> : null}
+			<span
+				data-slot="dropdown-menu-checkbox-item-label"
+				className="fc-dropdown-menu-checkbox-item-label"
+			>
+				{children}
+			</span>
+			<span
+				data-slot="dropdown-menu-checkbox-item-indicator"
+				className="fc-dropdown-menu-checkbox-item-indicator"
+			>
+				{isChecked ? (
+					<span
+						data-slot="dropdown-menu-checkbox-check"
+						className="fc-dropdown-menu-checkbox-check"
+					/>
+				) : null}
 			</span>
 		</>
 	)
@@ -320,7 +334,7 @@ const AdaptiveDropdownMenuSheetCheckboxItem = ({
 			data-variant={variant}
 			data-disabled={disabled ? '' : undefined}
 			data-checked={isChecked ? '' : undefined}
-			className={cn(resolvedClassName)}
+			className={cn(getSlotClassName('dropdown-menu-checkbox-item', variant), resolvedClassName)}
 			onClick={(event) => {
 				handleClick(Object.assign(event, { preventBaseUIHandler() {} }))
 			}}
@@ -356,7 +370,7 @@ const AdaptiveDropdownMenuSeparator = ({
 			data-slot="dropdown-menu-separator"
 			data-variant={variant}
 			role="separator"
-			className={cn(className)}
+			className={cn(getSlotClassName('dropdown-menu-separator', variant), className)}
 		/>
 	)
 }
@@ -373,7 +387,11 @@ const AdaptiveDropdownMenuLabel = ({
 	}
 
 	return (
-		<div data-slot="dropdown-menu-label" data-variant={variant} className={cn(className)}>
+		<div
+			data-slot="dropdown-menu-label"
+			data-variant={variant}
+			className={cn(getSlotClassName('dropdown-menu-label', variant), className)}
+		>
 			{props.children}
 		</div>
 	)
@@ -406,7 +424,7 @@ const AdaptiveDropdownMenuSection = ({
 			<MenuPrimitive.Group
 				data-slot="dropdown-menu-section"
 				data-variant={variant}
-				className={cn(className)}
+				className={cn(getSlotClassName('dropdown-menu-section', variant), className)}
 				{...props}
 			>
 				{heading != null && heading !== '' ? (
@@ -418,7 +436,11 @@ const AdaptiveDropdownMenuSection = ({
 	}
 
 	return (
-		<div data-slot="dropdown-menu-section" data-variant={variant} className={cn(className)}>
+		<div
+			data-slot="dropdown-menu-section"
+			data-variant={variant}
+			className={cn(getSlotClassName('dropdown-menu-section', variant), className)}
+		>
 			{heading != null && heading !== '' ? (
 				<AdaptiveDropdownMenuLabel>{heading}</AdaptiveDropdownMenuLabel>
 			) : null}

@@ -29,195 +29,183 @@
 	--motion-easing-overlay-surface-exit: var(--motion-easing-exit);
 }
 
-[data-ui-kit]
-	:is(
-		[data-slot='dropdown-menu-positioner'],
-		[data-slot='context-menu-positioner'],
-		[data-slot='popover-positioner'],
-		[data-slot='tooltip-positioner']
+:is(
+		.fc-dropdown-menu-positioner,
+		.fc-context-menu-positioner,
+		.fc-popover-positioner,
+		.fc-tooltip-positioner
 	)
 	:is(
-		[data-slot='dropdown-menu-content'],
-		[data-slot='context-menu-content'],
-		[data-slot='popover-content'],
-		[data-slot='tooltip-content']
-	):not([data-variant='unstyled']) {
+		.fc-dropdown-menu-content,
+		.fc-context-menu-content,
+		.fc-popover-content,
+		.fc-tooltip-content
+	) {
 	transform-origin: top inline-start;
 }
 
-[data-ui-kit]
-	:is(
-		[data-slot='dropdown-menu-positioner'],
-		[data-slot='context-menu-positioner'],
-		[data-slot='popover-positioner'],
-		[data-slot='tooltip-positioner']
+:is(
+		.fc-dropdown-menu-positioner,
+		.fc-context-menu-positioner,
+		.fc-popover-positioner,
+		.fc-tooltip-positioner
 	)[data-side='bottom'][data-align='end']
 	:is(
-		[data-slot='dropdown-menu-content'],
-		[data-slot='context-menu-content'],
-		[data-slot='popover-content'],
-		[data-slot='tooltip-content']
-	):not([data-variant='unstyled']) {
+		.fc-dropdown-menu-content,
+		.fc-context-menu-content,
+		.fc-popover-content,
+		.fc-tooltip-content
+	) {
 	transform-origin: top inline-end;
 }
 
-[data-ui-kit]
-	:is(
-		[data-slot='dropdown-menu-positioner'],
-		[data-slot='context-menu-positioner'],
-		[data-slot='popover-positioner'],
-		[data-slot='tooltip-positioner']
+:is(
+		.fc-dropdown-menu-positioner,
+		.fc-context-menu-positioner,
+		.fc-popover-positioner,
+		.fc-tooltip-positioner
 	)[data-side='bottom'][data-align='center']
 	:is(
-		[data-slot='dropdown-menu-content'],
-		[data-slot='context-menu-content'],
-		[data-slot='popover-content'],
-		[data-slot='tooltip-content']
-	):not([data-variant='unstyled']) {
+		.fc-dropdown-menu-content,
+		.fc-context-menu-content,
+		.fc-popover-content,
+		.fc-tooltip-content
+	) {
 	transform-origin: top center;
 }
 
-[data-ui-kit]
-	:is(
-		[data-slot='dropdown-menu-positioner'],
-		[data-slot='context-menu-positioner'],
-		[data-slot='popover-positioner'],
-		[data-slot='tooltip-positioner']
+:is(
+		.fc-dropdown-menu-positioner,
+		.fc-context-menu-positioner,
+		.fc-popover-positioner,
+		.fc-tooltip-positioner
 	)[data-side='top'][data-align='start']
 	:is(
-		[data-slot='dropdown-menu-content'],
-		[data-slot='context-menu-content'],
-		[data-slot='popover-content'],
-		[data-slot='tooltip-content']
-	):not([data-variant='unstyled']) {
+		.fc-dropdown-menu-content,
+		.fc-context-menu-content,
+		.fc-popover-content,
+		.fc-tooltip-content
+	) {
 	transform-origin: bottom inline-start;
 }
 
-[data-ui-kit]
-	:is(
-		[data-slot='dropdown-menu-positioner'],
-		[data-slot='context-menu-positioner'],
-		[data-slot='popover-positioner'],
-		[data-slot='tooltip-positioner']
+:is(
+		.fc-dropdown-menu-positioner,
+		.fc-context-menu-positioner,
+		.fc-popover-positioner,
+		.fc-tooltip-positioner
 	)[data-side='top'][data-align='end']
 	:is(
-		[data-slot='dropdown-menu-content'],
-		[data-slot='context-menu-content'],
-		[data-slot='popover-content'],
-		[data-slot='tooltip-content']
-	):not([data-variant='unstyled']) {
+		.fc-dropdown-menu-content,
+		.fc-context-menu-content,
+		.fc-popover-content,
+		.fc-tooltip-content
+	) {
 	transform-origin: bottom inline-end;
 }
 
-[data-ui-kit]
-	:is(
-		[data-slot='dropdown-menu-positioner'],
-		[data-slot='context-menu-positioner'],
-		[data-slot='popover-positioner'],
-		[data-slot='tooltip-positioner']
+:is(
+		.fc-dropdown-menu-positioner,
+		.fc-context-menu-positioner,
+		.fc-popover-positioner,
+		.fc-tooltip-positioner
 	)[data-side='top'][data-align='center']
 	:is(
-		[data-slot='dropdown-menu-content'],
-		[data-slot='context-menu-content'],
-		[data-slot='popover-content'],
-		[data-slot='tooltip-content']
-	):not([data-variant='unstyled']) {
+		.fc-dropdown-menu-content,
+		.fc-context-menu-content,
+		.fc-popover-content,
+		.fc-tooltip-content
+	) {
 	transform-origin: bottom center;
 }
 
-[data-ui-kit]
-	:is(
-		[data-slot='dropdown-menu-positioner'],
-		[data-slot='context-menu-positioner'],
-		[data-slot='popover-positioner'],
-		[data-slot='tooltip-positioner']
+:is(
+		.fc-dropdown-menu-positioner,
+		.fc-context-menu-positioner,
+		.fc-popover-positioner,
+		.fc-tooltip-positioner
 	)[data-side='left'][data-align='start']
 	:is(
-		[data-slot='dropdown-menu-content'],
-		[data-slot='context-menu-content'],
-		[data-slot='popover-content'],
-		[data-slot='tooltip-content']
-	):not([data-variant='unstyled']) {
+		.fc-dropdown-menu-content,
+		.fc-context-menu-content,
+		.fc-popover-content,
+		.fc-tooltip-content
+	) {
 	transform-origin: inline-end top;
 }
 
-[data-ui-kit]
-	:is(
-		[data-slot='dropdown-menu-positioner'],
-		[data-slot='context-menu-positioner'],
-		[data-slot='popover-positioner'],
-		[data-slot='tooltip-positioner']
+:is(
+		.fc-dropdown-menu-positioner,
+		.fc-context-menu-positioner,
+		.fc-popover-positioner,
+		.fc-tooltip-positioner
 	)[data-side='left'][data-align='end']
 	:is(
-		[data-slot='dropdown-menu-content'],
-		[data-slot='context-menu-content'],
-		[data-slot='popover-content'],
-		[data-slot='tooltip-content']
-	):not([data-variant='unstyled']) {
+		.fc-dropdown-menu-content,
+		.fc-context-menu-content,
+		.fc-popover-content,
+		.fc-tooltip-content
+	) {
 	transform-origin: inline-end bottom;
 }
 
-[data-ui-kit]
-	:is(
-		[data-slot='dropdown-menu-positioner'],
-		[data-slot='context-menu-positioner'],
-		[data-slot='popover-positioner'],
-		[data-slot='tooltip-positioner']
+:is(
+		.fc-dropdown-menu-positioner,
+		.fc-context-menu-positioner,
+		.fc-popover-positioner,
+		.fc-tooltip-positioner
 	)[data-side='left'][data-align='center']
 	:is(
-		[data-slot='dropdown-menu-content'],
-		[data-slot='context-menu-content'],
-		[data-slot='popover-content'],
-		[data-slot='tooltip-content']
-	):not([data-variant='unstyled']) {
+		.fc-dropdown-menu-content,
+		.fc-context-menu-content,
+		.fc-popover-content,
+		.fc-tooltip-content
+	) {
 	transform-origin: inline-end center;
 }
 
-[data-ui-kit]
-	:is(
-		[data-slot='dropdown-menu-positioner'],
-		[data-slot='context-menu-positioner'],
-		[data-slot='popover-positioner'],
-		[data-slot='tooltip-positioner']
+:is(
+		.fc-dropdown-menu-positioner,
+		.fc-context-menu-positioner,
+		.fc-popover-positioner,
+		.fc-tooltip-positioner
 	)[data-side='right'][data-align='start']
 	:is(
-		[data-slot='dropdown-menu-content'],
-		[data-slot='context-menu-content'],
-		[data-slot='popover-content'],
-		[data-slot='tooltip-content']
-	):not([data-variant='unstyled']) {
+		.fc-dropdown-menu-content,
+		.fc-context-menu-content,
+		.fc-popover-content,
+		.fc-tooltip-content
+	) {
 	transform-origin: inline-start top;
 }
 
-[data-ui-kit]
-	:is(
-		[data-slot='dropdown-menu-positioner'],
-		[data-slot='context-menu-positioner'],
-		[data-slot='popover-positioner'],
-		[data-slot='tooltip-positioner']
+:is(
+		.fc-dropdown-menu-positioner,
+		.fc-context-menu-positioner,
+		.fc-popover-positioner,
+		.fc-tooltip-positioner
 	)[data-side='right'][data-align='end']
 	:is(
-		[data-slot='dropdown-menu-content'],
-		[data-slot='context-menu-content'],
-		[data-slot='popover-content'],
-		[data-slot='tooltip-content']
-	):not([data-variant='unstyled']) {
+		.fc-dropdown-menu-content,
+		.fc-context-menu-content,
+		.fc-popover-content,
+		.fc-tooltip-content
+	) {
 	transform-origin: inline-start bottom;
 }
 
-[data-ui-kit]
-	:is(
-		[data-slot='dropdown-menu-positioner'],
-		[data-slot='context-menu-positioner'],
-		[data-slot='popover-positioner'],
-		[data-slot='tooltip-positioner']
+:is(
+		.fc-dropdown-menu-positioner,
+		.fc-context-menu-positioner,
+		.fc-popover-positioner,
+		.fc-tooltip-positioner
 	)[data-side='right'][data-align='center']
 	:is(
-		[data-slot='dropdown-menu-content'],
-		[data-slot='context-menu-content'],
-		[data-slot='popover-content'],
-		[data-slot='tooltip-content']
-	):not([data-variant='unstyled']) {
+		.fc-dropdown-menu-content,
+		.fc-context-menu-content,
+		.fc-popover-content,
+		.fc-tooltip-content
+	) {
 	transform-origin: inline-start center;
 }
 

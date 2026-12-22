@@ -6,6 +6,7 @@ import { useRef, useState, type MouseEvent, type PointerEvent, type ReactNode } 
 import { cn } from '@/core/cn'
 import { createCompoundContext } from '@/core/create-compound-context'
 import { floatingLayerStyle, useOverlayLayer } from '@/core/overlay-layer'
+import { getSlotClassName } from '@/core/slot-class-name'
 import type { TSlotVariant } from '@/core/slot-variant'
 import { useInheritedUiKit } from '@/core/use-inherited-ui-kit'
 
@@ -209,15 +210,16 @@ const TooltipContent = ({
 				alignOffset={alignOffset}
 				side={side}
 				sideOffset={sideOffset}
+				className="fc-tooltip-positioner"
 			>
 				<TooltipPrimitive.Popup
 					data-slot="tooltip-content"
 					data-variant={variant}
-					className={cn(className)}
+					className={cn(getSlotClassName('tooltip-content', variant), className)}
 					{...props}
 				>
 					{children}
-					<TooltipPrimitive.Arrow data-slot="tooltip-arrow" />
+					<TooltipPrimitive.Arrow data-slot="tooltip-arrow" className="fc-tooltip-arrow" />
 				</TooltipPrimitive.Popup>
 			</TooltipPrimitive.Positioner>
 		</TooltipPrimitive.Portal>

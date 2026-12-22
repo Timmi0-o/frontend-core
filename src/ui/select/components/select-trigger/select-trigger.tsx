@@ -3,6 +3,7 @@
 import type { ReactElement, ReactNode } from 'react'
 
 import { cn } from '@/core/cn'
+import { getSlotClassName } from '@/core/slot-class-name'
 import { resolveChildSlotVariant } from '@/core/slot-variant'
 import { Popover } from '@/ui/popover/popover'
 import { Spinner } from '@/ui/spinner/spinner'
@@ -21,7 +22,7 @@ import { SelectValue } from '../select-value/select-value'
 
 const SelectTriggerLoading = ({ loadingLabel }: { loadingLabel: string }): ReactElement => {
 	return (
-		<span data-slot="select-value">
+		<span data-slot="select-value" className="fc-select-value">
 			<Spinner size="sm" />
 			<span>{loadingLabel}</span>
 		</span>
@@ -86,7 +87,7 @@ export const SelectTrigger = ({
 				data-loading={isLoading ? '' : undefined}
 				data-open={isOpen ? '' : undefined}
 				data-empty={isEmpty ? '' : undefined}
-				className={cn(className)}
+				className={cn(getSlotClassName('select-trigger', variant), className)}
 				aria-busy={isLoading}
 				aria-haspopup="listbox"
 				aria-expanded={isOpen}

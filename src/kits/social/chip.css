@@ -1,4 +1,4 @@
-[data-ui-kit='social'] [data-slot='chip']:not([data-variant='unstyled']) {
+.fc-chip {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -15,7 +15,7 @@
 	user-select: none;
 }
 
-[data-ui-kit='social'] [data-slot='chip']:not([data-variant='unstyled'])[data-clickable] {
+.fc-chip[data-clickable] {
 	cursor: pointer;
 	transition:
 		background-color var(--motion-duration-fast) var(--motion-easing-control),
@@ -23,49 +23,48 @@
 }
 
 @media (hover: hover) {
-	[data-ui-kit='social'] [data-slot='chip']:not([data-variant='unstyled'])[data-clickable]:hover {
+	.fc-chip[data-clickable]:hover {
 		background: color-mix(in srgb, var(--secondary) 80%, transparent);
 	}
 }
 
-[data-ui-kit='social'] [data-slot='chip']:not([data-variant='unstyled'])[data-variant='secondary'] {
+.fc-chip[data-variant='secondary'] {
 	background: var(--secondary);
 	color: var(--secondary-foreground);
 }
 
-[data-ui-kit='social'] [data-slot='chip']:not([data-variant='unstyled'])[data-variant='accent'] {
+.fc-chip[data-variant='accent'] {
 	background: var(--accent);
 	color: var(--accent-foreground);
 }
 
-[data-ui-kit='social'] [data-slot='chip']:not([data-variant='unstyled'])[data-variant='outline'] {
+.fc-chip[data-variant='outline'] {
 	border-color: var(--glass-border);
 	background: transparent;
 	color: var(--foreground);
 }
 
-[data-ui-kit='social'] [data-slot='chip']:not([data-variant='unstyled'])[data-variant='success'] {
+.fc-chip[data-variant='success'] {
 	background: color-mix(in srgb, var(--success) 12%, var(--background));
 	color: color-mix(in srgb, var(--success) 66%, black);
 }
 
-[data-ui-kit='social'] [data-slot='chip']:not([data-variant='unstyled'])[data-variant='warning'] {
+.fc-chip[data-variant='warning'] {
 	background: color-mix(in srgb, #f59e0b 16%, var(--background));
 	color: color-mix(in srgb, #f59e0b 72%, black);
 }
 
-[data-ui-kit='social'] [data-slot='chip']:not([data-variant='unstyled'])[data-variant='danger'] {
+.fc-chip[data-variant='danger'] {
 	background: color-mix(in srgb, var(--danger) 12%, var(--background));
 	color: var(--destructive);
 }
 
-[data-ui-kit='social']
-	[data-slot='chip']:not([data-variant='unstyled'])[data-variant='soft-danger'] {
+.fc-chip[data-variant='soft-danger'] {
 	background: var(--danger-soft);
 	color: var(--danger-soft-foreground);
 }
 
-[data-ui-kit='social'] [data-slot='chip']:not([data-variant='unstyled'])[data-variant='info'] {
+.fc-chip[data-variant='info'] {
 	background: var(--secondary);
 	color: var(--secondary-foreground);
 }

@@ -3,6 +3,7 @@
 import type { ReactElement } from 'react'
 
 import { cn } from '@/core/cn'
+import { getSlotClassName } from '@/core/slot-class-name'
 import { resolveChildSlotVariant } from '@/core/slot-variant'
 import { Popover } from '@/ui/popover/popover'
 
@@ -61,13 +62,17 @@ export const RangeDatePickerInput = ({
 			data-variant={variant}
 			data-disabled={isDisabled ? '' : undefined}
 			data-open={isOpen ? '' : undefined}
-			className={cn(className)}
+			className={cn(getSlotClassName('date-picker-input', variant), className)}
 			onClick={handleClick}
 		>
-			<span data-slot="date-picker-value" data-empty={displayValue ? undefined : ''}>
+			<span
+				data-slot="date-picker-value"
+				data-empty={displayValue ? undefined : ''}
+				className="fc-date-picker-value"
+			>
 				{displayValue || placeholder}
 			</span>
-			<span data-slot="date-picker-icon">
+			<span data-slot="date-picker-icon" className="fc-date-picker-icon">
 				<CalendarIcon />
 			</span>
 		</button>

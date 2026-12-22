@@ -3,6 +3,7 @@
 import type { HTMLAttributes, ReactElement, ReactNode } from 'react'
 
 import { cn } from '@/core/cn'
+import { getSlotClassName } from '@/core/slot-class-name'
 import type { TSlotVariant } from '@/core/slot-variant'
 
 import { TABLE_DISPLAY_NAMES } from '../../constants/table.constants'
@@ -24,6 +25,7 @@ const TableSortIcon = ({ direction }: { direction: false | 'asc' | 'desc' }): Re
 			height="16"
 			fill="none"
 			aria-hidden="true"
+			className="fc-table-sort-icon"
 		>
 			<path d="M8 3.5L11.5 8h-7L8 3.5zM8 12.5L4.5 8h7L8 12.5z" fill="currentColor" />
 		</svg>
@@ -44,7 +46,7 @@ export const TableHeaderCellContent = ({
 			data-slot="table-header-cell-content"
 			data-variant={variant}
 			data-sortable={sortable ? '' : undefined}
-			className={cn(className)}
+			className={cn(getSlotClassName('table-header-cell-content', variant), className)}
 			onClick={onClick}
 			{...rest}
 		>

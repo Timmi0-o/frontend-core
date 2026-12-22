@@ -1,10 +1,10 @@
-[data-ui-kit='admin'] [data-slot='autocomplete']:not([data-variant='unstyled']) {
+.fc-autocomplete {
 	display: flex;
 	width: 100%;
 	flex-direction: column;
 }
 
-[data-ui-kit='admin'] [data-slot='autocomplete-label']:not([data-variant='unstyled']) {
+.fc-autocomplete-label {
 	margin-bottom: 0.5rem;
 	font-size: 0.875rem;
 	font-weight: 500;
@@ -12,7 +12,7 @@
 	color: var(--text-primary);
 }
 
-[data-ui-kit='admin'] [data-slot='autocomplete-input']:not([data-variant='unstyled']) {
+.fc-autocomplete-input {
 	box-sizing: border-box;
 	width: 100%;
 	cursor: text;
@@ -30,64 +30,55 @@
 		box-shadow var(--motion-duration-fast) var(--motion-easing-control);
 }
 
-[data-ui-kit='admin'] [data-slot='autocomplete-input']:not([data-variant='unstyled'])::placeholder {
+.fc-autocomplete-input::placeholder {
 	color: var(--light-gray);
 }
 
 @media (hover: hover) {
-	[data-ui-kit='admin']
-		[data-slot='autocomplete-input']:not([data-variant='unstyled']):hover:not(:disabled) {
+	.fc-autocomplete-input:hover:not(:disabled) {
 		background: var(--input-background-hover);
 	}
 }
 
-[data-ui-kit='admin'] [data-slot='autocomplete-input']:not([data-variant='unstyled']):focus {
+.fc-autocomplete-input:focus {
 	background: var(--input-background);
 	box-shadow: var(--field-shadow), var(--focus-field-ring);
 }
 
-[data-ui-kit='admin']
-	[data-slot='autocomplete-input']:not([data-variant='unstyled'])[data-variant='light'] {
+.fc-autocomplete-input[data-variant='light'] {
 	border-color: var(--input-border-strong);
 	background: var(--background);
 }
 
 @media (hover: hover) {
-	[data-ui-kit='admin']
-		[data-slot='autocomplete-input']:not([data-variant='unstyled'])[data-variant='light']:hover:not(
-			:disabled
-		):not(:focus) {
+	.fc-autocomplete-input[data-variant='light']:hover:not(:disabled):not(:focus) {
 		border-color: var(--border);
 		background: var(--field-hover);
 		background: var(--background);
 	}
 }
 
-[data-ui-kit='admin']
-	[data-slot='autocomplete-input']:not([data-variant='unstyled'])[data-variant='light']:focus {
+.fc-autocomplete-input[data-variant='light']:focus {
 	border-color: var(--input-border-strong);
 	background: var(--background);
 	box-shadow: 0 0 0 4px var(--input-focus-ring);
 }
 
-[data-ui-kit='admin']
-	[data-slot='autocomplete-input']:not([data-variant='unstyled'])[data-size='sm'] {
+.fc-autocomplete-input[data-size='sm'] {
 	height: var(--control-field-height-sm);
 	min-height: var(--control-field-height-sm);
 	min-width: var(--control-field-height-sm);
 	padding: 0 0.75rem;
 }
 
-[data-ui-kit='admin']
-	[data-slot='autocomplete-input']:not([data-variant='unstyled'])[data-size='md'] {
+.fc-autocomplete-input[data-size='md'] {
 	height: var(--control-field-height-md);
 	min-height: var(--control-field-height-md);
 	min-width: var(--control-field-height-md);
 	padding: 0 0.875rem 0 1rem;
 }
 
-[data-ui-kit='admin']
-	[data-slot='autocomplete-input']:not([data-variant='unstyled'])[data-size='lg'] {
+.fc-autocomplete-input[data-size='lg'] {
 	height: var(--control-field-height-lg);
 	min-height: var(--control-field-height-lg);
 	min-width: var(--control-field-height-lg);
@@ -95,14 +86,13 @@
 	font-size: 1rem;
 }
 
-[data-ui-kit='admin'] [data-slot='autocomplete-input']:not([data-variant='unstyled']):disabled,
-[data-ui-kit='admin']
-	[data-slot='autocomplete-input']:not([data-variant='unstyled'])[data-disabled] {
+.fc-autocomplete-input:disabled,
+.fc-autocomplete-input[data-disabled] {
 	cursor: not-allowed;
 	opacity: 0.6;
 }
 
-[data-ui-kit='admin'] [data-slot='autocomplete-dropdown']:not([data-variant='unstyled']) {
+.fc-autocomplete-dropdown {
 	box-sizing: border-box;
 	display: flex;
 	max-height: min(18.5rem, 50dvh, var(--available-height, 100dvh));
@@ -121,7 +111,7 @@
 	font-size: 0.875rem;
 }
 
-[data-ui-kit='admin'] [data-slot='autocomplete-dropdown-list']:not([data-variant='unstyled']) {
+.fc-autocomplete-dropdown-list {
 	min-height: 0;
 	flex: 1 1 auto;
 	overflow: auto;
@@ -130,7 +120,7 @@
 	touch-action: pan-y;
 }
 
-[data-ui-kit='admin'] [data-slot='autocomplete-option']:not([data-variant='unstyled']) {
+.fc-autocomplete-option {
 	position: relative;
 	margin: 0;
 	display: flex;
@@ -157,36 +147,33 @@
 }
 
 @media (hover: hover) {
-	[data-ui-kit='admin'] [data-slot='autocomplete-option']:not([data-variant='unstyled']):hover {
+	.fc-autocomplete-option:hover {
 		background: var(--default);
 	}
 }
 
-[data-ui-kit='admin'] [data-slot='autocomplete-option']:not([data-variant='unstyled']):active {
+.fc-autocomplete-option:active {
 	transform: scale(0.98);
 }
 
-[data-ui-kit='admin']
-	[data-slot='autocomplete-option']:not([data-variant='unstyled'])[data-selected] {
+.fc-autocomplete-option[data-selected] {
 	background: transparent;
 }
 
 @media (hover: hover) {
-	[data-ui-kit='admin']
-		[data-slot='autocomplete-option']:not([data-variant='unstyled'])[data-selected]:hover {
+	.fc-autocomplete-option[data-selected]:hover {
 		background: var(--default);
 	}
 }
 
-[data-ui-kit='admin']
-	[data-slot='autocomplete-option']:not([data-variant='unstyled'])[data-disabled] {
+.fc-autocomplete-option[data-disabled] {
 	cursor: not-allowed;
 	opacity: var(--disabled-opacity);
 	pointer-events: none;
 }
 
-[data-ui-kit='admin'] [data-slot='autocomplete-empty']:not([data-variant='unstyled']),
-[data-ui-kit='admin'] [data-slot='autocomplete-loading']:not([data-variant='unstyled']) {
+.fc-autocomplete-empty,
+.fc-autocomplete-loading {
 	display: flex;
 	align-items: center;
 	gap: 0.5rem;
@@ -195,23 +182,23 @@
 	color: var(--gray);
 }
 
-[data-ui-kit='admin'] [data-slot='autocomplete-error']:not([data-variant='unstyled']) {
+.fc-autocomplete-error {
 	margin: 0.25rem 0 0;
 	font-size: 0.75rem;
 	font-weight: 500;
 	color: #dc2626;
 }
 
-[data-ui-kit='admin'] [data-slot='autocomplete-input'][data-adaptive-trigger] {
+.fc-autocomplete-input[data-adaptive-trigger] {
 	text-align: left;
 	cursor: pointer;
 }
 
-[data-ui-kit='admin'] [data-slot='autocomplete-input'][data-adaptive-trigger][data-empty] {
+.fc-autocomplete-input[data-adaptive-trigger][data-empty] {
 	color: var(--light-gray);
 }
 
-[data-ui-kit='admin'] [data-slot='adaptive-autocomplete-sheet'] {
+.fc-adaptive-autocomplete-sheet {
 	display: flex;
 	flex: 1 1 auto;
 	flex-direction: column;
@@ -219,9 +206,7 @@
 	min-height: 0;
 }
 
-[data-ui-kit='admin']
-	[data-slot='adaptive-autocomplete-sheet']
-	[data-slot='autocomplete-dropdown-list'] {
+.fc-adaptive-autocomplete-sheet .fc-autocomplete-dropdown-list {
 	flex: 1 1 auto;
 	min-height: min(36dvh, 18rem);
 	max-height: min(50dvh, 24rem);

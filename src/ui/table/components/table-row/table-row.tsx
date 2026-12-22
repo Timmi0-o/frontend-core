@@ -3,6 +3,7 @@
 import { forwardRef, type HTMLAttributes, type ReactElement, type ReactNode } from 'react'
 
 import { cn } from '@/core/cn'
+import { getSlotClassName } from '@/core/slot-class-name'
 import type { TSlotVariant } from '@/core/slot-variant'
 
 import { TABLE_DISPLAY_NAMES } from '../../constants/table.constants'
@@ -20,7 +21,7 @@ const TableRowInner = forwardRef<HTMLTableRowElement, ITableRowProps>(
 				ref={ref}
 				data-slot="table-row"
 				data-variant={variant}
-				className={cn(className)}
+				className={cn(getSlotClassName('table-row', variant), className)}
 				style={{
 					...(minWidth != null ? { minWidth: `${String(minWidth)}px` } : {}),
 					...style,

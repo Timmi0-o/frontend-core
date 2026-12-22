@@ -3,6 +3,7 @@
 import type { CSSProperties, ReactElement, ReactNode, ThHTMLAttributes } from 'react'
 
 import { cn } from '@/core/cn'
+import { getSlotClassName } from '@/core/slot-class-name'
 
 import { TABLE_DISPLAY_NAMES } from '../../constants/table.constants'
 
@@ -32,7 +33,7 @@ export const TableHeaderCell = ({
 		<th
 			data-slot="table-header-cell"
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('table-header-cell', variant), className)}
 			style={columnStyle}
 			{...rest}
 		>

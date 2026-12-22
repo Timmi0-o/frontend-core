@@ -18,6 +18,7 @@ import type { Swiper as SwiperInstance, SwiperOptions } from 'swiper/types'
 
 import { cn } from '@/core/cn'
 import { createCompoundContext } from '@/core/create-compound-context'
+import { getSlotClassName } from '@/core/slot-class-name'
 import type { TSlotVariant } from '@/core/slot-variant'
 
 interface ISwiperCarouselContextValue {
@@ -94,7 +95,11 @@ const SwiperCarouselPrevious = ({
 		<button
 			data-slot="carousel-previous"
 			data-variant={variant}
-			className={cn(navigationButtonClassName, className)}
+			className={cn(
+				getSlotClassName('carousel-previous', variant),
+				navigationButtonClassName,
+				className,
+			)}
 			type="button"
 			aria-label={previousLabel}
 			onClick={() => swiper?.slidePrev()}
@@ -124,7 +129,11 @@ const SwiperCarouselNext = ({
 		<button
 			data-slot="carousel-next"
 			data-variant={variant}
-			className={cn(navigationButtonClassName, className)}
+			className={cn(
+				getSlotClassName('carousel-next', variant),
+				navigationButtonClassName,
+				className,
+			)}
 			type="button"
 			aria-label={nextLabel}
 			onClick={() => swiper?.slideNext()}
@@ -146,7 +155,11 @@ const SwiperCarouselSlide = ({
 	variant?: TSlotVariant
 }): ReactElement => {
 	return (
-		<SwiperSlide data-slot="carousel-slide" data-variant={variant} className={cn(className)}>
+		<SwiperSlide
+			data-slot="carousel-slide"
+			data-variant={variant}
+			className={cn(getSlotClassName('carousel-slide', variant), className)}
+		>
 			{children}
 		</SwiperSlide>
 	)
@@ -247,7 +260,7 @@ const SwiperCarouselRoot = ({
 				data-slot="carousel"
 				data-variant={variant}
 				data-slides-per-view={slidesPerView === 'auto' ? 'auto' : undefined}
-				className={cn(className)}
+				className={cn(getSlotClassName('carousel', variant), className)}
 			>
 				{showNavigation ? <SwiperCarouselPrevious /> : null}
 
@@ -269,7 +282,7 @@ const SwiperCarouselRoot = ({
 						<SwiperSlide
 							key={isValidElement(child) ? child.key : `slide-${String(index)}`}
 							data-slot="carousel-slide"
-							className={cn(slideClassName)}
+							className={cn('fc-carousel-slide', slideClassName)}
 						>
 							{child}
 						</SwiperSlide>

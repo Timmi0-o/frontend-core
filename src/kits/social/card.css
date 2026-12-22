@@ -1,4 +1,4 @@
-[data-ui-kit='social'] [data-slot='card']:not([data-variant='unstyled']) {
+.fc-card {
 	position: relative;
 	width: 100%;
 	overflow: visible;
@@ -10,7 +10,7 @@
 	color: var(--foreground);
 }
 
-[data-ui-kit='social'] [data-slot='card']:not([data-variant='unstyled'])[data-clickable] {
+.fc-card[data-clickable] {
 	cursor: pointer;
 	outline: none;
 	-webkit-tap-highlight-color: transparent;
@@ -19,23 +19,22 @@
 		box-shadow var(--motion-duration-fast) var(--motion-easing-control);
 }
 
-[data-ui-kit='social']
-	[data-slot='card']:not([data-variant='unstyled'])[data-clickable]:focus-visible {
+.fc-card[data-clickable]:focus-visible {
 	box-shadow: var(--glass-shadow), var(--focus-ring);
 }
 
-[data-ui-kit='social'] [data-slot='card']:not([data-variant='unstyled'])[data-clickable]:active {
+.fc-card[data-clickable]:active {
 	transform: scale(0.992);
 }
 
-[data-ui-kit='social'] [data-slot='card-header']:not([data-variant='unstyled']) {
+.fc-card-header {
 	margin-bottom: 1rem;
 	display: flex;
 	flex-direction: column;
 	gap: 0.375rem;
 }
 
-[data-ui-kit='social'] [data-slot='card-title']:not([data-variant='unstyled']) {
+.fc-card-title {
 	margin: 0;
 	font-size: 1rem;
 	font-weight: 600;
@@ -43,19 +42,19 @@
 	color: var(--foreground);
 }
 
-[data-ui-kit='social'] [data-slot='card-description']:not([data-variant='unstyled']) {
+.fc-card-description {
 	margin: 0;
 	font-size: 0.875rem;
 	line-height: 1.375;
 	color: var(--muted-foreground);
 }
 
-[data-ui-kit='social'] [data-slot='card-content']:not([data-variant='unstyled']) {
+.fc-card-content {
 	display: flex;
 	flex-direction: column;
 }
 
-[data-ui-kit='social'] [data-slot='card-footer']:not([data-variant='unstyled']) {
+.fc-card-footer {
 	margin-top: 1rem;
 	display: flex;
 	align-items: center;

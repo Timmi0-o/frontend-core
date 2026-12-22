@@ -3,6 +3,7 @@
 import type { LabelHTMLAttributes, ReactElement } from 'react'
 
 import { cn } from '@/core/cn'
+import { getSlotClassName } from '@/core/slot-class-name'
 import type { TSlotVariant } from '@/core/slot-variant'
 
 export interface ILabelProps extends LabelHTMLAttributes<HTMLLabelElement> {
@@ -11,7 +12,14 @@ export interface ILabelProps extends LabelHTMLAttributes<HTMLLabelElement> {
 }
 
 const LabelRoot = ({ className, variant = 'default', ...props }: ILabelProps): ReactElement => {
-	return <label data-slot="label" data-variant={variant} className={cn(className)} {...props} />
+	return (
+		<label
+			data-slot="label"
+			data-variant={variant}
+			className={cn(getSlotClassName('label', variant), className)}
+			{...props}
+		/>
+	)
 }
 
 LabelRoot.displayName = 'Label'

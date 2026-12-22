@@ -3,6 +3,7 @@
 import type { ReactElement, TextareaHTMLAttributes } from 'react'
 
 import { cn } from '@/core/cn'
+import { getSlotClassName } from '@/core/slot-class-name'
 import type { TSlotVariant } from '@/core/slot-variant'
 
 export type TTextareaSize = 'sm' | 'md' | 'lg'
@@ -39,7 +40,7 @@ export const Textarea = ({
 			data-slot="textarea"
 			data-variant={variant}
 			data-size={size}
-			className={cn(className)}
+			className={cn(getSlotClassName('textarea', variant), className)}
 		/>
 	)
 }

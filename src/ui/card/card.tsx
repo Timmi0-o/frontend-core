@@ -3,6 +3,7 @@
 import type { HTMLAttributes, KeyboardEvent, ReactElement } from 'react'
 
 import { cn } from '@/core/cn'
+import { getSlotClassName } from '@/core/slot-class-name'
 import type { TSlotVariant } from '@/core/slot-variant'
 import type { ICompoundChildProps } from '@/core/types/i-create-compound-component.types'
 
@@ -39,7 +40,7 @@ const CardRoot = ({
 			data-slot="card"
 			data-variant={variant}
 			data-clickable={isClickable ? '' : undefined}
-			className={cn(className)}
+			className={cn(getSlotClassName('card', variant), className)}
 			onClick={onClick}
 			onKeyDown={handleKeyDown}
 			{...(isClickable ? { role: 'button' as const, tabIndex: 0 } : {})}
@@ -64,7 +65,12 @@ const CardHeader = ({
 	...rest
 }: ICardHeaderProps): ReactElement => {
 	return (
-		<div data-slot="card-header" data-variant={variant} className={cn(className)} {...rest}>
+		<div
+			data-slot="card-header"
+			data-variant={variant}
+			className={cn(getSlotClassName('card-header', variant), className)}
+			{...rest}
+		>
 			{children}
 		</div>
 	)
@@ -84,7 +90,12 @@ const CardTitle = ({
 	...rest
 }: ICardTitleProps): ReactElement => {
 	return (
-		<h3 data-slot="card-title" data-variant={variant} className={cn(className)} {...rest}>
+		<h3
+			data-slot="card-title"
+			data-variant={variant}
+			className={cn(getSlotClassName('card-title', variant), className)}
+			{...rest}
+		>
 			{children}
 		</h3>
 	)
@@ -105,7 +116,12 @@ const CardDescription = ({
 	...rest
 }: ICardDescriptionProps): ReactElement => {
 	return (
-		<p data-slot="card-description" data-variant={variant} className={cn(className)} {...rest}>
+		<p
+			data-slot="card-description"
+			data-variant={variant}
+			className={cn(getSlotClassName('card-description', variant), className)}
+			{...rest}
+		>
 			{children}
 		</p>
 	)
@@ -125,7 +141,12 @@ const CardContent = ({
 	...rest
 }: ICardContentProps): ReactElement => {
 	return (
-		<div data-slot="card-content" data-variant={variant} className={cn(className)} {...rest}>
+		<div
+			data-slot="card-content"
+			data-variant={variant}
+			className={cn(getSlotClassName('card-content', variant), className)}
+			{...rest}
+		>
 			{children}
 		</div>
 	)
@@ -145,7 +166,12 @@ const CardFooter = ({
 	...rest
 }: ICardFooterProps): ReactElement => {
 	return (
-		<div data-slot="card-footer" data-variant={variant} className={cn(className)} {...rest}>
+		<div
+			data-slot="card-footer"
+			data-variant={variant}
+			className={cn(getSlotClassName('card-footer', variant), className)}
+			{...rest}
+		>
 			{children}
 		</div>
 	)

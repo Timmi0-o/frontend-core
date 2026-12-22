@@ -3,6 +3,7 @@
 import type { ReactElement } from 'react'
 
 import { cn } from '@/core/cn'
+import { getSlotClassName } from '@/core/slot-class-name'
 import type { TSlotVariant } from '@/core/slot-variant'
 
 import { BREADCRUMBS_DISPLAY_NAMES } from '../../constants/breadcrumbs.constants'
@@ -45,14 +46,27 @@ export const BreadcrumbsHome = ({
 	const { index } = useBreadcrumbsItemContext()
 
 	return (
-		<li data-slot="breadcrumbs-item" data-variant={variant} className={cn(className)}>
+		<li
+			data-slot="breadcrumbs-item"
+			data-variant={variant}
+			className={cn(getSlotClassName('breadcrumbs-item', variant), className)}
+		>
 			{index > 0 ? (
-				<span data-slot="breadcrumbs-separator" aria-hidden="true">
+				<span
+					data-slot="breadcrumbs-separator"
+					aria-hidden="true"
+					className="fc-breadcrumbs-separator"
+				>
 					›
 				</span>
 			) : null}
 
-			<a href={href} data-slot="breadcrumbs-home" aria-label={ariaLabel}>
+			<a
+				href={href}
+				data-slot="breadcrumbs-home"
+				aria-label={ariaLabel}
+				className="fc-breadcrumbs-home"
+			>
 				<HomeIcon />
 			</a>
 		</li>

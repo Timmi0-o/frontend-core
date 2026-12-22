@@ -7,6 +7,7 @@ import type { ReactElement, ReactNode } from 'react'
 import { cn } from '@/core/cn'
 import { createCompoundContext } from '@/core/create-compound-context'
 import { useFloatingPositionerProps } from '@/core/overlay-layer'
+import { getSlotClassName } from '@/core/slot-class-name'
 import type { TSlotVariant } from '@/core/slot-variant'
 import { useInheritedUiKit } from '@/core/use-inherited-ui-kit'
 import { assertMenuSectionChildren } from '@/ui/menu/assert-menu-section-children'
@@ -118,11 +119,12 @@ const ContextMenuContent = ({
 				alignOffset={alignOffset}
 				side={side}
 				sideOffset={sideOffset}
+				className="fc-context-menu-positioner"
 			>
 				<ContextMenuPrimitive.Popup
 					data-slot="context-menu-content"
 					data-variant={variant}
-					className={cn(className)}
+					className={cn(getSlotClassName('context-menu-content', variant), className)}
 					{...props}
 				/>
 			</ContextMenuPrimitive.Positioner>
@@ -148,7 +150,7 @@ const ContextMenuItem = ({
 			data-slot="context-menu-item"
 			data-inset={inset ? '' : undefined}
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('context-menu-item', variant), className)}
 		/>
 	)
 }
@@ -167,7 +169,7 @@ const ContextMenuSeparator = ({
 		<ContextMenuPrimitive.Separator
 			data-slot="context-menu-separator"
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('context-menu-separator', variant), className)}
 			{...props}
 		/>
 	)
@@ -187,7 +189,7 @@ const ContextMenuLabel = ({
 		<ContextMenuPrimitive.GroupLabel
 			data-slot="context-menu-label"
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('context-menu-label', variant), className)}
 			{...props}
 		/>
 	)
@@ -231,7 +233,7 @@ const ContextMenuSection = ({
 		<ContextMenuPrimitive.Group
 			data-slot="context-menu-section"
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('context-menu-section', variant), className)}
 			{...props}
 		>
 			{title != null && title !== '' ? <ContextMenuLabel>{title}</ContextMenuLabel> : null}

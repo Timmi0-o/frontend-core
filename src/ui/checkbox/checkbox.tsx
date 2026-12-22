@@ -5,6 +5,7 @@ import { useMemo, type FocusEventHandler, type ReactElement, type ReactNode } fr
 
 import { cn } from '@/core/cn'
 import { createCompoundContext, type ICompoundChildProps } from '@/core/create-compound-context'
+import { getSlotClassName } from '@/core/slot-class-name'
 import type { TSlotVariant } from '@/core/slot-variant'
 
 import { type CheckboxTextColor } from './data/checkbox-text-color'
@@ -101,7 +102,7 @@ const CheckboxRoot = ({
 				data-variant={variant}
 				data-size={size}
 				data-disabled={isDisabled ? '' : undefined}
-				className={className}
+				className={cn(getSlotClassName('checkbox', variant), className)}
 			>
 				{children ?? (
 					<>
@@ -190,9 +191,15 @@ const CheckboxControl = ({
 			onCheckedChange={onCheckedChange}
 			data-slot="checkbox-control"
 			data-variant={variantProp === 'unstyled' ? 'unstyled' : contextAppearance}
-			className={className}
+			className={cn(
+				getSlotClassName(
+					'checkbox-control',
+					variantProp === 'unstyled' ? 'unstyled' : contextAppearance,
+				),
+				className,
+			)}
 		>
-			<CheckboxPrimitive.Indicator data-slot="checkbox-indicator">
+			<CheckboxPrimitive.Indicator data-slot="checkbox-indicator" className="fc-checkbox-indicator">
 				{contextAppearance === 'radio' ? (
 					<CheckboxRadioDot />
 				) : indeterminate ? (
@@ -224,7 +231,7 @@ const CheckboxLabel = ({
 			data-slot="checkbox-label"
 			data-variant={variant}
 			data-text-color={textColor}
-			className={cn(className)}
+			className={cn(getSlotClassName('checkbox-label', variant), className)}
 		>
 			{children}
 		</span>

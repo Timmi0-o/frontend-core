@@ -1,35 +1,27 @@
-[data-ui-kit='admin'] [data-slot='separator']:not([data-variant='unstyled']) {
+.fc-separator {
 	flex-shrink: 0;
 	border-radius: var(--radius-sm);
 	background: var(--separator);
 }
 
-[data-ui-kit='admin']
-	[data-slot='separator']:not([data-variant='unstyled'])[data-orientation='horizontal'] {
+.fc-separator[data-orientation='horizontal'] {
 	height: 1px;
 	width: 100%;
 }
 
-[data-ui-kit='admin']
-	[data-slot='separator']:not([data-variant='unstyled'])[data-orientation='vertical'] {
+.fc-separator[data-orientation='vertical'] {
 	width: 1px;
 	min-height: 0.5rem;
 	align-self: stretch;
 }
 
-[data-ui-kit='admin']
-	[data-slot='separator']:not(
-		[data-variant='unstyled']
-	)[data-mode='dashed'][data-orientation='horizontal'] {
+.fc-separator[data-mode='dashed'][data-orientation='horizontal'] {
 	height: 0;
 	background: none;
 	border-top: 1px dashed var(--separator);
 }
 
-[data-ui-kit='admin']
-	[data-slot='separator']:not(
-		[data-variant='unstyled']
-	)[data-mode='dashed'][data-orientation='vertical'] {
+.fc-separator[data-mode='dashed'][data-orientation='vertical'] {
 	width: 0;
 	background: none;
 	border-left: 1px dashed var(--separator);

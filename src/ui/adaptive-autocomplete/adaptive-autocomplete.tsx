@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactElement } from 'react'
 
 import { cn } from '@/core/cn'
+import { getSlotClassName } from '@/core/slot-class-name'
 import { useMobileCondition, type TMobileCondition } from '@/hooks/use-mobile-condition'
 import { AdaptiveDialog } from '@/ui/adaptive-dialog/adaptive-dialog'
 import { Spinner } from '@/ui/spinner/spinner'
@@ -133,9 +134,13 @@ const AdaptiveAutocompleteSheet = <T extends string | number = string>(
 				data-disabled={isDisabled ? '' : undefined}
 				data-invalid={error ? '' : undefined}
 				data-open={isSheetOpen ? '' : undefined}
-				className={cn(className)}
+				className={cn(getSlotClassName('autocomplete', variant), className)}
 			>
-				{label ? <label data-slot="autocomplete-label">{label}</label> : null}
+				{label ? (
+					<label data-slot="autocomplete-label" className="fc-autocomplete-label">
+						{label}
+					</label>
+				) : null}
 
 				<button
 					type="button"
@@ -156,6 +161,7 @@ const AdaptiveAutocompleteSheet = <T extends string | number = string>(
 
 						setIsSheetOpen(true)
 					}}
+					className={getSlotClassName('autocomplete-input', visualVariant)}
 				>
 					{triggerLabel || placeholder}
 				</button>
@@ -171,7 +177,7 @@ const AdaptiveAutocompleteSheet = <T extends string | number = string>(
 						<AdaptiveDialog.Header>
 							<AdaptiveDialog.Title>{sheetTitle}</AdaptiveDialog.Title>
 						</AdaptiveDialog.Header>
-						<div data-slot="adaptive-autocomplete-sheet">
+						<div data-slot="adaptive-autocomplete-sheet" className="fc-adaptive-autocomplete-sheet">
 							<input
 								ref={searchRef}
 								type="text"
@@ -185,21 +191,25 @@ const AdaptiveAutocompleteSheet = <T extends string | number = string>(
 								aria-autocomplete="list"
 								onChange={handleInputChange}
 								onFocus={handleInputFocus}
+								className={getSlotClassName('autocomplete-input', visualVariant)}
 							/>
 							<div
 								id={listboxId}
 								role="listbox"
 								data-slot="autocomplete-dropdown-list"
 								data-vaul-no-drag=""
+								className="fc-autocomplete-dropdown-list"
 							>
 								{isLoading ? (
-									<div data-slot="autocomplete-loading">
+									<div data-slot="autocomplete-loading" className="fc-autocomplete-loading">
 										<Spinner size="sm" />
 										<span>{loadingLabel}</span>
 									</div>
 								) : null}
 								{!isLoading && filteredOptions.length === 0 ? (
-									<div data-slot="autocomplete-empty">{noResultsLabel}</div>
+									<div data-slot="autocomplete-empty" className="fc-autocomplete-empty">
+										{noResultsLabel}
+									</div>
 								) : null}
 								{!isLoading
 									? filteredOptions.map((option) => (
@@ -217,7 +227,7 @@ const AdaptiveAutocompleteSheet = <T extends string | number = string>(
 				</AdaptiveDialog>
 
 				{error ? (
-					<p data-slot="autocomplete-error" role="alert">
+					<p data-slot="autocomplete-error" role="alert" className="fc-autocomplete-error">
 						{error}
 					</p>
 				) : null}

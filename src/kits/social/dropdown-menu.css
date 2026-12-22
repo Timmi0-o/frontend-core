@@ -1,21 +1,18 @@
-[data-ui-kit='social']
-	[data-slot='dropdown-menu-content']:not([data-variant='unstyled'])[data-open] {
+.fc-dropdown-menu-content[data-open] {
 	animation: tg-overlay-surface-in var(--overlay-surface-duration-in)
 		var(--motion-easing-overlay-surface-enter) both;
 }
 
-[data-ui-kit='social']
-	[data-slot='dropdown-menu-content']:not([data-variant='unstyled'])[data-ending-style] {
+.fc-dropdown-menu-content[data-ending-style] {
 	animation: tg-overlay-surface-out var(--overlay-surface-duration-out)
 		var(--motion-easing-overlay-surface-exit) both;
 }
 
-[data-ui-kit='social'] [data-slot='dropdown-menu-checkbox-item']:not([data-variant='unstyled']) {
+.fc-dropdown-menu-checkbox-item {
 	justify-content: space-between;
 }
 
-[data-ui-kit='social']
-	[data-slot='dropdown-menu-checkbox-item-indicator']:not([data-variant='unstyled']) {
+.fc-dropdown-menu-checkbox-item-indicator {
 	display: inline-flex;
 	height: 1.125rem;
 	width: 1.125rem;
@@ -24,7 +21,7 @@
 	justify-content: center;
 }
 
-[data-ui-kit='social'] [data-slot='adaptive-dropdown-menu-sheet'] {
+.fc-adaptive-dropdown-menu-sheet {
 	display: flex;
 	flex: 1 1 auto;
 	flex-direction: column;
@@ -34,7 +31,7 @@
 	overflow-y: auto;
 }
 
-[data-ui-kit='social'] [data-slot='dropdown-menu-checkbox-check']:not([data-variant='unstyled']) {
+.fc-dropdown-menu-checkbox-check {
 	display: block;
 	width: 5px;
 	height: 10px;

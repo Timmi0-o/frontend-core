@@ -2,6 +2,7 @@
 
 import type { MouseEvent, PointerEvent, ReactElement } from 'react'
 
+import { getSlotClassName } from '@/core/slot-class-name'
 import { resolveChildSlotVariant } from '@/core/slot-variant'
 
 import { TIME_PICKER_DISPLAY_NAMES } from '../constants/time-picker.constants'
@@ -42,6 +43,10 @@ export const TimePickerClear = (): ReactElement | null => {
 				stopTriggerToggle(event)
 				handleClear()
 			}}
+			className={getSlotClassName(
+				'time-picker-clear',
+				resolveChildSlotVariant(undefined, variant, 'default'),
+			)}
 		>
 			<ClearIcon />
 		</span>

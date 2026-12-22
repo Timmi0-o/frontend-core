@@ -5,6 +5,7 @@ import { useMemo, type ReactElement, type ReactNode } from 'react'
 
 import { cn } from '@/core/cn'
 import { createCompoundContext, type ICompoundChildProps } from '@/core/create-compound-context'
+import { getSlotClassName } from '@/core/slot-class-name'
 import type { WithUnstyledVariant } from '@/core/slot-variant'
 
 import { getSliderThumbCount } from './helpers/get-slider-thumb-count'
@@ -123,7 +124,7 @@ const SliderRoot = ({
 				data-variant={variant}
 				data-tone={tone}
 				data-size={size}
-				className={cn(className)}
+				className={cn(getSlotClassName('slider', variant), className)}
 			>
 				{children}
 			</SliderPrimitive.Root>
@@ -147,7 +148,11 @@ const SliderHeader = ({
 	const variant = variantProp ?? contextVariant
 
 	return (
-		<div data-slot="slider-header" data-variant={variant} className={cn(className)}>
+		<div
+			data-slot="slider-header"
+			data-variant={variant}
+			className={cn(getSlotClassName('slider-header', variant), className)}
+		>
 			{children}
 		</div>
 	)
@@ -172,7 +177,7 @@ const SliderLabel = ({
 		<SliderPrimitive.Label
 			data-slot="slider-label"
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('slider-label', variant), className)}
 		>
 			{children}
 		</SliderPrimitive.Label>
@@ -194,7 +199,7 @@ const SliderValue = ({ className, variant: variantProp }: ISliderValueProps): Re
 		<SliderPrimitive.Value
 			data-slot="slider-value"
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('slider-value', variant), className)}
 		>
 			{(formattedValues, values) => renderSliderOutput(formatValue, formattedValues, values)}
 		</SliderPrimitive.Value>
@@ -220,7 +225,7 @@ const SliderControl = ({
 		<SliderPrimitive.Control
 			data-slot="slider-control"
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('slider-control', variant), className)}
 		>
 			{children}
 		</SliderPrimitive.Control>
@@ -246,7 +251,7 @@ const SliderTrack = ({
 		<SliderPrimitive.Track
 			data-slot="slider-track"
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('slider-track', variant), className)}
 		>
 			{children}
 		</SliderPrimitive.Track>
@@ -271,7 +276,7 @@ const SliderIndicator = ({
 		<SliderPrimitive.Indicator
 			data-slot="slider-indicator"
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('slider-indicator', variant), className)}
 		/>
 	)
 }
@@ -303,7 +308,7 @@ const SliderThumb = ({
 			getAriaValueText={getAriaValueText}
 			data-slot="slider-thumb"
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('slider-thumb', variant), className)}
 		/>
 	)
 }
@@ -324,7 +329,11 @@ const SliderHints = ({
 	const variant = variantProp ?? contextVariant
 
 	return (
-		<div data-slot="slider-hints" data-variant={variant} className={cn(className)}>
+		<div
+			data-slot="slider-hints"
+			data-variant={variant}
+			className={cn(getSlotClassName('slider-hints', variant), className)}
+		>
 			{children}
 		</div>
 	)
@@ -348,7 +357,12 @@ const SliderHint = ({
 	const variant = variantProp ?? contextVariant
 
 	return (
-		<span data-slot="slider-hint" data-side={side} data-variant={variant} className={cn(className)}>
+		<span
+			data-slot="slider-hint"
+			data-side={side}
+			data-variant={variant}
+			className={cn(getSlotClassName('slider-hint', variant), className)}
+		>
 			{children}
 		</span>
 	)

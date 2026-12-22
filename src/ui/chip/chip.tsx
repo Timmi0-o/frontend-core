@@ -3,6 +3,7 @@
 import type { HTMLAttributes, ReactElement, ReactNode } from 'react'
 
 import { cn } from '@/core/cn'
+import { getSlotClassName } from '@/core/slot-class-name'
 import type { TSlotVariant } from '@/core/slot-variant'
 import type { ICompoundChildProps } from '@/core/types/i-create-compound-component.types'
 
@@ -39,7 +40,7 @@ const ChipRoot = ({
 			data-variant={variant}
 			data-clickable={clickable ? '' : undefined}
 			{...(clickable ? { role: 'button' as const, tabIndex: 0 } : {})}
-			className={cn(className)}
+			className={cn(getSlotClassName('chip', variant), className)}
 		>
 			{children}
 		</span>
@@ -55,7 +56,11 @@ export interface IChipLabelProps extends ICompoundChildProps {
 
 const ChipLabel = ({ children, className, variant = 'default' }: IChipLabelProps): ReactElement => {
 	return (
-		<span data-slot="chip-label" data-variant={variant} className={cn(className)}>
+		<span
+			data-slot="chip-label"
+			data-variant={variant}
+			className={cn(getSlotClassName('chip-label', variant), className)}
+		>
 			{children}
 		</span>
 	)

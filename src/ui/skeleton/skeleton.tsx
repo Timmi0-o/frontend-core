@@ -3,6 +3,7 @@
 import type { HTMLAttributes, ReactElement } from 'react'
 
 import { cn } from '@/core/cn'
+import { getSlotClassName } from '@/core/slot-class-name'
 import type { TSlotVariant } from '@/core/slot-variant'
 
 export interface ISkeletonRootProps extends HTMLAttributes<HTMLDivElement> {
@@ -19,7 +20,7 @@ const SkeletonRoot = ({
 		<div
 			data-slot="skeleton"
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('skeleton', variant), className)}
 			aria-hidden="true"
 			{...rest}
 		/>

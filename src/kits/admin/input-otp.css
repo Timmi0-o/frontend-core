@@ -1,6 +1,6 @@
 @import '../input-otp.css';
 
-[data-ui-kit='admin'] [data-slot='input-otp-slot']:not([data-variant='unstyled']) {
+.fc-input-otp-slot {
 	border: var(--field-border-width) solid var(--field-border);
 	border-radius: var(--field-radius);
 	background: var(--input-background);
@@ -9,30 +9,29 @@
 }
 
 @media (hover: hover) {
-	[data-ui-kit='admin'] [data-slot='input-otp-slot']:not([data-variant='unstyled']):hover {
+	.fc-input-otp-slot:hover {
 		background: var(--input-background-hover);
 	}
 }
 
-[data-ui-kit='admin'] [data-slot='input-otp-slot']:not([data-variant='unstyled'])[data-active] {
+.fc-input-otp-slot[data-active] {
 	z-index: 1;
 	background: var(--field-focus);
 	box-shadow: var(--field-shadow), var(--focus-field-ring);
 }
 
-[data-ui-kit='admin'] [data-slot='input-otp-slot']:not([data-variant='unstyled'])[data-invalid] {
+.fc-input-otp-slot[data-invalid] {
 	outline: 1px solid var(--danger);
 	outline-offset: 0;
 }
 
-[data-ui-kit='admin']
-	[data-slot='input-otp-slot']:not([data-variant='unstyled'])[data-invalid][data-active] {
+.fc-input-otp-slot[data-invalid][data-active] {
 	outline: none;
 	box-shadow:
 		var(--field-shadow),
 		0 0 0 2px var(--danger);
 }
 
-[data-ui-kit='admin'] [data-slot='input-otp-separator']:not([data-variant='unstyled']) {
+.fc-input-otp-separator {
 	background: var(--placeholder);
 }

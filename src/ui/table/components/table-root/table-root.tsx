@@ -3,6 +3,7 @@
 import { forwardRef, type HTMLAttributes, type ReactElement, type ReactNode } from 'react'
 
 import { cn } from '@/core/cn'
+import { getSlotClassName } from '@/core/slot-class-name'
 
 import { TABLE_DISPLAY_NAMES } from '../../constants/table.constants'
 import { TableContext } from '../../context/table-context'
@@ -29,7 +30,7 @@ const TableRootInner = forwardRef<HTMLDivElement, ITableRootProps>(
 					ref={ref}
 					data-slot="table-root"
 					data-variant={variant}
-					className={cn(className)}
+					className={cn(getSlotClassName('table-root', variant), className)}
 					{...rest}
 				>
 					{children}

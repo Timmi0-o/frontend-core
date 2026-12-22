@@ -1,4 +1,4 @@
-[data-ui-kit='admin'] [data-slot='table-root']:not([data-variant='unstyled']) {
+.fc-table-root {
 	position: relative;
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
@@ -6,15 +6,14 @@
 	overflow: clip;
 }
 
-[data-ui-kit='admin']
-	[data-slot='table-root']:not([data-variant='unstyled']):not([data-variant='secondary']) {
+.fc-table-root:not([data-variant='secondary']) {
 	padding: 0 calc(var(--spacing) * 1) calc(var(--spacing) * 1);
 	border-radius: min(32px, calc(var(--radius) * 2.5));
 	background: var(--surface-secondary);
 	box-shadow: none;
 }
 
-[data-ui-kit='admin'] [data-slot='table-scroll']:not([data-variant='unstyled']) {
+.fc-table-scroll {
 	position: relative;
 	width: 100%;
 	overflow-x: auto;
@@ -26,7 +25,7 @@
 	box-shadow: none;
 }
 
-[data-ui-kit='admin'] [data-slot='table']:not([data-variant='unstyled']) {
+.fc-table {
 	width: 100%;
 	border-collapse: separate;
 	border-spacing: 0;
@@ -34,25 +33,21 @@
 	line-height: 1.25rem;
 }
 
-[data-ui-kit='admin']
-	[data-slot='table-root']:not([data-variant='unstyled']):not([data-variant='secondary'])
-	[data-slot='table'] {
+.fc-table-root:not([data-variant='secondary']) .fc-table {
 	overflow: clip;
 }
 
-[data-ui-kit='admin'] [data-slot='table-head']:not([data-variant='unstyled']) {
+.fc-table-head {
 	border-bottom: 1px solid color-mix(in oklab, var(--separator) 50%, transparent);
 	background: var(--surface-secondary);
 }
 
-[data-ui-kit='admin']
-	[data-slot='table-root'][data-variant='secondary']
-	[data-slot='table-head']:not([data-variant='unstyled']) {
+.fc-table-root[data-variant='secondary'] .fc-table-head {
 	border-bottom-width: 0;
 	background: transparent;
 }
 
-[data-ui-kit='admin'] [data-slot='table-header-cell']:not([data-variant='unstyled']) {
+.fc-table-header-cell {
 	position: relative;
 	padding: calc(var(--spacing) * 2.5) calc(var(--spacing) * 4);
 	text-align: start;
@@ -64,7 +59,7 @@
 	background: transparent;
 }
 
-[data-ui-kit='admin'] [data-slot='table-header-cell']:not([data-variant='unstyled'])::after {
+.fc-table-header-cell::after {
 	content: '';
 	pointer-events: none;
 	position: absolute;
@@ -77,48 +72,35 @@
 	transform: translateY(-50%);
 }
 
-[data-ui-kit='admin']
-	[data-slot='table-header-cell']:not([data-variant='unstyled']):last-child:not(
-		:only-child
-	)::after {
+.fc-table-header-cell:last-child:not(:only-child)::after {
 	content: none;
 }
 
-[data-ui-kit='admin']
-	[data-slot='table-header-cell']:not([data-variant='unstyled']):has([data-sortable]) {
+.fc-table-header-cell:has([data-sortable]) {
 	cursor: pointer;
 }
 
 @media (hover: hover) {
-	[data-ui-kit='admin']
-		[data-slot='table-header-cell']:not([data-variant='unstyled']):has([data-sortable]):hover {
+	.fc-table-header-cell:has([data-sortable]):hover {
 		color: var(--foreground);
 	}
 }
 
-[data-ui-kit='admin']
-	[data-slot='table-root'][data-variant='secondary']
-	[data-slot='table-header-cell']:not([data-variant='unstyled']) {
+.fc-table-root[data-variant='secondary'] .fc-table-header-cell {
 	background: var(--surface-secondary);
 }
 
-[data-ui-kit='admin']
-	[data-slot='table-root'][data-variant='secondary']
-	[data-slot='table-header-row']
-	> [data-slot='table-header-cell']:first-child {
+.fc-table-root[data-variant='secondary'] .fc-table-header-row > .fc-table-header-cell:first-child {
 	border-start-start-radius: min(32px, var(--radius-2xl));
 	border-end-start-radius: min(32px, var(--radius-2xl));
 }
 
-[data-ui-kit='admin']
-	[data-slot='table-root'][data-variant='secondary']
-	[data-slot='table-header-row']
-	> [data-slot='table-header-cell']:last-child {
+.fc-table-root[data-variant='secondary'] .fc-table-header-row > .fc-table-header-cell:last-child {
 	border-start-end-radius: min(32px, var(--radius-2xl));
 	border-end-end-radius: min(32px, var(--radius-2xl));
 }
 
-[data-ui-kit='admin'] [data-slot='table-header-cell-content']:not([data-variant='unstyled']) {
+.fc-table-header-cell-content {
 	display: flex;
 	width: 100%;
 	align-items: center;
@@ -126,13 +108,12 @@
 	gap: calc(var(--spacing) * 2);
 }
 
-[data-ui-kit='admin']
-	[data-slot='table-header-cell-content']:not([data-variant='unstyled'])[data-sortable] {
+.fc-table-header-cell-content[data-sortable] {
 	cursor: pointer;
 	user-select: none;
 }
 
-[data-ui-kit='admin'] [data-slot='table-sort-icon']:not([data-variant='unstyled']) {
+.fc-table-sort-icon {
 	display: inline-grid;
 	width: calc(var(--spacing) * 3);
 	height: calc(var(--spacing) * 3);
@@ -143,77 +124,60 @@
 	transition: transform var(--motion-duration-micro) var(--motion-easing-control);
 }
 
-[data-ui-kit='admin']
-	[data-slot='table-sort-icon']:not([data-variant='unstyled'])[data-direction='desc'] {
+.fc-table-sort-icon[data-direction='desc'] {
 	transform: rotate(180deg);
 }
 
-[data-ui-kit='admin'] [data-slot='table-body']:not([data-variant='unstyled']) {
+.fc-table-body {
 	border: 0;
 }
 
-[data-ui-kit='admin']
-	[data-slot='table-body']:not([data-variant='unstyled'])
-	[data-slot='table-row']:first-child
-	> [data-slot='table-cell']:first-child {
+.fc-table-body .fc-table-row:first-child > .fc-table-cell:first-child {
 	border-start-start-radius: min(32px, var(--radius-2xl));
 }
 
-[data-ui-kit='admin']
-	[data-slot='table-body']:not([data-variant='unstyled'])
-	[data-slot='table-row']:first-child
-	> [data-slot='table-cell']:last-child {
+.fc-table-body .fc-table-row:first-child > .fc-table-cell:last-child {
 	border-start-end-radius: min(32px, var(--radius-2xl));
 }
 
-[data-ui-kit='admin']
-	[data-slot='table-body']:not([data-variant='unstyled'])
-	[data-slot='table-row']:last-child
-	> [data-slot='table-cell']:first-child {
+.fc-table-body .fc-table-row:last-child > .fc-table-cell:first-child {
 	border-end-start-radius: min(32px, var(--radius-2xl));
 }
 
-[data-ui-kit='admin']
-	[data-slot='table-body']:not([data-variant='unstyled'])
-	[data-slot='table-row']:last-child
-	> [data-slot='table-cell']:last-child {
+.fc-table-body .fc-table-row:last-child > .fc-table-cell:last-child {
 	border-end-end-radius: min(32px, var(--radius-2xl));
 }
 
-[data-ui-kit='admin']
-	[data-slot='table-root'][data-variant='secondary']
-	[data-slot='table-body']
-	[data-slot='table-row']:first-child
-	> [data-slot='table-cell']:first-child,
-[data-ui-kit='admin']
-	[data-slot='table-root'][data-variant='secondary']
-	[data-slot='table-body']
-	[data-slot='table-row']:first-child
-	> [data-slot='table-cell']:last-child,
-[data-ui-kit='admin']
-	[data-slot='table-root'][data-variant='secondary']
-	[data-slot='table-body']
-	[data-slot='table-row']:last-child
-	> [data-slot='table-cell']:first-child,
-[data-ui-kit='admin']
-	[data-slot='table-root'][data-variant='secondary']
-	[data-slot='table-body']
-	[data-slot='table-row']:last-child
-	> [data-slot='table-cell']:last-child {
+.fc-table-root[data-variant='secondary']
+	.fc-table-body
+	.fc-table-row:first-child
+	> .fc-table-cell:first-child,
+.fc-table-root[data-variant='secondary']
+	.fc-table-body
+	.fc-table-row:first-child
+	> .fc-table-cell:last-child,
+.fc-table-root[data-variant='secondary']
+	.fc-table-body
+	.fc-table-row:last-child
+	> .fc-table-cell:first-child,
+.fc-table-root[data-variant='secondary']
+	.fc-table-body
+	.fc-table-row:last-child
+	> .fc-table-cell:last-child {
 	border-radius: 0;
 }
 
-[data-ui-kit='admin'] [data-slot='table-row']:not([data-variant='unstyled']) {
+.fc-table-row {
 	position: relative;
 	height: 100%;
 	border-bottom: 1px solid color-mix(in oklab, var(--separator) 50%, transparent);
 }
 
-[data-ui-kit='admin'] [data-slot='table-row']:not([data-variant='unstyled']):last-child {
+.fc-table-row:last-child {
 	border-bottom-width: 0;
 }
 
-[data-ui-kit='admin'] [data-slot='table-cell']:not([data-variant='unstyled']) {
+.fc-table-cell {
 	height: 100%;
 	overflow: hidden;
 	text-overflow: ellipsis;
@@ -229,40 +193,31 @@
 }
 
 @media (hover: hover) {
-	[data-ui-kit='admin']
-		[data-slot='table-row']:not([data-variant='unstyled']):hover
-		> [data-slot='table-cell'] {
+	.fc-table-row:hover > .fc-table-cell {
 		background: color-mix(in oklab, var(--surface) 40%, transparent);
 	}
 }
 
-[data-ui-kit='admin']
-	[data-slot='table-root'][data-variant='secondary']
-	[data-slot='table-cell']:not([data-variant='unstyled']) {
+.fc-table-root[data-variant='secondary'] .fc-table-cell {
 	background: transparent;
 	border-bottom-color: color-mix(in oklab, var(--separator-tertiary) 50%, transparent);
 }
 
 @media (hover: hover) {
-	[data-ui-kit='admin']
-		[data-slot='table-root'][data-variant='secondary']
-		[data-slot='table-row']:not([data-variant='unstyled']):hover
-		> [data-slot='table-cell'] {
+	.fc-table-root[data-variant='secondary'] .fc-table-row:hover > .fc-table-cell {
 		background: color-mix(in oklab, var(--default) 50%, transparent);
 	}
 }
 
-[data-ui-kit='admin']
-	[data-slot='table-header-cell']:not([data-variant='unstyled'])[data-variant='settings'],
-[data-ui-kit='admin']
-	[data-slot='table-cell']:not([data-variant='unstyled'])[data-variant='settings'] {
+.fc-table-header-cell[data-variant='settings'],
+.fc-table-cell[data-variant='settings'] {
 	width: 50px;
 	max-width: 50px;
 	padding: 0;
 	text-align: center;
 }
 
-[data-ui-kit='admin'] [data-slot='table-loading']:not([data-variant='unstyled']) {
+.fc-table-loading {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -271,13 +226,13 @@
 	color: var(--muted);
 }
 
-[data-ui-kit='admin'] [data-slot='table-loading']:not([data-variant='unstyled']) p {
+.fc-table-loading p {
 	margin: 0;
 	text-align: center;
 	font-size: 1rem;
 }
 
-[data-ui-kit='admin'] [data-slot='table-empty']:not([data-variant='unstyled']) {
+.fc-table-empty {
 	display: flex;
 	width: 100%;
 	min-height: 180px;
@@ -289,7 +244,7 @@
 	text-align: center;
 }
 
-[data-ui-kit='admin'] [data-slot='table-empty']:not([data-variant='unstyled']) > div {
+.fc-table-empty > div {
 	display: flex;
 	height: 3.5rem;
 	width: 3.5rem;
@@ -300,14 +255,14 @@
 	color: var(--muted);
 }
 
-[data-ui-kit='admin'] [data-slot='table-empty']:not([data-variant='unstyled']) p:first-of-type {
+.fc-table-empty p:first-of-type {
 	margin: 0;
 	font-size: 1rem;
 	font-weight: 500;
 	color: var(--foreground);
 }
 
-[data-ui-kit='admin'] [data-slot='table-empty']:not([data-variant='unstyled']) p:last-of-type {
+.fc-table-empty p:last-of-type {
 	margin: 0;
 	max-width: 320px;
 	font-size: 0.875rem;

@@ -7,6 +7,7 @@ import type { ReactElement, ReactNode } from 'react'
 import { cn } from '@/core/cn'
 import { createCompoundContext } from '@/core/create-compound-context'
 import { useFloatingPositionerProps } from '@/core/overlay-layer'
+import { getSlotClassName } from '@/core/slot-class-name'
 import type { TSlotVariant } from '@/core/slot-variant'
 import { useInheritedUiKit } from '@/core/use-inherited-ui-kit'
 import { assertMenuSectionChildren } from '@/ui/menu/assert-menu-section-children'
@@ -84,11 +85,12 @@ const DropdownMenuContent = ({
 				alignOffset={alignOffset}
 				side={side}
 				sideOffset={sideOffset}
+				className="fc-dropdown-menu-positioner"
 			>
 				<MenuPrimitive.Popup
 					data-slot="dropdown-menu-content"
 					data-variant={variant}
-					className={cn(className)}
+					className={cn(getSlotClassName('dropdown-menu-content', variant), className)}
 					{...props}
 				/>
 			</MenuPrimitive.Positioner>
@@ -114,7 +116,7 @@ const DropdownMenuItem = ({
 			data-slot="dropdown-menu-item"
 			data-inset={inset ? '' : undefined}
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('dropdown-menu-item', variant), className)}
 		/>
 	)
 }
@@ -133,7 +135,7 @@ const DropdownMenuSeparator = ({
 		<MenuPrimitive.Separator
 			data-slot="dropdown-menu-separator"
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('dropdown-menu-separator', variant), className)}
 			{...props}
 		/>
 	)
@@ -157,7 +159,7 @@ const DropdownMenuLabel = ({
 		<MenuPrimitive.GroupLabel
 			data-slot="dropdown-menu-label"
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('dropdown-menu-label', variant), className)}
 			{...props}
 		/>
 	)
@@ -178,12 +180,23 @@ const DropdownMenuCheckboxItem = ({
 		<MenuPrimitive.CheckboxItem
 			data-slot="dropdown-menu-checkbox-item"
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('dropdown-menu-checkbox-item', variant), className)}
 			{...props}
 		>
-			<span data-slot="dropdown-menu-checkbox-item-label">{children}</span>
-			<MenuPrimitive.CheckboxItemIndicator data-slot="dropdown-menu-checkbox-item-indicator">
-				<span data-slot="dropdown-menu-checkbox-check" />
+			<span
+				data-slot="dropdown-menu-checkbox-item-label"
+				className="fc-dropdown-menu-checkbox-item-label"
+			>
+				{children}
+			</span>
+			<MenuPrimitive.CheckboxItemIndicator
+				data-slot="dropdown-menu-checkbox-item-indicator"
+				className="fc-dropdown-menu-checkbox-item-indicator"
+			>
+				<span
+					data-slot="dropdown-menu-checkbox-check"
+					className="fc-dropdown-menu-checkbox-check"
+				/>
 			</MenuPrimitive.CheckboxItemIndicator>
 		</MenuPrimitive.CheckboxItem>
 	)
@@ -234,7 +247,7 @@ const DropdownMenuSection = ({
 		<MenuPrimitive.Group
 			data-slot="dropdown-menu-section"
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('dropdown-menu-section', variant), className)}
 			{...props}
 		>
 			{heading != null && heading !== '' ? <DropdownMenuLabel>{heading}</DropdownMenuLabel> : null}

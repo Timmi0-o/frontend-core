@@ -1,4 +1,4 @@
-[data-ui-kit='social'] [data-slot='alert']:not([data-variant='unstyled']) {
+.fc-alert {
 	--alert-accent: var(--text-primary);
 	box-sizing: border-box;
 	position: relative;
@@ -18,22 +18,21 @@
 	line-height: 1.25rem;
 }
 
-[data-ui-kit='social'] [data-slot='alert']:not([data-variant='unstyled'])[data-variant='warning'] {
+.fc-alert[data-variant='warning'] {
 	--alert-accent: #d97706;
 }
 
-[data-ui-kit='social'] [data-slot='alert']:not([data-variant='unstyled'])[data-variant='success'] {
+.fc-alert[data-variant='success'] {
 	--alert-accent: var(--success);
 }
 
-[data-ui-kit='social'] [data-slot='alert']:not([data-variant='unstyled'])[data-variant='danger'],
-[data-ui-kit='social'] [data-slot='alert']:not([data-variant='unstyled'])[data-variant='error'],
-[data-ui-kit='social']
-	[data-slot='alert']:not([data-variant='unstyled'])[data-variant='soft-danger'] {
+.fc-alert[data-variant='danger'],
+.fc-alert[data-variant='error'],
+.fc-alert[data-variant='soft-danger'] {
 	--alert-accent: var(--danger);
 }
 
-[data-ui-kit='social'] [data-slot='alert-icon']:not([data-variant='unstyled']) {
+.fc-alert-icon {
 	display: flex;
 	width: 1.5rem;
 	height: 1.5rem;
@@ -44,18 +43,16 @@
 	color: var(--alert-accent);
 }
 
-[data-ui-kit='social']
-	[data-slot='alert']:not([data-variant='unstyled'])[data-variant='default']
-	[data-slot='alert-icon'] {
+.fc-alert[data-variant='default'] .fc-alert-icon {
 	color: var(--text-primary);
 }
 
-[data-ui-kit='social'] [data-slot='alert-icon'] svg {
+.fc-alert-icon svg {
 	width: 1.5rem;
 	height: 1.5rem;
 }
 
-[data-ui-kit='social'] [data-slot='alert-body']:not([data-variant='unstyled']) {
+.fc-alert-body {
 	display: flex;
 	min-width: 0;
 	flex: 1 1 auto;
@@ -69,16 +66,12 @@
 	color: var(--alert-accent);
 }
 
-[data-ui-kit='social']
-	[data-slot='alert']:not([data-variant='unstyled'])[data-variant='default']
-	[data-slot='alert-body'],
-[data-ui-kit='social']
-	[data-slot='alert']:not([data-variant='unstyled'])[data-variant='success']
-	[data-slot='alert-body'] {
+.fc-alert[data-variant='default'] .fc-alert-body,
+.fc-alert[data-variant='success'] .fc-alert-body {
 	color: var(--text-primary);
 }
 
-[data-ui-kit='social'] [data-slot='alert-title']:not([data-variant='unstyled']) {
+.fc-alert-title {
 	margin: 0;
 	font-size: 1rem;
 	font-weight: 600;
@@ -86,16 +79,12 @@
 	color: var(--alert-accent);
 }
 
-[data-ui-kit='social']
-	[data-slot='alert']:not([data-variant='unstyled'])[data-variant='default']
-	[data-slot='alert-title'],
-[data-ui-kit='social']
-	[data-slot='alert']:not([data-variant='unstyled'])[data-variant='success']
-	[data-slot='alert-title'] {
+.fc-alert[data-variant='default'] .fc-alert-title,
+.fc-alert[data-variant='success'] .fc-alert-title {
 	color: var(--text-primary);
 }
 
-[data-ui-kit='social'] [data-slot='alert-description']:not([data-variant='unstyled']) {
+.fc-alert-description {
 	margin: 0;
 	font-size: 0.75rem;
 	font-weight: 400;
@@ -103,14 +92,12 @@
 	color: var(--text-muted);
 }
 
-[data-ui-kit='social']
-	[data-slot='alert-body']:not(:has([data-slot='alert-title']))
-	> [data-slot='alert-description']:not([data-variant='unstyled']) {
+.fc-alert-body:not(:has(.fc-alert-title)) > .fc-alert-description {
 	font-size: 0.875rem;
 	line-height: 1.25rem;
 	color: var(--text-primary);
 }
 
-[data-ui-kit='social'] [data-slot='alert-body'] > [data-slot='button'] {
+.fc-alert-body > .fc-button {
 	margin-block-start: 0.5rem;
 }

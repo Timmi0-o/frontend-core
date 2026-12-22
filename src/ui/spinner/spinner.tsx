@@ -3,6 +3,7 @@
 import type { ReactElement } from 'react'
 
 import { cn } from '@/core/cn'
+import { getSlotClassName } from '@/core/slot-class-name'
 
 import type { ISpinnerProps } from './types/i-spinner-props'
 
@@ -18,7 +19,7 @@ const SpinnerRoot = ({
 			data-slot="spinner"
 			data-size={size}
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('spinner', variant), className)}
 			role="status"
 			aria-label="Loading"
 		/>

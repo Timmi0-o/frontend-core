@@ -11,6 +11,7 @@ import {
 
 import { cn } from '@/core/cn'
 import { createCompoundContext, type ICompoundChildProps } from '@/core/create-compound-context'
+import { getSlotClassName } from '@/core/slot-class-name'
 import type { TSlotVariant } from '@/core/slot-variant'
 
 import { Input, type IInputProps, type IInputSize } from '../input/input'
@@ -66,7 +67,11 @@ const TextFieldRoot = ({
 
 	return (
 		<Context.Provider value={contextValue}>
-			<div data-slot="text-field" data-variant={variant} className={cn(className)}>
+			<div
+				data-slot="text-field"
+				data-variant={variant}
+				className={cn(getSlotClassName('text-field', variant), className)}
+			>
 				{children}
 			</div>
 		</Context.Provider>
@@ -102,12 +107,12 @@ const TextFieldLabel = ({
 			htmlFor={htmlFor ?? inputId}
 			data-slot="text-field-label"
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('text-field-label', variant), className)}
 			{...rest}
 		>
 			{children}
 			{required ? (
-				<span data-slot="text-field-required" aria-hidden="true">
+				<span data-slot="text-field-required" aria-hidden="true" className="fc-text-field-required">
 					*
 				</span>
 			) : null}
@@ -186,7 +191,7 @@ const TextFieldError = ({
 			id={inputId ? `${inputId}-error` : undefined}
 			data-slot="text-field-error"
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('text-field-error', variant), className)}
 			role="alert"
 		>
 			{message}

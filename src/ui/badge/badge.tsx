@@ -3,6 +3,7 @@
 import { forwardRef, type ReactElement } from 'react'
 
 import { cn } from '@/core/cn'
+import { getSlotClassName } from '@/core/slot-class-name'
 
 import type { IBadgeProps } from './types/i-badge-props'
 import { resolveBadgePlacement } from './utils/resolve-badge-placement'
@@ -42,7 +43,7 @@ export const Badge = forwardRef<HTMLSpanElement, IBadgeProps>(
 					ref={ref}
 					data-slot="badge"
 					data-variant={variant}
-					className={cn(className)}
+					className={cn(getSlotClassName('badge', variant), className)}
 				>
 					{children}
 				</span>
@@ -50,14 +51,14 @@ export const Badge = forwardRef<HTMLSpanElement, IBadgeProps>(
 		}
 
 		return (
-			<span ref={ref} data-slot="badge-anchor" {...props}>
+			<span ref={ref} data-slot="badge-anchor" {...props} className="fc-badge-anchor">
 				{children}
 				<span
 					data-slot="badge"
 					data-variant={variant}
 					data-placement={resolvedPlacement}
 					data-empty={!hasContent ? '' : undefined}
-					className={cn(className)}
+					className={cn(getSlotClassName('badge', variant), className)}
 				>
 					{hasContent ? content : null}
 				</span>

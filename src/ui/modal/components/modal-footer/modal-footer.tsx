@@ -3,6 +3,7 @@
 import type { ReactElement, ReactNode } from 'react'
 
 import { cn } from '@/core/cn'
+import { getSlotClassName } from '@/core/slot-class-name'
 import type { TSlotVariant } from '@/core/slot-variant'
 
 import { MODAL_DISPLAY_NAMES } from '../../constants/modal.constants'
@@ -28,7 +29,11 @@ export const ModalFooter = ({
 	variant?: TSlotVariant
 }): ReactElement => {
 	return (
-		<div data-slot="modal-footer" data-variant={variant} className={cn(className)}>
+		<div
+			data-slot="modal-footer"
+			data-variant={variant}
+			className={cn(getSlotClassName('modal-footer', variant), className)}
+		>
 			{children}
 		</div>
 	)

@@ -23,6 +23,7 @@ import {
 	useHasOverlayAbove,
 	useOverlayPortalContainer,
 } from '@/core/overlay-layer'
+import { getSlotClassName } from '@/core/slot-class-name'
 import type { WithUnstyledVariant } from '@/core/slot-variant'
 import { useInheritedUiKit } from '@/core/use-inherited-ui-kit'
 
@@ -150,7 +151,7 @@ const BottomSheetOverlay = forwardRef<
 			data-ui-kit={uiKit}
 			data-slot="bottom-sheet-overlay"
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('bottom-sheet-overlay', variant), className)}
 			style={style}
 			{...props}
 		/>
@@ -218,14 +219,18 @@ const BottomSheetContent = forwardRef<
 			data-ui-kit={uiKit}
 			data-slot="bottom-sheet-content"
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('bottom-sheet-content', variant), className)}
 			style={style}
 			onPointerDownOutside={handlePointerDownOutside}
 			onInteractOutside={handleInteractOutside}
 			onFocusOutside={handleFocusOutside}
 			{...props}
 		>
-			<div data-slot="bottom-sheet-surface" data-variant={variant}>
+			<div
+				data-slot="bottom-sheet-surface"
+				data-variant={variant}
+				className={getSlotClassName('bottom-sheet-surface', variant)}
+			>
 				{children}
 			</div>
 		</DrawerPrimitive.Content>
@@ -233,11 +238,23 @@ const BottomSheetContent = forwardRef<
 })
 
 function BottomSheetHeader({ className, ...props }: ComponentProps<'div'>): ReactElement {
-	return <div data-slot="bottom-sheet-header" className={cn(className)} {...props} />
+	return (
+		<div
+			data-slot="bottom-sheet-header"
+			className={cn('fc-bottom-sheet-header', className)}
+			{...props}
+		/>
+	)
 }
 
 function BottomSheetFooter({ className, ...props }: ComponentProps<'div'>): ReactElement {
-	return <div data-slot="bottom-sheet-footer" className={cn(className)} {...props} />
+	return (
+		<div
+			data-slot="bottom-sheet-footer"
+			className={cn('fc-bottom-sheet-footer', className)}
+			{...props}
+		/>
+	)
 }
 
 function BottomSheetTitle({
@@ -252,7 +269,7 @@ function BottomSheetTitle({
 		<DrawerPrimitive.Title
 			data-slot="bottom-sheet-title"
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('bottom-sheet-title', variant), className)}
 			{...props}
 		>
 			{children}
@@ -267,7 +284,7 @@ function BottomSheetDescription({
 	return (
 		<DrawerPrimitive.Description
 			data-slot="bottom-sheet-description"
-			className={cn(className)}
+			className={cn('fc-bottom-sheet-description', className)}
 			{...props}
 		/>
 	)
@@ -284,7 +301,7 @@ function BottomSheetHandle({
 		<DrawerPrimitive.Handle
 			data-slot="bottom-sheet-handle"
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('bottom-sheet-handle', variant), className)}
 			aria-hidden="true"
 			{...props}
 		/>
@@ -374,7 +391,7 @@ function BottomSheetConvenienceBody({
 					<div
 						data-slot="bottom-sheet-body"
 						data-variant={variant}
-						className={cn(contentClassName)}
+						className={cn(getSlotClassName('bottom-sheet-body', variant), contentClassName)}
 					>
 						{children}
 					</div>

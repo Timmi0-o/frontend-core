@@ -3,6 +3,7 @@
 import type { HTMLAttributes, ReactElement, ReactNode } from 'react'
 
 import { cn } from '@/core/cn'
+import { getSlotClassName } from '@/core/slot-class-name'
 import type { TSlotVariant } from '@/core/slot-variant'
 
 import { TABLE_DISPLAY_NAMES } from '../../constants/table.constants'
@@ -25,7 +26,7 @@ export const TableHead = ({
 		<thead
 			data-slot="table-head"
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('table-head', variant), className)}
 			style={{
 				...(minWidth != null ? { minWidth: `${String(minWidth)}px` } : {}),
 				...style,

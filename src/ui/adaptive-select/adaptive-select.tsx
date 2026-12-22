@@ -3,6 +3,7 @@
 import { Children, isValidElement, useMemo, type ReactElement, type ReactNode } from 'react'
 
 import { cn } from '@/core/cn'
+import { getSlotClassName } from '@/core/slot-class-name'
 import { useMobileCondition, type TMobileCondition } from '@/hooks/use-mobile-condition'
 import { AdaptiveDialog } from '@/ui/adaptive-dialog/adaptive-dialog'
 
@@ -172,7 +173,7 @@ const AdaptiveSelectSheet = <T extends string | number = string>(
 						data-disabled={isDisabled ? '' : undefined}
 						data-invalid={error ? '' : undefined}
 						data-open={isOpen ? '' : undefined}
-						className={cn(className)}
+						className={cn(getSlotClassName('select', variant), className)}
 					>
 						<SelectLabel />
 
@@ -197,6 +198,7 @@ const AdaptiveSelectSheet = <T extends string | number = string>(
 
 								setIsOpen(true)
 							}}
+							className={getSlotClassName('select-trigger', visualVariant)}
 						>
 							<SelectValue />
 							<SelectClear />
@@ -214,8 +216,13 @@ const AdaptiveSelectSheet = <T extends string | number = string>(
 								<AdaptiveDialog.Header>
 									<AdaptiveDialog.Title>{sheetTitle}</AdaptiveDialog.Title>
 								</AdaptiveDialog.Header>
-								<div data-slot="adaptive-select-sheet">
-									<div data-slot="select-dropdown-list" role="listbox" data-vaul-no-drag="">
+								<div data-slot="adaptive-select-sheet" className="fc-adaptive-select-sheet">
+									<div
+										data-slot="select-dropdown-list"
+										role="listbox"
+										data-vaul-no-drag=""
+										className="fc-select-dropdown-list"
+									>
 										{optionSlots ??
 											options.map((option) => (
 												<SelectOption key={String(option.value)} option={option} />
@@ -226,7 +233,7 @@ const AdaptiveSelectSheet = <T extends string | number = string>(
 						</AdaptiveDialog>
 
 						{error ? (
-							<p data-slot="select-error" role="alert">
+							<p data-slot="select-error" role="alert" className="fc-select-error">
 								{error}
 							</p>
 						) : null}

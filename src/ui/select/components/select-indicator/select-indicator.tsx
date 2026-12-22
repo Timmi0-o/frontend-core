@@ -3,6 +3,7 @@
 import type { ReactElement, ReactNode } from 'react'
 
 import { cn } from '@/core/cn'
+import { getSlotClassName } from '@/core/slot-class-name'
 import { resolveChildSlotVariant } from '@/core/slot-variant'
 
 import { SELECT_DISPLAY_NAMES } from '../../constants/select.constants'
@@ -43,7 +44,7 @@ export const SelectIndicator = ({
 			data-slot="select-indicator"
 			data-variant={variant}
 			data-open={isOpen ? '' : undefined}
-			className={cn(className)}
+			className={cn(getSlotClassName('select-indicator', variant), className)}
 			aria-hidden
 		>
 			{resolvedIcon}

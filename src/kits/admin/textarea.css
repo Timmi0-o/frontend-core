@@ -1,4 +1,4 @@
-[data-ui-kit='admin'] [data-slot='textarea']:not([data-variant='unstyled']) {
+.fc-textarea {
 	box-sizing: border-box;
 	display: block;
 	width: 100%;
@@ -13,46 +13,41 @@
 		box-shadow var(--motion-duration-fast) var(--motion-easing-control);
 }
 
-[data-ui-kit='admin'] [data-slot='textarea']:not([data-variant='unstyled'])::placeholder {
+.fc-textarea::placeholder {
 	color: var(--placeholder);
 }
 
 @media (hover: hover) {
-	[data-ui-kit='admin'] [data-slot='textarea']:not([data-variant='unstyled']):hover:not(:disabled) {
+	.fc-textarea:hover:not(:disabled) {
 		background: var(--input-background-hover);
 	}
 }
 
-[data-ui-kit='admin'] [data-slot='textarea']:not([data-variant='unstyled']):focus {
+.fc-textarea:focus {
 	background: var(--input-background);
 	box-shadow: var(--field-shadow), var(--focus-field-ring);
 }
 
-[data-ui-kit='admin']
-	[data-slot='textarea']:not([data-variant='unstyled'])[data-variant='secondary'] {
+.fc-textarea[data-variant='secondary'] {
 	border: 1px solid var(--input-border-strong);
 	background: var(--field-secondary-background);
 	box-shadow: none;
 }
 
 @media (hover: hover) {
-	[data-ui-kit='admin']
-		[data-slot='textarea']:not([data-variant='unstyled'])[data-variant='secondary']:hover:not(
-			:disabled
-		):not(:focus) {
+	.fc-textarea[data-variant='secondary']:hover:not(:disabled):not(:focus) {
 		border-color: var(--border);
 		background: color-mix(in oklab, var(--field-secondary-background) 92%, var(--foreground) 8%);
 	}
 }
 
-[data-ui-kit='admin']
-	[data-slot='textarea']:not([data-variant='unstyled'])[data-variant='secondary']:focus {
+.fc-textarea[data-variant='secondary']:focus {
 	border-color: var(--input-border-strong);
 	background: var(--field-secondary-background);
 	box-shadow: var(--focus-field-ring);
 }
 
-[data-ui-kit='admin'] [data-slot='textarea']:not([data-variant='unstyled'])[data-size='sm'] {
+.fc-textarea[data-size='sm'] {
 	min-height: 5.5rem;
 	border-radius: var(--field-radius);
 	padding: 0.5rem 0.75rem;
@@ -60,7 +55,7 @@
 	line-height: 1.4;
 }
 
-[data-ui-kit='admin'] [data-slot='textarea']:not([data-variant='unstyled'])[data-size='md'] {
+.fc-textarea[data-size='md'] {
 	min-height: 7.5rem;
 	border-radius: var(--field-radius);
 	padding: 0.75rem 0.875rem;
@@ -68,7 +63,7 @@
 	line-height: 1.5;
 }
 
-[data-ui-kit='admin'] [data-slot='textarea']:not([data-variant='unstyled'])[data-size='lg'] {
+.fc-textarea[data-size='lg'] {
 	min-height: 7.5rem;
 	border-radius: var(--field-radius);
 	padding: 0.75rem 0.875rem;

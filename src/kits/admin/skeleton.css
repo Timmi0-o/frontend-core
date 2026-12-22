@@ -1,4 +1,4 @@
-[data-ui-kit='admin'] [data-slot='skeleton']:not([data-variant='unstyled']) {
+.fc-skeleton {
 	position: relative;
 	pointer-events: none;
 	overflow: hidden;
@@ -6,7 +6,7 @@
 	background: color-mix(in oklab, var(--surface-tertiary) 70%, transparent);
 }
 
-[data-ui-kit='admin'] [data-slot='skeleton']:not([data-variant='unstyled'])::after {
+.fc-skeleton::after {
 	content: '';
 	position: absolute;
 	inset: 0;
@@ -23,7 +23,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	[data-ui-kit='admin'] [data-slot='skeleton']:not([data-variant='unstyled'])::after {
+	.fc-skeleton::after {
 		animation: none;
 		opacity: 0.35;
 		transform: none;

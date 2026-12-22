@@ -1,6 +1,6 @@
 @import '../input-otp.css';
 
-[data-ui-kit='social'] [data-slot='input-otp-slot']:not([data-variant='unstyled']) {
+.fc-input-otp-slot {
 	border: 1px solid var(--glass-border);
 	border-radius: var(--button-radius);
 	background: var(--glass-bg);
@@ -9,22 +9,22 @@
 }
 
 @media (hover: hover) {
-	[data-ui-kit='social'] [data-slot='input-otp-slot']:not([data-variant='unstyled']):hover {
+	.fc-input-otp-slot:hover {
 		border-color: color-mix(in srgb, var(--ring) 40%, transparent);
 	}
 }
 
-[data-ui-kit='social'] [data-slot='input-otp-slot']:not([data-variant='unstyled'])[data-active] {
+.fc-input-otp-slot[data-active] {
 	z-index: 1;
 	border-color: var(--ring);
 	box-shadow: var(--focus-ring);
 }
 
-[data-ui-kit='social'] [data-slot='input-otp-slot']:not([data-variant='unstyled'])[data-invalid] {
+.fc-input-otp-slot[data-invalid] {
 	border-color: var(--destructive);
 	box-shadow: 0 0 0 3px color-mix(in srgb, var(--destructive) 20%, transparent);
 }
 
-[data-ui-kit='social'] [data-slot='input-otp-separator']:not([data-variant='unstyled']) {
+.fc-input-otp-separator {
 	background: var(--muted-foreground);
 }

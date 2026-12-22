@@ -3,6 +3,7 @@
 import type { ReactElement } from 'react'
 
 import { cn } from '@/core/cn'
+import { getSlotClassName } from '@/core/slot-class-name'
 import { resolveChildSlotVariant } from '@/core/slot-variant'
 
 import { SELECT_DISPLAY_NAMES } from '../../constants/select.constants'
@@ -32,7 +33,7 @@ export const SelectValue = ({
 			data-variant={variant}
 			data-placeholder={isPlaceholder ? '' : undefined}
 			data-rich={children != null ? '' : undefined}
-			className={cn(className)}
+			className={cn(getSlotClassName('select-value', variant), className)}
 		>
 			{renderSelectSlot(
 				children,

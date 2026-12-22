@@ -1,4 +1,4 @@
-[data-ui-kit='social'] [data-slot='switch']:not([data-variant='unstyled']) {
+.fc-switch {
 	--switch-width: 3.125rem;
 	--switch-height: 1.5rem;
 	--switch-border-width: 1px;
@@ -31,43 +31,36 @@
 }
 
 @media (hover: hover) {
-	[data-ui-kit='social']
-		[data-slot='switch']:not([data-variant='unstyled']):hover:not([data-disabled]):not(
-			[data-checked]
-		) {
+	.fc-switch:hover:not([data-disabled]):not([data-checked]) {
 		border-color: color-mix(in srgb, var(--ring) 40%, transparent);
 	}
 }
 
-[data-ui-kit='social'] [data-slot='switch']:not([data-variant='unstyled']):focus-visible {
+.fc-switch:focus-visible {
 	border-color: var(--ring);
 	box-shadow: var(--focus-ring);
 }
 
-[data-ui-kit='social']
-	[data-slot='switch']:not([data-variant='unstyled']):active:not([data-disabled]):not(
-		[data-checked]
-	) {
+.fc-switch:active:not([data-disabled]):not([data-checked]) {
 	background: color-mix(in srgb, var(--switch-track) 92%, var(--foreground));
 }
 
-[data-ui-kit='social']
-	[data-slot='switch']:not([data-variant='unstyled']):active:not([data-disabled])[data-checked] {
+.fc-switch:active:not([data-disabled])[data-checked] {
 	background: color-mix(in srgb, var(--switch-track-checked) 88%, black);
 	border-color: color-mix(in srgb, var(--switch-track-checked) 88%, black);
 }
 
-[data-ui-kit='social'] [data-slot='switch']:not([data-variant='unstyled'])[data-checked] {
+.fc-switch[data-checked] {
 	background: var(--switch-track-checked);
 	border-color: var(--switch-track-checked);
 }
 
-[data-ui-kit='social'] [data-slot='switch']:not([data-variant='unstyled'])[data-disabled] {
+.fc-switch[data-disabled] {
 	cursor: not-allowed;
 	opacity: 0.45;
 }
 
-[data-ui-kit='social'] [data-slot='switch-thumb']:not([data-variant='unstyled']) {
+.fc-switch-thumb {
 	pointer-events: none;
 	position: absolute;
 	top: var(--switch-inset);
@@ -90,18 +83,14 @@
  * Нажатие: thumb растягивается к центру трека, без scale. Scale обрезался overflow трека
  * и шёл быстрее сдвига — отсюда рывок.
  */
-[data-ui-kit='social']
-	[data-slot='switch']:not([data-variant='unstyled']):active:not([data-disabled])
-	[data-slot='switch-thumb']:not([data-variant='unstyled']) {
+.fc-switch:active:not([data-disabled]) .fc-switch-thumb {
 	width: calc(var(--switch-thumb-width) + var(--switch-thumb-press-stretch));
 	box-shadow:
 		0 1px 2px rgb(0 0 0 / 0.1),
 		0 2px 6px rgb(0 0 0 / 0.12);
 }
 
-[data-ui-kit='social']
-	[data-slot='switch'][data-checked]:not([data-variant='unstyled']):active:not([data-disabled])
-	[data-slot='switch-thumb']:not([data-variant='unstyled']) {
+.fc-switch[data-checked]:active:not([data-disabled]) .fc-switch-thumb {
 	width: calc(
 		var(--switch-thumb-width) + var(--switch-border-width) * 2 + var(--switch-thumb-press-stretch)
 	);
@@ -116,44 +105,27 @@
  * становится частью капсулы. Thumb увеличивается на толщину border,
  * чтобы зазор до края совпал с выключенным состоянием.
  */
-[data-ui-kit='social']
-	[data-slot='switch'][data-checked]
-	[data-slot='switch-thumb']:not([data-variant='unstyled']),
-[data-ui-kit='social'] [data-slot='switch-thumb']:not([data-variant='unstyled'])[data-checked] {
+.fc-switch[data-checked] .fc-switch-thumb,
+.fc-switch-thumb[data-checked] {
 	top: calc(var(--switch-inset) - var(--switch-border-width));
 	height: calc(var(--switch-thumb-height) + var(--switch-border-width) * 2);
 	width: calc(var(--switch-thumb-width) + var(--switch-border-width) * 2);
 	left: calc(100% - var(--switch-inset) - var(--switch-thumb-width) - var(--switch-border-width));
 }
 
-html.dark
-	[data-ui-kit='social']
-	[data-slot='switch'][data-checked]
-	[data-slot='switch-thumb']:not([data-variant='unstyled']),
-.dark
-	[data-ui-kit='social']
-	[data-slot='switch'][data-checked]
-	[data-slot='switch-thumb']:not([data-variant='unstyled']),
-[data-theme='dark']
-	[data-ui-kit='social']
-	[data-slot='switch'][data-checked]
-	[data-slot='switch-thumb']:not([data-variant='unstyled']),
-html.dark
-	[data-ui-kit='social']
-	[data-slot='switch-thumb']:not([data-variant='unstyled'])[data-checked],
-.dark
-	[data-ui-kit='social']
-	[data-slot='switch-thumb']:not([data-variant='unstyled'])[data-checked],
-[data-theme='dark']
-	[data-ui-kit='social']
-	[data-slot='switch-thumb']:not([data-variant='unstyled'])[data-checked] {
+html.dark .fc-switch[data-checked] .fc-switch-thumb,
+.dark .fc-switch[data-checked] .fc-switch-thumb,
+[data-theme='dark'] .fc-switch[data-checked] .fc-switch-thumb,
+html.dark .fc-switch-thumb[data-checked],
+.dark .fc-switch-thumb[data-checked],
+[data-theme='dark'] .fc-switch-thumb[data-checked] {
 	background: var(--switch-thumb-checked, #fff);
 	box-shadow:
 		0 1px 2px rgb(0 0 0 / 0.12),
 		0 1px 3px rgb(0 0 0 / 0.08);
 }
 
-[data-ui-kit='social'] [data-slot='switch-field']:not([data-variant='unstyled']) {
+.fc-switch-field {
 	display: inline-flex;
 	max-width: 100%;
 	align-items: center;
@@ -162,18 +134,17 @@ html.dark
 	user-select: none;
 }
 
-[data-ui-kit='social']
-	[data-slot='switch-field']:not([data-variant='unstyled'])[data-label-position='start'] {
+.fc-switch-field[data-label-position='start'] {
 	width: 100%;
 	flex-direction: row-reverse;
 	justify-content: space-between;
 }
 
-[data-ui-kit='social'] [data-slot='switch-field']:not([data-variant='unstyled'])[data-disabled] {
+.fc-switch-field[data-disabled] {
 	cursor: not-allowed;
 }
 
-[data-ui-kit='social'] [data-slot='switch-label']:not([data-variant='unstyled']) {
+.fc-switch-label {
 	display: flex;
 	min-width: 0;
 	flex-direction: column;
@@ -185,20 +156,16 @@ html.dark
 	color: var(--foreground);
 }
 
-[data-ui-kit='social'] [data-slot='switch-description']:not([data-variant='unstyled']) {
+.fc-switch-description {
 	font-size: 0.75rem;
 	line-height: 1rem;
 	color: var(--muted-foreground);
 }
 
-[data-ui-kit='social']
-	[data-slot='switch-field'][data-disabled]
-	[data-slot='switch-label']:not([data-variant='unstyled']) {
+.fc-switch-field[data-disabled] .fc-switch-label {
 	opacity: 0.45;
 }
 
-[data-ui-kit='social']
-	[data-slot='switch-field'][data-disabled]
-	[data-slot='switch-description']:not([data-variant='unstyled']) {
+.fc-switch-field[data-disabled] .fc-switch-description {
 	opacity: 0.45;
 }

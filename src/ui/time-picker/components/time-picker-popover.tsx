@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react'
 
 import { cn } from '@/core/cn'
+import { getSlotClassName } from '@/core/slot-class-name'
 import { resolveChildSlotVariant } from '@/core/slot-variant'
 import { AdaptiveDialog } from '@/ui/adaptive-dialog/adaptive-dialog'
 import { Popover } from '@/ui/popover/popover'
@@ -32,9 +33,9 @@ export const TimePickerPopover = ({ className }: ITimePickerPopoverProps): React
 			data-slot="time-picker-panel"
 			data-mobile={isMobile ? '' : undefined}
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('time-picker-panel', variant), className)}
 		>
-			<div data-slot="time-picker-panel-body">
+			<div data-slot="time-picker-panel-body" className="fc-time-picker-panel-body">
 				<TimeColumns
 					hour={hour}
 					minute={minute}

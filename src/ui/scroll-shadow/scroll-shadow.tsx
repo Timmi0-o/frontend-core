@@ -10,6 +10,7 @@ import {
 } from 'react'
 
 import { cn } from '@/core/cn'
+import { getSlotClassName } from '@/core/slot-class-name'
 
 import { useScrollShadow } from './hooks/use-scroll-shadow'
 import type { IScrollShadowProps } from './types/i-scroll-shadow-props'
@@ -101,7 +102,7 @@ const ScrollShadowRoot = forwardRef<HTMLDivElement, IScrollShadowProps>(
 				data-orientation={orientation}
 				data-scroll-shadow-mode={isEnabled && visibility === 'auto' ? 'auto' : 'manual'}
 				data-scroll-bar-hidden={isScrollBarHidden ? 'true' : undefined}
-				className={cn(className)}
+				className={cn(getSlotClassName('scroll-shadow', variant), className)}
 				style={rootStyle}
 				{...rest}
 			>

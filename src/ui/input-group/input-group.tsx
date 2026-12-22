@@ -12,6 +12,7 @@ import {
 
 import { cn } from '@/core/cn'
 import { createCompoundContext } from '@/core/create-compound-context'
+import { getSlotClassName } from '@/core/slot-class-name'
 import type { TSlotVariant } from '@/core/slot-variant'
 
 import { Input, type IInputFieldProps, type IInputRootProps } from '../input/input'
@@ -154,7 +155,12 @@ const InputGroupPrefix = ({
 	useCompoundContext()
 
 	return (
-		<span data-slot="input-group-prefix" data-variant={variant} className={cn(className)} {...rest}>
+		<span
+			data-slot="input-group-prefix"
+			data-variant={variant}
+			className={cn(getSlotClassName('input-group-prefix', variant), className)}
+			{...rest}
+		>
 			{children}
 		</span>
 	)
@@ -171,7 +177,12 @@ const InputGroupSuffix = ({
 	useCompoundContext()
 
 	return (
-		<span data-slot="input-group-suffix" data-variant={variant} className={cn(className)} {...rest}>
+		<span
+			data-slot="input-group-suffix"
+			data-variant={variant}
+			className={cn(getSlotClassName('input-group-suffix', variant), className)}
+			{...rest}
+		>
 			{children}
 		</span>
 	)
@@ -207,7 +218,7 @@ const InputGroupPasswordToggle = ({
 			type="button"
 			data-slot="input-group-password-toggle"
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('input-group-password-toggle', variant), className)}
 			aria-label={isPasswordVisible ? hidePasswordLabel : showPasswordLabel}
 			aria-pressed={isPasswordVisible}
 			disabled={isDisabled}

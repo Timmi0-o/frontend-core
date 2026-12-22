@@ -5,6 +5,7 @@ import type { ReactNode } from 'react'
 
 import { cn } from '@/core/cn'
 import { useFloatingPositionerProps } from '@/core/overlay-layer'
+import { getSlotClassName } from '@/core/slot-class-name'
 
 import { POPOVER_DISPLAY_NAMES } from '../../constants/popover.constants'
 import { usePopoverContext } from '../../context/popover-context'
@@ -45,17 +46,24 @@ export const PopoverContent = ({
 				data-slot="popover-positioner"
 				data-ui-kit={uiKit}
 				style={positionerStyle}
+				className="fc-popover-positioner"
 			>
 				<PopoverPrimitive.Popup
 					data-slot="popover-content"
 					data-variant={variant}
 					initialFocus={initialFocus}
 					finalFocus={finalFocus}
-					className={hasPanel ? undefined : cn(className)}
+					className={cn(
+						getSlotClassName('popover-content', variant),
+						hasPanel ? undefined : className,
+					)}
 					style={style}
 				>
 					{hasPanel ? (
-						<div data-slot="popover-panel" className={cn(className, panelClassName)}>
+						<div
+							data-slot="popover-panel"
+							className={cn('fc-popover-panel', className, panelClassName)}
+						>
 							{children}
 						</div>
 					) : (

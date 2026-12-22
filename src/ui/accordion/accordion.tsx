@@ -4,6 +4,7 @@ import { Accordion as AccordionPrimitive } from '@base-ui/react/accordion'
 import type { ReactElement, ReactNode } from 'react'
 
 import { cn } from '@/core/cn'
+import { getSlotClassName } from '@/core/slot-class-name'
 import type { TSlotVariant } from '@/core/slot-variant'
 
 const ChevronDownIcon = (): ReactElement => {
@@ -33,7 +34,7 @@ const AccordionRoot = ({
 		<AccordionPrimitive.Root
 			data-slot="accordion"
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('accordion', variant), className)}
 			{...props}
 		/>
 	)
@@ -52,7 +53,7 @@ const AccordionItem = ({
 		<AccordionPrimitive.Item
 			data-slot="accordion-item"
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('accordion-item', variant), className)}
 			{...props}
 		/>
 	)
@@ -71,7 +72,7 @@ const AccordionHeader = ({
 		<AccordionPrimitive.Header
 			data-slot="accordion-header"
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('accordion-header', variant), className)}
 			{...props}
 		/>
 	)
@@ -91,11 +92,15 @@ const AccordionTrigger = ({
 		<AccordionPrimitive.Trigger
 			data-slot="accordion-trigger"
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('accordion-trigger', variant), className)}
 			{...props}
 		>
 			{children}
-			<span data-slot="accordion-trigger-icon" aria-hidden="true">
+			<span
+				data-slot="accordion-trigger-icon"
+				aria-hidden="true"
+				className="fc-accordion-trigger-icon"
+			>
 				<ChevronDownIcon />
 			</span>
 		</AccordionPrimitive.Trigger>
@@ -116,10 +121,12 @@ const AccordionPanel = ({
 		<AccordionPrimitive.Panel
 			data-slot="accordion-panel"
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('accordion-panel', variant), className)}
 			{...props}
 		>
-			<div data-slot="accordion-content">{children}</div>
+			<div data-slot="accordion-content" className="fc-accordion-content">
+				{children}
+			</div>
 		</AccordionPrimitive.Panel>
 	)
 }

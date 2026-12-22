@@ -23,6 +23,7 @@ import {
 	useHasOverlayAbove,
 	useOverlayPortalContainer,
 } from '@/core/overlay-layer'
+import { getSlotClassName } from '@/core/slot-class-name'
 import type { TSlotVariant } from '@/core/slot-variant'
 import { useInheritedUiKit } from '@/core/use-inherited-ui-kit'
 
@@ -145,7 +146,7 @@ function DrawerCloseButton({
 				data-slot="drawer-close-button"
 				data-variant={variant}
 				data-custom-control=""
-				className={className}
+				className={cn(getSlotClassName('drawer-close-button', variant), className)}
 				aria-label={ariaLabel}
 				{...props}
 			>
@@ -158,11 +159,11 @@ function DrawerCloseButton({
 		<DrawerPrimitive.Close
 			data-slot="drawer-close-button"
 			data-variant={variant}
-			className={className}
+			className={cn(getSlotClassName('drawer-close-button', variant), className)}
 			aria-label={ariaLabel}
 			{...props}
 		>
-			<OverlayCloseIcon data-slot="overlay-close-icon" />
+			<OverlayCloseIcon data-slot="overlay-close-icon" className="fc-overlay-close-icon" />
 		</DrawerPrimitive.Close>
 	)
 }
@@ -185,7 +186,7 @@ const DrawerOverlay = forwardRef<
 			data-ui-kit={uiKit}
 			data-slot="drawer-overlay"
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('drawer-overlay', variant), className)}
 			style={{
 				...overlayLayerStyle(overlayZ),
 				pointerEvents: hasOverlayAbove ? 'none' : 'auto',
@@ -257,7 +258,7 @@ const DrawerContent = forwardRef<
 			data-ui-kit={uiKit}
 			data-slot="drawer-content"
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('drawer-content', variant), className)}
 			style={{
 				...overlayLayerStyle(overlayZ),
 				zIndex: overlayZ + 1,
@@ -268,7 +269,11 @@ const DrawerContent = forwardRef<
 			onFocusOutside={handleFocusOutside}
 			{...props}
 		>
-			<div data-slot="drawer-surface" data-variant={variant}>
+			<div
+				data-slot="drawer-surface"
+				data-variant={variant}
+				className={getSlotClassName('drawer-surface', variant)}
+			>
 				<OverlayLayerProvider overlayZ={overlayZ}>{children}</OverlayLayerProvider>
 			</div>
 		</DrawerPrimitive.Content>
@@ -281,7 +286,12 @@ function DrawerHeader({
 	...props
 }: ComponentProps<'div'> & { variant?: TSlotVariant }): ReactElement {
 	return (
-		<div data-slot="drawer-header" data-variant={variant} className={cn(className)} {...props} />
+		<div
+			data-slot="drawer-header"
+			data-variant={variant}
+			className={cn(getSlotClassName('drawer-header', variant), className)}
+			{...props}
+		/>
 	)
 }
 
@@ -290,7 +300,14 @@ function DrawerBody({
 	variant = 'default',
 	...props
 }: ComponentProps<'div'> & { variant?: TSlotVariant }): ReactElement {
-	return <div data-slot="drawer-body" data-variant={variant} className={cn(className)} {...props} />
+	return (
+		<div
+			data-slot="drawer-body"
+			data-variant={variant}
+			className={cn(getSlotClassName('drawer-body', variant), className)}
+			{...props}
+		/>
+	)
 }
 
 function DrawerFooter({
@@ -299,7 +316,12 @@ function DrawerFooter({
 	...props
 }: ComponentProps<'div'> & { variant?: TSlotVariant }): ReactElement {
 	return (
-		<div data-slot="drawer-footer" data-variant={variant} className={cn(className)} {...props} />
+		<div
+			data-slot="drawer-footer"
+			data-variant={variant}
+			className={cn(getSlotClassName('drawer-footer', variant), className)}
+			{...props}
+		/>
 	)
 }
 
@@ -311,7 +333,11 @@ function DrawerTitleHidden({
 	variant?: TSlotVariant
 }): ReactElement {
 	return (
-		<DrawerPrimitive.Title data-slot="drawer-title-hidden" data-variant={variant}>
+		<DrawerPrimitive.Title
+			data-slot="drawer-title-hidden"
+			data-variant={variant}
+			className={getSlotClassName('drawer-title-hidden', variant)}
+		>
 			{children}
 		</DrawerPrimitive.Title>
 	)
@@ -329,7 +355,7 @@ function DrawerTitle({
 		<DrawerPrimitive.Title
 			data-slot="drawer-title"
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('drawer-title', variant), className)}
 			{...props}
 		>
 			{children}
@@ -344,7 +370,7 @@ function DrawerDescription({
 	return (
 		<DrawerPrimitive.Description
 			data-slot="drawer-description"
-			className={cn(className)}
+			className={cn('fc-drawer-description', className)}
 			{...props}
 		/>
 	)

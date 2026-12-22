@@ -3,6 +3,7 @@
 import type { ReactElement } from 'react'
 
 import { cn } from '@/core/cn'
+import { getSlotClassName } from '@/core/slot-class-name'
 import { resolveChildSlotVariant } from '@/core/slot-variant'
 import { Popover } from '@/ui/popover/popover'
 
@@ -49,7 +50,7 @@ export const AutocompleteInput = ({
 					data-disabled={isDisabled ? '' : undefined}
 					data-loading={isLoading ? '' : undefined}
 					data-open={isOpen ? '' : undefined}
-					className={cn(className)}
+					className={cn(getSlotClassName('autocomplete-input', variant), className)}
 					role="combobox"
 					aria-busy={isLoading}
 					aria-expanded={isOpen}

@@ -13,6 +13,7 @@ import {
 
 import { cn } from '@/core/cn'
 import { createCompoundContext } from '@/core/create-compound-context'
+import { getSlotClassName } from '@/core/slot-class-name'
 import type { TSlotVariant } from '@/core/slot-variant'
 import type { IInputSize } from '@/ui/input/input'
 
@@ -73,7 +74,7 @@ const InputOTPRoot = forwardRef<HTMLInputElement, IInputOTPRootProps>(
 					data-variant={variant}
 					data-disabled={isDisabled ? '' : undefined}
 					data-invalid={isInvalid ? '' : undefined}
-					className={cn(className)}
+					className={cn(getSlotClassName('input-otp', variant), className)}
 				>
 					<OTPInput
 						{...rest}
@@ -95,7 +96,14 @@ InputOTPRoot.displayName = 'InputOTP'
 export interface IInputOTPGroupProps extends HTMLAttributes<HTMLDivElement> {}
 
 const InputOTPGroup = ({ className, ...props }: IInputOTPGroupProps): ReactElement => {
-	return <div aria-hidden data-slot="input-otp-group" className={cn(className)} {...props} />
+	return (
+		<div
+			aria-hidden
+			data-slot="input-otp-group"
+			className={cn('fc-input-otp-group', className)}
+			{...props}
+		/>
+	)
 }
 
 InputOTPGroup.displayName = 'InputOTP.Group'
@@ -120,10 +128,16 @@ const InputOTPSlot = ({ index, className, ...props }: IInputOTPSlotProps): React
 			data-disabled={isDisabled ? '' : undefined}
 			data-filled={isFilled ? '' : undefined}
 			data-invalid={isInvalid ? '' : undefined}
-			className={cn(className)}
+			className={cn('fc-input-otp-slot', className)}
 		>
-			{isFilled ? <div data-slot="input-otp-slot-value">{char}</div> : null}
-			{slot?.hasFakeCaret === true && isActive ? <div data-slot="input-otp-caret" /> : null}
+			{isFilled ? (
+				<div data-slot="input-otp-slot-value" className="fc-input-otp-slot-value">
+					{char}
+				</div>
+			) : null}
+			{slot?.hasFakeCaret === true && isActive ? (
+				<div data-slot="input-otp-caret" className="fc-input-otp-caret" />
+			) : null}
 		</div>
 	)
 }
@@ -133,7 +147,14 @@ InputOTPSlot.displayName = 'InputOTP.Slot'
 export interface IInputOTPSeparatorProps extends HTMLAttributes<HTMLDivElement> {}
 
 const InputOTPSeparator = ({ className, ...props }: IInputOTPSeparatorProps): ReactElement => {
-	return <div aria-hidden data-slot="input-otp-separator" className={cn(className)} {...props} />
+	return (
+		<div
+			aria-hidden
+			data-slot="input-otp-separator"
+			className={cn('fc-input-otp-separator', className)}
+			{...props}
+		/>
+	)
 }
 
 InputOTPSeparator.displayName = 'InputOTP.Separator'

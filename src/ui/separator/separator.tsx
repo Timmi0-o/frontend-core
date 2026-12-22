@@ -4,6 +4,7 @@ import { Separator as SeparatorPrimitive } from '@base-ui/react/separator'
 import type { ReactElement } from 'react'
 
 import { cn } from '@/core/cn'
+import { getSlotClassName } from '@/core/slot-class-name'
 import type { TSlotVariant } from '@/core/slot-variant'
 
 export type TSeparatorMode = 'solid' | 'dashed'
@@ -29,7 +30,7 @@ const SeparatorRoot = ({
 			data-slot="separator"
 			data-variant={variant}
 			data-mode={mode}
-			className={cn(className)}
+			className={cn(getSlotClassName('separator', variant), className)}
 		/>
 	)
 }

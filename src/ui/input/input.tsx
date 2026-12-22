@@ -16,6 +16,7 @@ import {
 
 import { cn } from '@/core/cn'
 import { createCompoundContext, type ICompoundChildProps } from '@/core/create-compound-context'
+import { getSlotClassName } from '@/core/slot-class-name'
 import type { TSlotVariant } from '@/core/slot-variant'
 
 export type IInputSize = 'xs' | 'sm' | 'md' | 'lg'
@@ -75,6 +76,7 @@ const InputClearButton = (): ReactElement | null => {
 				event.preventDefault()
 			}}
 			onClick={clear}
+			className="fc-input-clear"
 		>
 			<ClearIcon />
 		</button>
@@ -136,7 +138,7 @@ const InputRoot = ({
 				data-invalid={invalid ? '' : undefined}
 				data-disabled={isDisabled ? '' : undefined}
 				data-variant={variant}
-				className={className}
+				className={cn(getSlotClassName('input', variant), className)}
 				style={style}
 			>
 				{children}
@@ -201,7 +203,7 @@ const InputField = forwardRef<HTMLInputElement, IInputFieldProps>(
 				data-variant={variant}
 				disabled={isFieldDisabled}
 				aria-invalid={isInvalid || undefined}
-				className={cn(className)}
+				className={cn(getSlotClassName('input-field', variant), className)}
 				value={value}
 				defaultValue={defaultValue}
 				onChange={handleChange}

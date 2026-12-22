@@ -91,8 +91,16 @@ export const TimeColumns = ({
 	}, [hour, isMobile, isOpen, minute])
 
 	return (
-		<div data-slot="date-time-picker-time-shell" className={cn(className)} aria-label="Time">
-			<div ref={hoursRef} data-slot="date-time-picker-time-column">
+		<div
+			data-slot="date-time-picker-time-shell"
+			className={cn('fc-date-time-picker-time-shell', className)}
+			aria-label="Time"
+		>
+			<div
+				ref={hoursRef}
+				data-slot="date-time-picker-time-column"
+				className="fc-date-time-picker-time-column"
+			>
 				{hours.map((value) => {
 					const isSelected = value === hour
 
@@ -103,7 +111,7 @@ export const TimeColumns = ({
 							data-slot="date-time-picker-time-option"
 							data-value={value}
 							data-selected={isSelected ? '' : undefined}
-							className={cn(isSelected && 'is-selected')}
+							className={cn('fc-date-time-picker-time-option', isSelected && 'is-selected')}
 							onClick={() => onSelectHour(value)}
 						>
 							{padTimeUnit(value)}
@@ -111,7 +119,11 @@ export const TimeColumns = ({
 					)
 				})}
 			</div>
-			<div ref={minutesRef} data-slot="date-time-picker-time-column">
+			<div
+				ref={minutesRef}
+				data-slot="date-time-picker-time-column"
+				className="fc-date-time-picker-time-column"
+			>
 				{minutes.map((value) => {
 					const isSelected = value === minute
 
@@ -122,7 +134,7 @@ export const TimeColumns = ({
 							data-slot="date-time-picker-time-option"
 							data-value={value}
 							data-selected={isSelected ? '' : undefined}
-							className={cn(isSelected && 'is-selected')}
+							className={cn('fc-date-time-picker-time-option', isSelected && 'is-selected')}
 							onClick={() => onSelectMinute(value)}
 						>
 							{padTimeUnit(value)}

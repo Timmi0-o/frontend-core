@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react'
 
 import { cn } from '@/core/cn'
+import { getSlotClassName } from '@/core/slot-class-name'
 import { resolveChildSlotVariant } from '@/core/slot-variant'
 import { AdaptiveDialog } from '@/ui/adaptive-dialog/adaptive-dialog'
 import { CalendarView } from '@/ui/calendar/components/calendar-view/calendar-view'
@@ -55,10 +56,10 @@ export const DateTimePickerPopover = ({ className }: IDateTimePickerPopoverProps
 			data-slot="date-time-picker-panel"
 			data-mobile={isMobile ? '' : undefined}
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('date-time-picker-panel', variant), className)}
 		>
-			<div data-slot="date-time-picker-panel-body">
-				<div data-slot="date-time-picker-calendar">
+			<div data-slot="date-time-picker-panel-body" className="fc-date-time-picker-panel-body">
+				<div data-slot="date-time-picker-calendar" className="fc-date-time-picker-calendar">
 					<CalendarView
 						variant={variant}
 						visibleMonth={visibleMonth}
@@ -90,8 +91,13 @@ export const DateTimePickerPopover = ({ className }: IDateTimePickerPopoverProps
 				</div>
 				<DateTimePickerTimeColumns />
 			</div>
-			<div data-slot="date-time-picker-footer">
-				<button type="button" data-slot="date-time-picker-clear" onClick={handleClear}>
+			<div data-slot="date-time-picker-footer" className="fc-date-time-picker-footer">
+				<button
+					type="button"
+					data-slot="date-time-picker-clear"
+					onClick={handleClear}
+					className="fc-date-time-picker-clear"
+				>
 					{clearLabel}
 				</button>
 				<button
@@ -99,6 +105,7 @@ export const DateTimePickerPopover = ({ className }: IDateTimePickerPopoverProps
 					data-slot="date-time-picker-today"
 					disabled={isDateDisabled(startOfDay(new Date()))}
 					onClick={handleSelectToday}
+					className="fc-date-time-picker-today"
 				>
 					{todayLabel}
 				</button>

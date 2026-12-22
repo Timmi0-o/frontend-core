@@ -1,10 +1,10 @@
-[data-ui-kit='admin'] [data-slot='date-time-picker']:not([data-variant='unstyled']) {
+.fc-date-time-picker {
 	display: flex;
 	width: 100%;
 	flex-direction: column;
 }
 
-[data-ui-kit='admin'] [data-slot='date-time-picker-label']:not([data-variant='unstyled']) {
+.fc-date-time-picker-label {
 	margin-bottom: 0.5rem;
 	font-size: 0.875rem;
 	font-weight: 500;
@@ -12,10 +12,8 @@
 	color: var(--text-primary);
 }
 
-[data-ui-kit='admin']
-	[data-slot='date-time-picker']
-	[data-slot='popover-trigger']:not([data-variant='unstyled']),
-[data-ui-kit='admin'] [data-slot='date-time-picker-input']:not([data-variant='unstyled']) {
+.fc-date-time-picker .fc-popover-trigger,
+.fc-date-time-picker-input {
 	box-sizing: border-box;
 	display: flex;
 	width: 100%;
@@ -36,84 +34,65 @@
 }
 
 @media (hover: hover) {
-	[data-ui-kit='admin']
-		[data-slot='date-time-picker-input']:not([data-variant='unstyled']):hover:not(:disabled) {
+	.fc-date-time-picker-input:hover:not(:disabled) {
 		background: var(--input-background-hover);
 	}
 }
 
-[data-ui-kit='admin']
-	[data-slot='date-time-picker-input']:not([data-variant='unstyled'])[data-open] {
+.fc-date-time-picker-input[data-open] {
 	background: var(--input-background);
 	box-shadow: var(--field-shadow), var(--focus-field-ring);
 }
 
-[data-ui-kit='admin']
-	[data-slot='date-time-picker-input']:not([data-variant='unstyled'])[data-variant='light'] {
+.fc-date-time-picker-input[data-variant='light'] {
 	border-color: var(--input-border-strong);
 	background: var(--background);
 }
 
 @media (hover: hover) {
-	[data-ui-kit='admin']
-		[data-slot='date-time-picker-input']:not(
-			[data-variant='unstyled']
-		)[data-variant='light']:hover:not(:disabled):not([data-open]) {
+	.fc-date-time-picker-input[data-variant='light']:hover:not(:disabled):not([data-open]) {
 		border-color: var(--border);
 		background: var(--field-hover);
 	}
 }
 
-[data-ui-kit='admin']
-	[data-slot='date-time-picker-input']:not(
-		[data-variant='unstyled']
-	)[data-variant='light'][data-open] {
+.fc-date-time-picker-input[data-variant='light'][data-open] {
 	border-color: var(--input-border-strong);
 	background: var(--input-background);
 	box-shadow: var(--field-shadow), var(--focus-field-ring);
 }
 
-[data-ui-kit='admin']
-	[data-slot='date-time-picker-input']:not([data-variant='unstyled'])[data-size='sm'],
-[data-ui-kit='admin']
-	[data-slot='date-time-picker']
-	[data-slot='popover-trigger']:not([data-variant='unstyled'])[data-size='sm'] {
+.fc-date-time-picker-input[data-size='sm'],
+.fc-date-time-picker .fc-popover-trigger[data-size='sm'] {
 	height: var(--control-field-height-sm);
 	min-height: var(--control-field-height-sm);
 	min-width: var(--control-field-height-sm);
 	padding: 0 0.75rem;
 }
 
-[data-ui-kit='admin']
-	[data-slot='date-time-picker-input']:not([data-variant='unstyled'])[data-size='md'],
-[data-ui-kit='admin']
-	[data-slot='date-time-picker']
-	[data-slot='popover-trigger']:not([data-variant='unstyled'])[data-size='md'] {
+.fc-date-time-picker-input[data-size='md'],
+.fc-date-time-picker .fc-popover-trigger[data-size='md'] {
 	height: var(--control-field-height-md);
 	min-height: var(--control-field-height-md);
 	min-width: var(--control-field-height-md);
 	padding: 0 0.75rem;
 }
 
-[data-ui-kit='admin']
-	[data-slot='date-time-picker-input']:not([data-variant='unstyled'])[data-size='lg'],
-[data-ui-kit='admin']
-	[data-slot='date-time-picker']
-	[data-slot='popover-trigger']:not([data-variant='unstyled'])[data-size='lg'] {
+.fc-date-time-picker-input[data-size='lg'],
+.fc-date-time-picker .fc-popover-trigger[data-size='lg'] {
 	height: var(--control-field-height-lg);
 	min-height: var(--control-field-height-lg);
 	min-width: var(--control-field-height-lg);
 	padding: 0 1rem;
 }
 
-[data-ui-kit='admin'] [data-slot='date-time-picker-input']:not([data-variant='unstyled']):disabled,
-[data-ui-kit='admin']
-	[data-slot='date-time-picker-input']:not([data-variant='unstyled'])[data-disabled] {
+.fc-date-time-picker-input:disabled,
+.fc-date-time-picker-input[data-disabled] {
 	cursor: not-allowed;
 	opacity: 0.6;
 }
 
-[data-ui-kit='admin'] [data-slot='date-time-picker-value']:not([data-variant='unstyled']) {
+.fc-date-time-picker-value {
 	min-width: 0;
 	overflow: hidden;
 	text-overflow: ellipsis;
@@ -123,31 +102,28 @@
 	font-variant-numeric: tabular-nums;
 }
 
-[data-ui-kit='admin']
-	[data-slot='date-time-picker-value']:not([data-variant='unstyled'])[data-empty] {
+.fc-date-time-picker-value[data-empty] {
 	color: var(--placeholder);
 }
 
-[data-ui-kit='admin'] [data-slot='date-time-picker-icon']:not([data-variant='unstyled']) {
+.fc-date-time-picker-icon {
 	display: inline-flex;
 	flex-shrink: 0;
 	color: var(--placeholder);
 }
 
-[data-ui-kit='admin']
-	[data-slot='date-time-picker-input'][data-open]
-	[data-slot='date-time-picker-icon']:not([data-variant='unstyled']) {
+.fc-date-time-picker-input[data-open] .fc-date-time-picker-icon {
 	color: var(--main-blue);
 }
 
-[data-ui-kit='admin'] [data-slot='date-time-picker-error']:not([data-variant='unstyled']) {
+.fc-date-time-picker-error {
 	margin-top: 0.375rem;
 	font-size: 0.75rem;
 	line-height: 1rem;
 	color: var(--danger);
 }
 
-[data-ui-kit='admin'] [data-slot='date-time-picker-panel']:not([data-variant='unstyled']) {
+.fc-date-time-picker-panel {
 	--date-time-picker-day-size: 2.25rem;
 	--date-time-picker-body-height: calc(1.65rem + 0.25rem + 6 * var(--date-time-picker-day-size));
 
@@ -165,7 +141,7 @@
 	overflow: hidden;
 }
 
-[data-ui-kit='admin'] [data-slot='date-time-picker-panel-body']:not([data-variant='unstyled']) {
+.fc-date-time-picker-panel-body {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) auto;
 	grid-template-rows: auto;
@@ -173,16 +149,14 @@
 	min-height: 0;
 }
 
-[data-ui-kit='admin'] [data-slot='date-time-picker-calendar']:not([data-variant='unstyled']) {
+.fc-date-time-picker-calendar {
 	grid-column: 1;
 	grid-row: 1;
 	min-width: 0;
 	max-width: 15.75rem;
 }
 
-[data-ui-kit='admin']
-	[data-slot='date-time-picker-panel']
-	[data-slot='date-picker-popover']:not([data-variant='unstyled']) {
+.fc-date-time-picker-panel .fc-date-picker-popover {
 	--date-picker-day-size: var(--date-time-picker-day-size);
 
 	width: 100%;
@@ -196,14 +170,12 @@
 	overflow: visible;
 }
 
-[data-ui-kit='admin']
-	[data-slot='date-time-picker-panel']
-	[data-slot='date-picker-day']:not([data-variant='unstyled']) {
+.fc-date-time-picker-panel .fc-date-picker-day {
 	width: var(--date-time-picker-day-size);
 	height: var(--date-time-picker-day-size);
 }
 
-[data-ui-kit='admin'] [data-slot='date-time-picker-time-shell']:not([data-variant='unstyled']) {
+.fc-date-time-picker-time-shell {
 	display: flex;
 	grid-column: 2;
 	grid-row: 1;
@@ -216,7 +188,7 @@
 	border-left: 1px solid var(--border);
 }
 
-[data-ui-kit='admin'] [data-slot='date-time-picker-time-column']:not([data-variant='unstyled']) {
+.fc-date-time-picker-time-column {
 	display: flex;
 	flex: 1 1 0;
 	align-self: stretch;
@@ -234,17 +206,15 @@
 	scrollbar-width: thin;
 }
 
-[data-ui-kit='admin']
-	[data-slot='date-time-picker-time-column']:not([data-variant='unstyled']):first-child {
+.fc-date-time-picker-time-column:first-child {
 	padding-left: 0.625rem;
 }
 
-[data-ui-kit='admin']
-	[data-slot='date-time-picker-time-column']:not([data-variant='unstyled']):last-child {
+.fc-date-time-picker-time-column:last-child {
 	padding-right: 0.125rem;
 }
 
-[data-ui-kit='admin'] [data-slot='date-time-picker-time-option']:not([data-variant='unstyled']) {
+.fc-date-time-picker-time-option {
 	display: flex;
 	width: 100%;
 	align-items: center;
@@ -262,22 +232,19 @@
 }
 
 @media (hover: hover) {
-	[data-ui-kit='admin']
-		[data-slot='date-time-picker-time-option']:not([data-variant='unstyled']):hover {
+	.fc-date-time-picker-time-option:hover {
 		background: var(--field-hover);
 	}
 }
 
-[data-ui-kit='admin']
-	[data-slot='date-time-picker-time-option'][data-selected]:not([data-variant='unstyled']),
-[data-ui-kit='admin']
-	[data-slot='date-time-picker-time-option'].is-selected:not([data-variant='unstyled']) {
+.fc-date-time-picker-time-option[data-selected],
+.fc-date-time-picker-time-option.is-selected {
 	border-color: var(--main-blue);
 	background: color-mix(in srgb, var(--main-blue) 12%, transparent);
 	color: var(--main-blue);
 }
 
-[data-ui-kit='admin'] [data-slot='date-time-picker-footer']:not([data-variant='unstyled']) {
+.fc-date-time-picker-footer {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -286,8 +253,8 @@
 	border-top: 1px solid var(--border);
 }
 
-[data-ui-kit='admin'] [data-slot='date-time-picker-clear']:not([data-variant='unstyled']),
-[data-ui-kit='admin'] [data-slot='date-time-picker-today']:not([data-variant='unstyled']) {
+.fc-date-time-picker-clear,
+.fc-date-time-picker-today {
 	border: 0;
 	background: transparent;
 	color: var(--main-blue);
@@ -297,24 +264,19 @@
 }
 
 @media (hover: hover) {
-	[data-ui-kit='admin'] [data-slot='date-time-picker-clear']:not([data-variant='unstyled']):hover,
-	[data-ui-kit='admin'] [data-slot='date-time-picker-today']:not([data-variant='unstyled']):hover {
+	.fc-date-time-picker-clear:hover,
+	.fc-date-time-picker-today:hover {
 		opacity: 0.85;
 	}
 }
 
-[data-ui-kit='admin'] [data-slot='date-time-picker-today']:not([data-variant='unstyled']):disabled {
+.fc-date-time-picker-today:disabled {
 	cursor: not-allowed;
 	opacity: 0.45;
 }
 
-[data-ui-kit='admin']
-	[data-slot='date-time-picker-panel'][data-mobile]:not([data-variant='unstyled']),
-[data-ui-kit='admin']
-	[data-slot='bottom-sheet-content']
-	[data-slot='date-time-picker-panel']:not([data-variant='unstyled']),
-[data-ui-kit='admin'][data-slot='bottom-sheet-content']
-	[data-slot='date-time-picker-panel']:not([data-variant='unstyled']) {
+.fc-date-time-picker-panel[data-mobile],
+.fc-bottom-sheet-content .fc-date-time-picker-panel {
 	box-sizing: border-box;
 	width: 100%;
 	min-width: 0;
@@ -328,69 +290,32 @@
 	overflow: hidden;
 }
 
-[data-ui-kit='admin']
-	[data-slot='date-time-picker-panel'][data-mobile]:not([data-variant='unstyled']),
-[data-ui-kit='admin']
-	[data-slot='bottom-sheet-content']
-	[data-slot='date-time-picker-panel']:not([data-variant='unstyled']),
-[data-ui-kit='admin'][data-slot='bottom-sheet-content']
-	[data-slot='date-time-picker-panel']:not([data-variant='unstyled']) {
+.fc-date-time-picker-panel[data-mobile],
+.fc-bottom-sheet-content .fc-date-time-picker-panel {
 	--date-time-picker-day-size: min(2rem, calc((100vw - 8.5rem) / 7));
 }
 
-[data-ui-kit='admin']
-	[data-slot='date-time-picker-panel'][data-mobile]
-	[data-slot='date-time-picker-panel-body']:not([data-variant='unstyled']),
-[data-ui-kit='admin']
-	[data-slot='bottom-sheet-content']
-	[data-slot='date-time-picker-panel']
-	[data-slot='date-time-picker-panel-body']:not([data-variant='unstyled']),
-[data-ui-kit='admin'][data-slot='bottom-sheet-content']
-	[data-slot='date-time-picker-panel']
-	[data-slot='date-time-picker-panel-body']:not([data-variant='unstyled']) {
+.fc-date-time-picker-panel[data-mobile] .fc-date-time-picker-panel-body,
+.fc-bottom-sheet-content .fc-date-time-picker-panel .fc-date-time-picker-panel-body {
 	width: 100%;
 	min-width: 0;
 	max-width: 100%;
 	overflow: hidden;
 }
 
-[data-ui-kit='admin']
-	[data-slot='date-time-picker-panel'][data-mobile]
-	[data-slot='date-time-picker-calendar']:not([data-variant='unstyled']),
-[data-ui-kit='admin']
-	[data-slot='bottom-sheet-content']
-	[data-slot='date-time-picker-panel']
-	[data-slot='date-time-picker-calendar']:not([data-variant='unstyled']),
-[data-ui-kit='admin'][data-slot='bottom-sheet-content']
-	[data-slot='date-time-picker-panel']
-	[data-slot='date-time-picker-calendar']:not([data-variant='unstyled']) {
+.fc-date-time-picker-panel[data-mobile] .fc-date-time-picker-calendar,
+.fc-bottom-sheet-content .fc-date-time-picker-panel .fc-date-time-picker-calendar {
 	max-width: none;
 }
 
-[data-ui-kit='admin']
-	[data-slot='date-time-picker-panel'][data-mobile]
-	[data-slot='date-picker-day']:not([data-variant='unstyled']),
-[data-ui-kit='admin']
-	[data-slot='bottom-sheet-content']
-	[data-slot='date-time-picker-panel']
-	[data-slot='date-picker-day']:not([data-variant='unstyled']),
-[data-ui-kit='admin'][data-slot='bottom-sheet-content']
-	[data-slot='date-time-picker-panel']
-	[data-slot='date-picker-day']:not([data-variant='unstyled']) {
+.fc-date-time-picker-panel[data-mobile] .fc-date-picker-day,
+.fc-bottom-sheet-content .fc-date-time-picker-panel .fc-date-picker-day {
 	width: var(--date-time-picker-day-size);
 	height: var(--date-time-picker-day-size);
 }
 
-[data-ui-kit='admin']
-	[data-slot='date-time-picker-panel'][data-mobile]
-	[data-slot='date-time-picker-time-shell']:not([data-variant='unstyled']),
-[data-ui-kit='admin']
-	[data-slot='bottom-sheet-content']
-	[data-slot='date-time-picker-panel']
-	[data-slot='date-time-picker-time-shell']:not([data-variant='unstyled']),
-[data-ui-kit='admin'][data-slot='bottom-sheet-content']
-	[data-slot='date-time-picker-panel']
-	[data-slot='date-time-picker-time-shell']:not([data-variant='unstyled']) {
+.fc-date-time-picker-panel[data-mobile] .fc-date-time-picker-time-shell,
+.fc-bottom-sheet-content .fc-date-time-picker-panel .fc-date-time-picker-time-shell {
 	width: 6.25rem;
 	max-width: 6.25rem;
 	border-top: 0;
@@ -398,16 +323,8 @@
 	padding: 0;
 }
 
-[data-ui-kit='admin']
-	[data-slot='date-time-picker-panel'][data-mobile]
-	[data-slot='date-time-picker-time-column']:not([data-variant='unstyled']),
-[data-ui-kit='admin']
-	[data-slot='bottom-sheet-content']
-	[data-slot='date-time-picker-panel']
-	[data-slot='date-time-picker-time-column']:not([data-variant='unstyled']),
-[data-ui-kit='admin'][data-slot='bottom-sheet-content']
-	[data-slot='date-time-picker-panel']
-	[data-slot='date-time-picker-time-column']:not([data-variant='unstyled']) {
+.fc-date-time-picker-panel[data-mobile] .fc-date-time-picker-time-column,
+.fc-bottom-sheet-content .fc-date-time-picker-panel .fc-date-time-picker-time-column {
 	flex: 1 1 0;
 	width: auto;
 	min-width: 0;
@@ -416,49 +333,24 @@
 	padding: 0.125rem 0.25rem;
 }
 
-[data-ui-kit='admin']
-	[data-slot='date-time-picker-panel'][data-mobile]
-	[data-slot='date-time-picker-time-column']:not([data-variant='unstyled']):first-child,
-[data-ui-kit='admin']
-	[data-slot='bottom-sheet-content']
-	[data-slot='date-time-picker-panel']
-	[data-slot='date-time-picker-time-column']:not([data-variant='unstyled']):first-child,
-[data-ui-kit='admin'][data-slot='bottom-sheet-content']
-	[data-slot='date-time-picker-panel']
-	[data-slot='date-time-picker-time-column']:not([data-variant='unstyled']):first-child {
+.fc-date-time-picker-panel[data-mobile] .fc-date-time-picker-time-column:first-child,
+.fc-bottom-sheet-content .fc-date-time-picker-panel .fc-date-time-picker-time-column:first-child {
 	padding-left: 0.375rem;
 }
 
-[data-ui-kit='admin']
-	[data-slot='date-time-picker-panel'][data-mobile]
-	[data-slot='date-time-picker-time-column']:not([data-variant='unstyled']):last-child,
-[data-ui-kit='admin']
-	[data-slot='bottom-sheet-content']
-	[data-slot='date-time-picker-panel']
-	[data-slot='date-time-picker-time-column']:not([data-variant='unstyled']):last-child,
-[data-ui-kit='admin'][data-slot='bottom-sheet-content']
-	[data-slot='date-time-picker-panel']
-	[data-slot='date-time-picker-time-column']:not([data-variant='unstyled']):last-child {
+.fc-date-time-picker-panel[data-mobile] .fc-date-time-picker-time-column:last-child,
+.fc-bottom-sheet-content .fc-date-time-picker-panel .fc-date-time-picker-time-column:last-child {
 	padding-right: 0.125rem;
 }
 
-[data-ui-kit='admin']
-	[data-slot='date-time-picker-panel'][data-mobile]
-	[data-slot='date-time-picker-footer']:not([data-variant='unstyled']),
-[data-ui-kit='admin']
-	[data-slot='bottom-sheet-content']
-	[data-slot='date-time-picker-panel']
-	[data-slot='date-time-picker-footer']:not([data-variant='unstyled']),
-[data-ui-kit='admin'][data-slot='bottom-sheet-content']
-	[data-slot='date-time-picker-panel']
-	[data-slot='date-time-picker-footer']:not([data-variant='unstyled']) {
+.fc-date-time-picker-panel[data-mobile] .fc-date-time-picker-footer,
+.fc-bottom-sheet-content .fc-date-time-picker-panel .fc-date-time-picker-footer {
 	margin-top: 0.625rem;
 	padding-top: 0.75rem;
 }
 
 @media (max-width: 40rem) {
-	[data-ui-kit='admin']
-		[data-slot='date-time-picker-panel']:not([data-variant='unstyled']):not([data-mobile]) {
+	.fc-date-time-picker-panel:not([data-mobile]) {
 		width: min(100%, calc(100vw - 24px));
 	}
 }

@@ -5,6 +5,7 @@ import { useMemo, createContext, useContext, useId, type ReactElement, type Reac
 
 import { cn } from '@/core/cn'
 import { createCompoundContext, type ICompoundChildProps } from '@/core/create-compound-context'
+import { getSlotClassName } from '@/core/slot-class-name'
 import type { TSlotVariant } from '@/core/slot-variant'
 
 export type TSwitchLabelPosition = 'start' | 'end'
@@ -51,7 +52,7 @@ const SwitchField = ({
 				data-variant={variant}
 				data-disabled={isDisabled ? '' : undefined}
 				data-label-position={labelPosition}
-				className={cn(className)}
+				className={cn(getSlotClassName('switch-field', variant), className)}
 			>
 				{children}
 			</div>
@@ -94,7 +95,7 @@ const SwitchRoot = ({
 				aria-label={ariaLabel}
 				data-slot="switch"
 				data-variant={variant}
-				className={cn(className)}
+				className={cn(getSlotClassName('switch', variant), className)}
 			>
 				{children ?? <SwitchThumb />}
 			</SwitchPrimitive.Root>
@@ -116,7 +117,7 @@ const SwitchThumb = ({ className, variant = 'default' }: ISwitchThumbProps): Rea
 		<SwitchPrimitive.Thumb
 			data-slot="switch-thumb"
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('switch-thumb', variant), className)}
 		/>
 	)
 }
@@ -148,7 +149,7 @@ const SwitchLabel = ({
 			htmlFor={field.switchId}
 			data-slot="switch-label"
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('switch-label', variant), className)}
 		>
 			{children}
 		</label>
@@ -171,7 +172,11 @@ const SwitchDescription = ({
 	variant = 'default',
 }: ISwitchDescriptionProps): ReactElement => {
 	return (
-		<span data-slot="switch-description" data-variant={variant} className={cn(className)}>
+		<span
+			data-slot="switch-description"
+			data-variant={variant}
+			className={cn(getSlotClassName('switch-description', variant), className)}
+		>
 			{children}
 		</span>
 	)

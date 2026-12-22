@@ -1,8 +1,8 @@
-[data-ui-kit='social'][data-sonner-toaster] {
+[data-sonner-toaster] {
 	--width: min(33rem, calc(100vw - 1.5rem));
 }
 
-[data-ui-kit='social'] [data-sonner-toast] {
+[data-sonner-toast] {
 	--toast-icon-color: var(--text-secondary);
 	box-sizing: border-box;
 	display: flex;
@@ -26,28 +26,28 @@
 	line-height: 1.25rem;
 }
 
-[data-ui-kit='social'] [data-sonner-toast][data-type='info'],
-[data-ui-kit='social'] [data-sonner-toast][data-type='loading'] {
+[data-sonner-toast][data-type='info'],
+[data-sonner-toast][data-type='loading'] {
 	--toast-icon-color: #007aff;
 }
 
-[data-ui-kit='social'] [data-sonner-toast][data-type='success'] {
+[data-sonner-toast][data-type='success'] {
 	--toast-icon-color: var(--success);
 }
 
-[data-ui-kit='social'] [data-sonner-toast][data-type='error'] {
+[data-sonner-toast][data-type='error'] {
 	--toast-icon-color: var(--destructive);
 }
 
-[data-ui-kit='social'] [data-sonner-toast][data-type='warning'] {
+[data-sonner-toast][data-type='warning'] {
 	--toast-icon-color: #f59e0b;
 }
 
-[data-ui-kit='social'] [data-sonner-toast]:has([data-description]) {
+[data-sonner-toast]:has([data-description]) {
 	align-items: flex-start;
 }
 
-[data-ui-kit='social'] [data-sonner-toast] [data-icon] {
+[data-sonner-toast] [data-icon] {
 	position: relative;
 	display: flex;
 	width: 1.125rem;
@@ -58,27 +58,27 @@
 	color: var(--toast-icon-color);
 }
 
-[data-ui-kit='social'] [data-sonner-toast]:has([data-description]) [data-icon] {
+[data-sonner-toast]:has([data-description]) [data-icon] {
 	margin-top: 0.0625rem;
 }
 
-[data-ui-kit='social'] [data-sonner-toast] [data-icon] svg {
+[data-sonner-toast] [data-icon] svg {
 	width: 100%;
 	height: 100%;
 }
 
-[data-ui-kit='social'] [data-sonner-toast] .sonner-loading-wrapper {
+[data-sonner-toast] .sonner-loading-wrapper {
 	--size: 1rem;
 	position: absolute;
 	inset: 0;
 	margin: auto;
 }
 
-[data-ui-kit='social'] [data-sonner-toast] .sonner-loading-bar {
+[data-sonner-toast] .sonner-loading-bar {
 	background: currentColor;
 }
 
-[data-ui-kit='social'] [data-sonner-toast] [data-content] {
+[data-sonner-toast] [data-content] {
 	display: flex;
 	min-width: 0;
 	flex: 1 1 auto;
@@ -86,24 +86,24 @@
 	gap: 0.125rem;
 }
 
-[data-ui-kit='social'] [data-sonner-toast] [data-title] {
+[data-sonner-toast] [data-title] {
 	font-weight: 600;
 	color: var(--text-primary);
 }
 
-[data-ui-kit='social'] [data-sonner-toast] [data-description] {
+[data-sonner-toast] [data-description] {
 	font-size: 0.8125rem;
 	font-weight: 400;
 	color: var(--text-secondary);
 }
 
-[data-ui-kit='social'] [data-sonner-toast] [data-title],
-[data-ui-kit='social'] [data-sonner-toast] [data-description] {
+[data-sonner-toast] [data-title],
+[data-sonner-toast] [data-description] {
 	overflow-wrap: break-word;
 	word-break: normal;
 }
 
-[data-ui-kit='social'] [data-sonner-toast] [data-button] {
+[data-sonner-toast] [data-button] {
 	appearance: none;
 	display: inline-flex;
 	flex: 0 0 auto;
@@ -129,29 +129,29 @@
 }
 
 @media (hover: hover) {
-	[data-ui-kit='social'] [data-sonner-toast] [data-button]:hover {
+	[data-sonner-toast] [data-button]:hover {
 		background: color-mix(in srgb, var(--foreground) 11%, transparent);
 	}
 }
 
-[data-ui-kit='social'] [data-sonner-toast] [data-cancel] {
+[data-sonner-toast] [data-cancel] {
 	background: transparent;
 	color: var(--text-secondary);
 	font-weight: 500;
 }
 
 @media (hover: hover) {
-	[data-ui-kit='social'] [data-sonner-toast] [data-cancel]:hover {
+	[data-sonner-toast] [data-cancel]:hover {
 		background: var(--surface-hover);
 	}
 }
 
-[data-ui-kit='social'] [data-sonner-toast] [data-button]:focus-visible,
-[data-ui-kit='social'] [data-sonner-toast] [data-close-button]:focus-visible {
+[data-sonner-toast] [data-button]:focus-visible,
+[data-sonner-toast] [data-close-button]:focus-visible {
 	box-shadow: var(--focus-ring);
 }
 
-[data-ui-kit='social'] [data-sonner-toast] [data-close-button] {
+[data-sonner-toast] [data-close-button] {
 	appearance: none;
 	order: 1;
 	display: flex;
@@ -172,30 +172,30 @@
 	transition: background-color var(--motion-duration-fast) var(--motion-easing-control);
 }
 
-[data-ui-kit='social'] [data-sonner-toast]:not(:has([data-description])) [data-close-button] {
+[data-sonner-toast]:not(:has([data-description])) [data-close-button] {
 	align-self: center;
 }
 
 @media (hover: hover) {
-	[data-ui-kit='social'] [data-sonner-toast] [data-close-button]:hover {
+	[data-sonner-toast] [data-close-button]:hover {
 		background: var(--surface-hover);
 		color: var(--text-primary);
 	}
 }
 
-[data-ui-kit='social'] [data-sonner-toast] [data-close-button] svg {
+[data-sonner-toast] [data-close-button] svg {
 	width: 0.75rem;
 	height: 0.75rem;
 }
 
 @media (hover: none) {
-	[data-ui-kit='social'] [data-sonner-toast] [data-close-button] {
+	[data-sonner-toast] [data-close-button] {
 		display: none;
 	}
 }
 
 @media (max-width: 600px) {
-	[data-ui-kit='social'][data-sonner-toaster] {
+	[data-sonner-toaster] {
 		left: 0 !important;
 		right: 0 !important;
 		width: 100% !important;
@@ -203,7 +203,7 @@
 		transform: none !important;
 	}
 
-	[data-ui-kit='social'][data-sonner-toaster] [data-sonner-toast] {
+	[data-sonner-toaster] [data-sonner-toast] {
 		left: 0 !important;
 		right: 0 !important;
 		max-width: calc(100vw - 1.5rem) !important;
@@ -213,23 +213,23 @@
 }
 
 @media (max-width: 40rem) {
-	[data-ui-kit='social'] [data-sonner-toast]:has([data-button]) {
+	[data-sonner-toast]:has([data-button]) {
 		flex-wrap: wrap;
 		row-gap: 0.5rem;
 	}
 
-	[data-ui-kit='social'] [data-sonner-toast]:has([data-button]) [data-content] {
+	[data-sonner-toast]:has([data-button]) [data-content] {
 		flex-basis: calc(100% - 2rem);
 	}
 
-	[data-ui-kit='social'] [data-sonner-toast] [data-button]:first-of-type {
+	[data-sonner-toast] [data-button]:first-of-type {
 		margin-inline-start: auto;
 	}
 }
 
-html.dark [data-ui-kit='social'] [data-sonner-toast],
-.dark [data-ui-kit='social'] [data-sonner-toast],
-[data-theme='dark'] [data-ui-kit='social'] [data-sonner-toast] {
+html.dark [data-sonner-toast],
+.dark [data-sonner-toast],
+[data-theme='dark'] [data-sonner-toast] {
 	border-color: color-mix(in srgb, var(--foreground) 14%, transparent);
 	box-shadow:
 		0 12px 32px rgb(0 0 0 / 0.4),

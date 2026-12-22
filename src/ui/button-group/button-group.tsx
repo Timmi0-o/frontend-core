@@ -3,6 +3,7 @@
 import type { HTMLAttributes, ReactElement } from 'react'
 
 import { cn } from '@/core/cn'
+import { getSlotClassName } from '@/core/slot-class-name'
 
 export type TButtonGroupVariant = 'default' | 'secondary' | 'unstyled'
 
@@ -21,7 +22,7 @@ const ButtonGroupRoot = ({
 			role="group"
 			data-slot="button-group"
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('button-group', variant), className)}
 			{...props}
 		/>
 	)

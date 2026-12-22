@@ -3,6 +3,7 @@
 import { useMemo, type ReactElement } from 'react'
 
 import { cn } from '@/core/cn'
+import { getSlotClassName } from '@/core/slot-class-name'
 
 import { Popover } from '../popover/popover'
 import { SelectClear } from './components/select-clear/select-clear'
@@ -151,7 +152,7 @@ const SelectRoot = <T extends string | number = string>(props: ISelectProps<T>):
 						data-disabled={isDisabled ? '' : undefined}
 						data-invalid={error ? '' : undefined}
 						data-open={isOpen ? '' : undefined}
-						className={cn(className)}
+						className={cn(getSlotClassName('select', variant), className)}
 					>
 						{labelSlots.length > 0 ? labelSlots : label ? <SelectLabel /> : null}
 
@@ -180,7 +181,7 @@ const SelectRoot = <T extends string | number = string>(props: ISelectProps<T>):
 						</Popover>
 
 						{error ? (
-							<p data-slot="select-error" role="alert">
+							<p data-slot="select-error" role="alert" className="fc-select-error">
 								{error}
 							</p>
 						) : null}

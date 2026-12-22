@@ -4,6 +4,7 @@ import { Tabs as TabsPrimitive } from '@base-ui/react/tabs'
 import type { ReactElement, ReactNode } from 'react'
 
 import { cn } from '@/core/cn'
+import { getSlotClassName } from '@/core/slot-class-name'
 import type { TSlotVariant } from '@/core/slot-variant'
 import { Spinner } from '@/ui/spinner/spinner'
 
@@ -135,7 +136,7 @@ const TabsRoot = ({
 				data-slot="tabs"
 				data-variant={variant}
 				data-size={size}
-				className={cn(className)}
+				className={cn(getSlotClassName('tabs', variant), className)}
 			>
 				{items != null ? <TabsItems items={items} /> : null}
 				{children}
@@ -152,7 +153,11 @@ const TabsListContainer = ({
 	variant = 'default',
 }: ITabsListContainerProps): ReactElement => {
 	return (
-		<div data-slot="tabs-list-container" data-variant={variant} className={cn(className)}>
+		<div
+			data-slot="tabs-list-container"
+			data-variant={variant}
+			className={cn(getSlotClassName('tabs-list-container', variant), className)}
+		>
 			{children}
 		</div>
 	)
@@ -174,7 +179,7 @@ const TabsList = ({
 			data-slot="tabs-list"
 			data-variant={variant}
 			data-size={size}
-			className={cn(className)}
+			className={cn(getSlotClassName('tabs-list', variant), className)}
 		>
 			<TabsIndicator variant={variant} />
 			{children}
@@ -201,14 +206,18 @@ const TabsTab = ({
 			data-slot="tab"
 			data-variant={variant}
 			data-size={size}
-			className={cn(className)}
+			className={cn(getSlotClassName('tab', variant), className)}
 		>
 			{icon != null ? (
-				<span data-slot="tab-icon" aria-hidden>
+				<span data-slot="tab-icon" aria-hidden className="fc-tab-icon">
 					{icon}
 				</span>
 			) : null}
-			{children != null && children !== '' ? <span data-slot="tab-label">{children}</span> : null}
+			{children != null && children !== '' ? (
+				<span data-slot="tab-label" className="fc-tab-label">
+					{children}
+				</span>
+			) : null}
 		</TabsPrimitive.Tab>
 	)
 }
@@ -220,7 +229,7 @@ const TabsIndicator = ({ className, variant = 'default' }: ITabsIndicatorProps):
 		<TabsPrimitive.Indicator
 			data-slot="tabs-indicator"
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('tabs-indicator', variant), className)}
 		/>
 	)
 }
@@ -229,7 +238,12 @@ TabsIndicator.displayName = 'Tabs.Indicator'
 
 const TabsSeparator = ({ className, variant = 'default' }: ITabsSeparatorProps): ReactElement => {
 	return (
-		<span data-slot="tabs-separator" data-variant={variant} aria-hidden className={cn(className)} />
+		<span
+			data-slot="tabs-separator"
+			data-variant={variant}
+			aria-hidden
+			className={cn(getSlotClassName('tabs-separator', variant), className)}
+		/>
 	)
 }
 
@@ -260,7 +274,7 @@ const TabsPanel = ({
 			keepMounted={keepMounted}
 			data-slot="tabs-panel"
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('tabs-panel', variant), className)}
 		>
 			{children}
 		</TabsPrimitive.Panel>
@@ -290,15 +304,18 @@ const TabsAction = ({ item }: ITabsActionProps): ReactElement => {
 			onClick={() => {
 				void invokeTabAction(item.onClick)
 			}}
+			className="fc-tab"
 		>
 			{item.icon != null ? (
-				<span data-slot="tab-icon" aria-hidden>
+				<span data-slot="tab-icon" aria-hidden className="fc-tab-icon">
 					{item.icon}
 				</span>
 			) : null}
-			<span data-slot="tab-label">{item.label}</span>
+			<span data-slot="tab-label" className="fc-tab-label">
+				{item.label}
+			</span>
 			{item.isLoading ? (
-				<span data-slot="tab-spinner" aria-hidden>
+				<span data-slot="tab-spinner" aria-hidden className="fc-tab-spinner">
 					<Spinner size="sm" />
 				</span>
 			) : null}

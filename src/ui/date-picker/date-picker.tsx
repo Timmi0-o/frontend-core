@@ -4,6 +4,7 @@ import { useMemo, type ReactElement } from 'react'
 
 import { cn } from '@/core/cn'
 import { useOpenOverlayZ } from '@/core/overlay-layer'
+import { getSlotClassName } from '@/core/slot-class-name'
 import { useMobileCondition } from '@/hooks/use-mobile-condition'
 
 import { Popover } from '../popover/popover'
@@ -168,9 +169,13 @@ const DatePickerRoot = (props: IDatePickerProps): ReactElement => {
 				data-disabled={isDisabled ? '' : undefined}
 				data-invalid={error ? '' : undefined}
 				data-open={isOpen ? '' : undefined}
-				className={cn(className)}
+				className={cn(getSlotClassName('date-picker', variant), className)}
 			>
-				{label ? <label data-slot="date-picker-label">{label}</label> : null}
+				{label ? (
+					<label data-slot="date-picker-label" className="fc-date-picker-label">
+						{label}
+					</label>
+				) : null}
 
 				{isMobile ? (
 					pickerContent
@@ -197,7 +202,7 @@ const DatePickerRoot = (props: IDatePickerProps): ReactElement => {
 				)}
 
 				{error ? (
-					<p data-slot="date-picker-error" role="alert">
+					<p data-slot="date-picker-error" role="alert" className="fc-date-picker-error">
 						{error}
 					</p>
 				) : null}

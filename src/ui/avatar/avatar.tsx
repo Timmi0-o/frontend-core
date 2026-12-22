@@ -4,6 +4,7 @@ import { Avatar as AvatarPrimitive } from '@base-ui/react/avatar'
 import type { HTMLAttributes, ReactElement } from 'react'
 
 import { cn } from '@/core/cn'
+import { getSlotClassName } from '@/core/slot-class-name'
 import type { TSlotVariant } from '@/core/slot-variant'
 
 export type TAvatarSize = 'sm' | 'default' | 'lg'
@@ -25,7 +26,7 @@ const AvatarRoot = ({
 			data-slot="avatar"
 			data-size={size}
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('avatar', variant), className)}
 			{...props}
 		/>
 	)
@@ -45,7 +46,7 @@ const AvatarImage = ({
 		<AvatarPrimitive.Image
 			data-slot="avatar-image"
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('avatar-image', variant), className)}
 			{...props}
 		/>
 	)
@@ -65,7 +66,7 @@ const AvatarFallback = ({
 		<AvatarPrimitive.Fallback
 			data-slot="avatar-fallback"
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('avatar-fallback', variant), className)}
 			{...props}
 		/>
 	)
@@ -82,7 +83,12 @@ const AvatarBadge = ({
 	...props
 }: IAvatarBadgeProps): ReactElement => {
 	return (
-		<span data-slot="avatar-badge" data-variant={variant} className={cn(className)} {...props} />
+		<span
+			data-slot="avatar-badge"
+			data-variant={variant}
+			className={cn(getSlotClassName('avatar-badge', variant), className)}
+			{...props}
+		/>
 	)
 }
 
@@ -97,7 +103,12 @@ const AvatarGroup = ({
 	...props
 }: IAvatarGroupProps): ReactElement => {
 	return (
-		<div data-slot="avatar-group" data-variant={variant} className={cn(className)} {...props} />
+		<div
+			data-slot="avatar-group"
+			data-variant={variant}
+			className={cn(getSlotClassName('avatar-group', variant), className)}
+			{...props}
+		/>
 	)
 }
 
@@ -115,7 +126,7 @@ const AvatarGroupCount = ({
 		<div
 			data-slot="avatar-group-count"
 			data-variant={variant}
-			className={cn(className)}
+			className={cn(getSlotClassName('avatar-group-count', variant), className)}
 			{...props}
 		/>
 	)

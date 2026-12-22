@@ -3,6 +3,7 @@
 import { useMemo, type ReactElement } from 'react'
 
 import { cn } from '@/core/cn'
+import { getSlotClassName } from '@/core/slot-class-name'
 import type { TSlotVariant } from '@/core/slot-variant'
 
 import { useDatePicker } from '../date-picker/hooks/use-date-picker'
@@ -82,17 +83,26 @@ export const Calendar = ({
 	)
 
 	return (
-		<div data-slot="calendar" data-variant={variant} className={cn(className)}>
+		<div
+			data-slot="calendar"
+			data-variant={variant}
+			className={cn(getSlotClassName('calendar', variant), className)}
+		>
 			{isTodaySummaryHidden ? null : (
-				<div data-slot="calendar-headline">
+				<div data-slot="calendar-headline" className="fc-calendar-headline">
 					<p
 						data-slot="calendar-headline-weekday"
 						data-weekend={isWeekendDay(headlineDate) ? '' : undefined}
+						className="fc-calendar-headline-weekday"
 					>
 						{headlineWeekday}
 					</p>
-					<p data-slot="calendar-headline-day">{headlineDate.getDate()}</p>
-					<p data-slot="calendar-headline-month">{headlineMonth}</p>
+					<p data-slot="calendar-headline-day" className="fc-calendar-headline-day">
+						{headlineDate.getDate()}
+					</p>
+					<p data-slot="calendar-headline-month" className="fc-calendar-headline-month">
+						{headlineMonth}
+					</p>
 				</div>
 			)}
 			<CalendarView

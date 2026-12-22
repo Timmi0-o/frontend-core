@@ -20,6 +20,7 @@ import type { Swiper as SwiperInstance } from 'swiper/types'
 
 import { cn } from '@/core/cn'
 import { overlayLayerStyle, useOpenOverlayZ } from '@/core/overlay-layer'
+import { getSlotClassName } from '@/core/slot-class-name'
 import type { TSlotVariant } from '@/core/slot-variant'
 import { useInheritedUiKit } from '@/core/use-inherited-ui-kit'
 import { useLockBodyScroll } from '@/hooks/use-lock-body-scroll'
@@ -177,7 +178,11 @@ const PhotoGalleryGrid = ({
 	variant = 'default',
 }: IPhotoGalleryGridProps): ReactElement => {
 	return (
-		<div data-slot="photo-gallery-grid" data-variant={variant} className={cn(className)}>
+		<div
+			data-slot="photo-gallery-grid"
+			data-variant={variant}
+			className={cn(getSlotClassName('photo-gallery-grid', variant), className)}
+		>
 			{images.map((image, index) => (
 				<button
 					key={`${image.src}-${String(index)}`}
@@ -185,8 +190,14 @@ const PhotoGalleryGrid = ({
 					data-slot="photo-gallery-thumb"
 					onClick={() => onSelect(index)}
 					aria-label={image.alt ?? `Открыть фото ${index + 1}`}
+					className="fc-photo-gallery-thumb"
 				>
-					<img data-slot="photo-gallery-thumb-image" src={image.src} alt="" />
+					<img
+						data-slot="photo-gallery-thumb-image"
+						src={image.src}
+						alt=""
+						className="fc-photo-gallery-thumb-image"
+					/>
 				</button>
 			))}
 		</div>
@@ -381,7 +392,7 @@ const PhotoGalleryOverlay = ({
 									ref={overlayRef}
 									data-slot="photo-gallery-root"
 									data-variant={variant}
-									className={cn(className)}
+									className={cn(getSlotClassName('photo-gallery-root', variant), className)}
 									role="dialog"
 									aria-modal
 									aria-label={resolvedLabels.title}
@@ -390,24 +401,36 @@ const PhotoGalleryOverlay = ({
 										data-slot="photo-gallery-backdrop"
 										style={{ opacity: backdropOpacity }}
 										aria-hidden
+										className="fc-photo-gallery-backdrop"
 									/>
 
-									<h2 data-slot="photo-gallery-title">{resolvedLabels.title}</h2>
+									<h2 data-slot="photo-gallery-title" className="fc-photo-gallery-title">
+										{resolvedLabels.title}
+									</h2>
 
 									<m.div
 										data-slot="photo-gallery-header"
 										variants={GALLERY_OVERLAY_CHROME_TOP_VARIANTS}
 										{...overlayEnterMotion}
 										style={{ opacity: chromeOpacity }}
+										className="fc-photo-gallery-header"
 									>
-										<span data-slot="photo-gallery-header-spacer" aria-hidden />
-										<div data-slot="photo-gallery-header-side">
+										<span
+											data-slot="photo-gallery-header-spacer"
+											aria-hidden
+											className="fc-photo-gallery-header-spacer"
+										/>
+										<div
+											data-slot="photo-gallery-header-side"
+											className="fc-photo-gallery-header-side"
+										>
 											<button
 												type="button"
 												data-slot="photo-gallery-icon-button"
 												onClick={() => void handleDownload()}
 												disabled={!currentImage || isDownloading}
 												aria-label={resolvedLabels.download}
+												className="fc-photo-gallery-icon-button"
 											>
 												<DownloadIcon />
 											</button>
@@ -416,13 +439,18 @@ const PhotoGalleryOverlay = ({
 												data-slot="photo-gallery-icon-button"
 												onClick={close}
 												aria-label={resolvedLabels.close}
+												className="fc-photo-gallery-icon-button"
 											>
 												<CloseIcon />
 											</button>
 										</div>
 									</m.div>
 
-									<div ref={stageRef} data-slot="photo-gallery-stage">
+									<div
+										ref={stageRef}
+										data-slot="photo-gallery-stage"
+										className="fc-photo-gallery-stage"
+									>
 										<Swiper
 											key={`gallery-${String(safeInitialIndex)}-${String(total)}`}
 											data-slot="photo-gallery-swiper"
@@ -455,16 +483,21 @@ const PhotoGalleryOverlay = ({
 												dragY.set(0)
 												backdropOpacity.set(1)
 											}}
+											className="fc-photo-gallery-swiper"
 										>
 											{images.map((image, index) => (
 												<SwiperSlide key={`${image.src}-${String(index)}`}>
-													<div className="swiper-zoom-container" data-slot="photo-gallery-zoom">
+													<div
+														className="fc-photo-gallery-zoom swiper-zoom-container"
+														data-slot="photo-gallery-zoom"
+													>
 														<img
 															src={image.src}
 															alt={image.alt ?? resolvedLabels.imageAlt(index + 1, total)}
 															data-slot="photo-gallery-image"
 															draggable={false}
 															onDragStart={blockNativeDrag}
+															className="fc-photo-gallery-image"
 														/>
 													</div>
 												</SwiperSlide>
@@ -478,6 +511,7 @@ const PhotoGalleryOverlay = ({
 												data-side="left"
 												onClick={goToPreviousSlide}
 												aria-label={resolvedLabels.prev}
+												className="fc-photo-gallery-slide-zone"
 											>
 												<ChevronLeftIcon />
 											</button>
@@ -490,6 +524,7 @@ const PhotoGalleryOverlay = ({
 												data-side="right"
 												onClick={goToNextSlide}
 												aria-label={resolvedLabels.next}
+												className="fc-photo-gallery-slide-zone"
 											>
 												<ChevronRightIcon />
 											</button>
@@ -501,8 +536,9 @@ const PhotoGalleryOverlay = ({
 										variants={GALLERY_OVERLAY_CHROME_BOTTOM_VARIANTS}
 										{...overlayEnterMotion}
 										style={{ opacity: chromeOpacity }}
+										className="fc-photo-gallery-footer"
 									>
-										<span data-slot="photo-gallery-counter">
+										<span data-slot="photo-gallery-counter" className="fc-photo-gallery-counter">
 											{resolvedLabels.counter(activeIndex + 1, total)}
 										</span>
 									</m.div>

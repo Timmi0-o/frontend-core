@@ -4,6 +4,7 @@ import { Button as ButtonPrimitive } from '@base-ui/react/button'
 import { forwardRef, isValidElement, type MouseEvent, type ReactElement, useCallback } from 'react'
 
 import { cn } from '@/core/cn'
+import { getSlotClassName } from '@/core/slot-class-name'
 import { Spinner } from '@/ui/spinner/spinner'
 
 import type { IButtonProps, IButtonSize } from './types/i-button-props'
@@ -24,7 +25,7 @@ const getSpinnerSize = (size: IButtonSize): 'sm' | 'md' => {
 
 const ButtonSpinner = ({ size = 'md' }: { size?: IButtonSize }): ReactElement => {
 	return (
-		<span data-slot="button-spinner">
+		<span data-slot="button-spinner" className="fc-button-spinner">
 			<Spinner size={getSpinnerSize(size)} />
 		</span>
 	)
@@ -86,7 +87,7 @@ const ButtonRoot = forwardRef<HTMLElement, IButtonProps>(
 				data-pending={isPending ? '' : undefined}
 				data-icon-only={isIconOnly ? '' : undefined}
 				data-full-width={fullWidth ? '' : undefined}
-				className={cn(className)}
+				className={cn(getSlotClassName('button', variant), className)}
 				onClick={handleClick}
 				render={render}
 			>

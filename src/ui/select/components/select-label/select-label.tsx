@@ -3,6 +3,7 @@
 import type { ReactElement } from 'react'
 
 import { cn } from '@/core/cn'
+import { getSlotClassName } from '@/core/slot-class-name'
 import { resolveChildSlotVariant } from '@/core/slot-variant'
 
 import { SELECT_DISPLAY_NAMES } from '../../constants/select.constants'
@@ -23,7 +24,11 @@ export const SelectLabel = ({
 	}
 
 	return (
-		<label data-slot="select-label" data-variant={variant} className={cn(className)}>
+		<label
+			data-slot="select-label"
+			data-variant={variant}
+			className={cn(getSlotClassName('select-label', variant), className)}
+		>
 			{content}
 		</label>
 	)

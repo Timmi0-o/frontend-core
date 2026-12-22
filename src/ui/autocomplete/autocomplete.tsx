@@ -3,6 +3,7 @@
 import { useMemo, type ReactElement } from 'react'
 
 import { cn } from '@/core/cn'
+import { getSlotClassName } from '@/core/slot-class-name'
 
 import { Popover } from '../popover/popover'
 import { AutocompleteDropdown } from './components/autocomplete-dropdown/autocomplete-dropdown'
@@ -114,9 +115,13 @@ const AutoCompleteRoot = <T extends string | number = string>(
 				data-disabled={isDisabled ? '' : undefined}
 				data-invalid={error ? '' : undefined}
 				data-open={isOpen ? '' : undefined}
-				className={cn(className)}
+				className={cn(getSlotClassName('autocomplete', variant), className)}
 			>
-				{label ? <label data-slot="autocomplete-label">{label}</label> : null}
+				{label ? (
+					<label data-slot="autocomplete-label" className="fc-autocomplete-label">
+						{label}
+					</label>
+				) : null}
 
 				<Popover
 					open={isOpen}
@@ -134,7 +139,7 @@ const AutoCompleteRoot = <T extends string | number = string>(
 				</Popover>
 
 				{error ? (
-					<p data-slot="autocomplete-error" role="alert">
+					<p data-slot="autocomplete-error" role="alert" className="fc-autocomplete-error">
 						{error}
 					</p>
 				) : null}

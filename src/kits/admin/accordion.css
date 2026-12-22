@@ -1,4 +1,4 @@
-[data-ui-kit='admin'] [data-slot='accordion']:not([data-variant='unstyled']) {
+.fc-accordion {
 	display: flex;
 	width: 100%;
 	flex-direction: column;
@@ -10,12 +10,12 @@
 	contain: layout style;
 }
 
-[data-ui-kit='admin'] [data-slot='accordion-item']:not([data-variant='unstyled']) {
+.fc-accordion-item {
 	position: relative;
 	border: 0;
 }
 
-[data-ui-kit='admin'] [data-slot='accordion-item']:not([data-variant='unstyled'])::after {
+.fc-accordion-item::after {
 	content: '';
 	position: absolute;
 	inset-inline-start: 3%;
@@ -26,19 +26,18 @@
 	background: color-mix(in oklab, var(--surface-foreground) 6%, transparent);
 }
 
-[data-ui-kit='admin']
-	[data-slot='accordion-item']:last-child:not([data-variant='unstyled'])::after {
+.fc-accordion-item:last-child::after {
 	content: none;
 }
 
-[data-ui-kit='admin'] [data-slot='accordion-header']:not([data-variant='unstyled']) {
+.fc-accordion-header {
 	display: flex;
 	margin: 0;
 	font-size: inherit;
 	font-weight: inherit;
 }
 
-[data-ui-kit='admin'] [data-slot='accordion-trigger']:not([data-variant='unstyled']) {
+.fc-accordion-trigger {
 	display: flex;
 	width: 100%;
 	flex: 1;
@@ -61,43 +60,34 @@
 		background-color var(--motion-duration-fast) var(--motion-easing-control);
 }
 
-[data-ui-kit='admin']
-	[data-slot='accordion-item']:first-child
-	[data-slot='accordion-trigger']:not([data-variant='unstyled']) {
+.fc-accordion-item:first-child .fc-accordion-trigger {
 	border-start-start-radius: min(32px, var(--radius-3xl));
 	border-start-end-radius: min(32px, var(--radius-3xl));
 }
 
-[data-ui-kit='admin']
-	[data-slot='accordion-item']:last-child:not(
-		:has([data-slot='accordion-trigger'][data-panel-open])
-	)
-	[data-slot='accordion-trigger']:not([data-variant='unstyled']) {
+.fc-accordion-item:last-child:not(:has(.fc-accordion-trigger[data-panel-open]))
+	.fc-accordion-trigger {
 	border-end-start-radius: min(32px, var(--radius-3xl));
 	border-end-end-radius: min(32px, var(--radius-3xl));
 }
 
 @media (hover: hover) {
-	[data-ui-kit='admin']
-		[data-slot='accordion-trigger']:not([data-variant='unstyled']):hover:not(:disabled):not(
-			[data-disabled]
-		):not([data-panel-open]) {
+	.fc-accordion-trigger:hover:not(:disabled):not([data-disabled]):not([data-panel-open]) {
 		background: var(--default);
 	}
 }
 
-[data-ui-kit='admin'] [data-slot='accordion-trigger']:not([data-variant='unstyled']):focus-visible {
+.fc-accordion-trigger:focus-visible {
 	box-shadow: var(--focus-ring);
 }
 
-[data-ui-kit='admin'] [data-slot='accordion-trigger']:not([data-variant='unstyled']):disabled,
-[data-ui-kit='admin']
-	[data-slot='accordion-trigger']:not([data-variant='unstyled'])[data-disabled] {
+.fc-accordion-trigger:disabled,
+.fc-accordion-trigger[data-disabled] {
 	cursor: not-allowed;
 	opacity: var(--disabled-opacity);
 }
 
-[data-ui-kit='admin'] [data-slot='accordion-trigger-icon']:not([data-variant='unstyled']) {
+.fc-accordion-trigger-icon {
 	display: inline-flex;
 	flex-shrink: 0;
 	align-items: center;
@@ -111,32 +101,28 @@
 		color var(--motion-duration-fast) var(--motion-easing-control);
 }
 
-[data-ui-kit='admin'] [data-slot='accordion-trigger-icon']:not([data-variant='unstyled']) svg {
+.fc-accordion-trigger-icon svg {
 	width: 1rem;
 	height: 1rem;
 }
 
-[data-ui-kit='admin']
-	[data-slot='accordion-trigger'][data-panel-open]
-	[data-slot='accordion-trigger-icon']:not([data-variant='unstyled']) {
+.fc-accordion-trigger[data-panel-open] .fc-accordion-trigger-icon {
 	transform: rotate(-180deg);
 }
 
-[data-ui-kit='admin'] [data-slot='accordion-panel']:not([data-variant='unstyled']) {
+.fc-accordion-panel {
 	display: flow-root;
 	height: var(--accordion-panel-height);
 	overflow: hidden;
 	transition: height var(--motion-duration-base) var(--motion-easing-standard);
 }
 
-[data-ui-kit='admin']
-	[data-slot='accordion-panel']:not([data-variant='unstyled'])[data-starting-style],
-[data-ui-kit='admin']
-	[data-slot='accordion-panel']:not([data-variant='unstyled'])[data-ending-style] {
+.fc-accordion-panel[data-starting-style],
+.fc-accordion-panel[data-ending-style] {
 	height: 0;
 }
 
-[data-ui-kit='admin'] [data-slot='accordion-content']:not([data-variant='unstyled']) {
+.fc-accordion-content {
 	padding: 0 1rem 1rem;
 	font-size: 0.875rem;
 	line-height: 1.25rem;

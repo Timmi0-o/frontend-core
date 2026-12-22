@@ -3,6 +3,7 @@
 import { memo, type ReactElement, type ReactNode } from 'react'
 
 import { cn } from '@/core/cn'
+import { getSlotClassName } from '@/core/slot-class-name'
 import { resolveChildSlotVariant } from '@/core/slot-variant'
 import { Checkbox } from '@/ui/checkbox/checkbox'
 
@@ -83,7 +84,7 @@ const SelectOptionComponent = ({
 			data-selected={isSelected ? '' : undefined}
 			data-disabled={option.disabled ? '' : undefined}
 			data-rich={children != null ? '' : undefined}
-			className={cn(className)}
+			className={cn(getSlotClassName('select-option', variant), className)}
 			onClick={onSelect}
 			onKeyDown={(event) => {
 				if (event.key === 'Enter' || event.key === ' ') {

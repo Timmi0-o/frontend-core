@@ -3,6 +3,7 @@
 import type { MouseEvent, PointerEvent, ReactElement } from 'react'
 
 import { cn } from '@/core/cn'
+import { getSlotClassName } from '@/core/slot-class-name'
 import { resolveChildSlotVariant } from '@/core/slot-variant'
 
 import { SELECT_DISPLAY_NAMES } from '../../constants/select.constants'
@@ -48,7 +49,7 @@ export const SelectClear = ({
 			role="button"
 			tabIndex={-1}
 			aria-label="Очистить"
-			className={cn(className)}
+			className={cn(getSlotClassName('select-clear', variant), className)}
 			onPointerDown={stopTriggerToggle}
 			onClick={(event) => {
 				stopTriggerToggle(event)

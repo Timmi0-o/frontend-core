@@ -4,6 +4,7 @@ import { useMemo, type ReactElement } from 'react'
 
 import { cn } from '@/core/cn'
 import { useOpenOverlayZ } from '@/core/overlay-layer'
+import { getSlotClassName } from '@/core/slot-class-name'
 import { useMobileCondition } from '@/hooks/use-mobile-condition'
 import { Popover } from '@/ui/popover/popover'
 import type { IPopoverOpenChangeDetails } from '@/ui/popover/types/i-popover-props'
@@ -86,9 +87,13 @@ const TimePickerRoot = (props: ITimePickerProps): ReactElement => {
 				data-disabled={isDisabled ? '' : undefined}
 				data-invalid={error ? '' : undefined}
 				data-open={picker.isOpen ? '' : undefined}
-				className={cn(className)}
+				className={cn(getSlotClassName('time-picker', variant), className)}
 			>
-				{label ? <label data-slot="time-picker-label">{label}</label> : null}
+				{label ? (
+					<label data-slot="time-picker-label" className="fc-time-picker-label">
+						{label}
+					</label>
+				) : null}
 
 				{isMobile ? (
 					pickerContent
@@ -115,7 +120,7 @@ const TimePickerRoot = (props: ITimePickerProps): ReactElement => {
 				)}
 
 				{error ? (
-					<p data-slot="time-picker-error" role="alert">
+					<p data-slot="time-picker-error" role="alert" className="fc-time-picker-error">
 						{error}
 					</p>
 				) : null}

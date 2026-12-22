@@ -1,10 +1,10 @@
-[data-ui-kit='social'][data-slot='dropdown-menu-positioner']:not([data-variant='unstyled']),
-[data-ui-kit='social'][data-slot='context-menu-positioner']:not([data-variant='unstyled']) {
+.fc-dropdown-menu-positioner,
+.fc-context-menu-positioner {
 	z-index: 1205;
 }
 
-[data-ui-kit='social'] [data-slot='dropdown-menu-content']:not([data-variant='unstyled']),
-[data-ui-kit='social'] [data-slot='context-menu-content']:not([data-variant='unstyled']) {
+.fc-dropdown-menu-content,
+.fc-context-menu-content {
 	box-sizing: border-box;
 	display: flex;
 	flex-direction: column;
@@ -23,9 +23,9 @@
 	outline: none;
 }
 
-[data-ui-kit='social'] [data-slot='dropdown-menu-item']:not([data-variant='unstyled']),
-[data-ui-kit='social'] [data-slot='dropdown-menu-checkbox-item']:not([data-variant='unstyled']),
-[data-ui-kit='social'] [data-slot='context-menu-item']:not([data-variant='unstyled']) {
+.fc-dropdown-menu-item,
+.fc-dropdown-menu-checkbox-item,
+.fc-context-menu-item {
 	box-sizing: border-box;
 	position: relative;
 	display: flex;
@@ -51,51 +51,42 @@
 	-webkit-tap-highlight-color: transparent;
 }
 
-[data-ui-kit='social'] [data-slot='dropdown-menu-item']:not([data-variant='unstyled']) > svg,
-[data-ui-kit='social'] [data-slot='context-menu-item']:not([data-variant='unstyled']) > svg {
+.fc-dropdown-menu-item > svg,
+.fc-context-menu-item > svg {
 	width: 1.125rem;
 	height: 1.125rem;
 	flex-shrink: 0;
 	opacity: 0.92;
 }
 
-[data-ui-kit='social']
-	[data-slot='dropdown-menu-item']:not([data-variant='unstyled'])[data-highlighted],
-[data-ui-kit='social']
-	[data-slot='dropdown-menu-checkbox-item']:not([data-variant='unstyled'])[data-highlighted],
-[data-ui-kit='social']
-	[data-slot='context-menu-item']:not([data-variant='unstyled'])[data-highlighted] {
+.fc-dropdown-menu-item[data-highlighted],
+.fc-dropdown-menu-checkbox-item[data-highlighted],
+.fc-context-menu-item[data-highlighted] {
 	background: var(--menu-item-hover);
 }
 
 @media (hover: hover) {
-	[data-ui-kit='social'] [data-slot='dropdown-menu-item']:not([data-variant='unstyled']):hover,
-	[data-ui-kit='social']
-		[data-slot='dropdown-menu-checkbox-item']:not([data-variant='unstyled']):hover,
-	[data-ui-kit='social'] [data-slot='context-menu-item']:not([data-variant='unstyled']):hover {
+	.fc-dropdown-menu-item:hover,
+	.fc-dropdown-menu-checkbox-item:hover,
+	.fc-context-menu-item:hover {
 		background: var(--menu-item-hover);
 	}
 }
 
-[data-ui-kit='social']
-	[data-slot='dropdown-menu-item']:not([data-variant='unstyled'])[data-variant='destructive'],
-[data-ui-kit='social']
-	[data-slot='context-menu-item']:not([data-variant='unstyled'])[data-variant='destructive'] {
+.fc-dropdown-menu-item[data-variant='destructive'],
+.fc-context-menu-item[data-variant='destructive'] {
 	color: var(--danger);
 }
 
-[data-ui-kit='social']
-	[data-slot='dropdown-menu-item']:not([data-variant='unstyled'])[data-disabled],
-[data-ui-kit='social']
-	[data-slot='dropdown-menu-checkbox-item']:not([data-variant='unstyled'])[data-disabled],
-[data-ui-kit='social']
-	[data-slot='context-menu-item']:not([data-variant='unstyled'])[data-disabled] {
+.fc-dropdown-menu-item[data-disabled],
+.fc-dropdown-menu-checkbox-item[data-disabled],
+.fc-context-menu-item[data-disabled] {
 	pointer-events: none;
 	opacity: 0.35;
 }
 
-[data-ui-kit='social'] [data-slot='dropdown-menu-separator']:not([data-variant='unstyled']),
-[data-ui-kit='social'] [data-slot='context-menu-separator']:not([data-variant='unstyled']) {
+.fc-dropdown-menu-separator,
+.fc-context-menu-separator {
 	flex-shrink: 0;
 	align-self: stretch;
 	margin: 0;
@@ -105,16 +96,16 @@
 	background: var(--menu-section-fill);
 }
 
-[data-ui-kit='social'] [data-slot='dropdown-menu-section']:not([data-variant='unstyled']),
-[data-ui-kit='social'] [data-slot='context-menu-section']:not([data-variant='unstyled']) {
+.fc-dropdown-menu-section,
+.fc-context-menu-section {
 	display: flex;
 	width: 100%;
 	flex-direction: column;
 	gap: 0;
 }
 
-[data-ui-kit='social'] [data-slot='dropdown-menu-label']:not([data-variant='unstyled']),
-[data-ui-kit='social'] [data-slot='context-menu-label']:not([data-variant='unstyled']) {
+.fc-dropdown-menu-label,
+.fc-context-menu-label {
 	box-sizing: border-box;
 	display: block;
 	width: 100%;

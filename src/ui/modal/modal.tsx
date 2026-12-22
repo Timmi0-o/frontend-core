@@ -21,6 +21,7 @@ import {
 	useOpenOverlayZ,
 	useOverlayPortalContainer,
 } from '@/core/overlay-layer'
+import { getSlotClassName } from '@/core/slot-class-name'
 import type { TSlotVariant } from '@/core/slot-variant'
 import { useInheritedUiKit } from '@/core/use-inherited-ui-kit'
 
@@ -111,17 +112,18 @@ const ModalRoot = ({
 									pointerEvents: 'auto',
 								}}
 								onPointerDown={dismissFromBackdrop}
+								className="fc-modal-overlay"
 							/>
 							<Dialog.Popup
 								data-slot="modal-content"
 								data-variant={variant}
 								data-animation={animation}
-								className={cn(className)}
+								className={cn(getSlotClassName('modal-content', variant), className)}
 								style={{ pointerEvents: 'auto', zIndex: overlayZ + 1 }}
 							>
 								<OverlayLayerProvider overlayZ={overlayZ}>
 									{hasVisibleTitle ? null : (
-										<Dialog.Title data-slot="modal-title-hidden">
+										<Dialog.Title data-slot="modal-title-hidden" className="fc-modal-title-hidden">
 											{title ?? DEFAULT_DIALOG_TITLE}
 										</Dialog.Title>
 									)}
@@ -157,7 +159,11 @@ const ModalTitle = ({
 	}, [setHasVisibleTitle])
 
 	return (
-		<Dialog.Title data-slot="modal-title" data-variant={variant} className={className}>
+		<Dialog.Title
+			data-slot="modal-title"
+			data-variant={variant}
+			className={cn(getSlotClassName('modal-title', variant), className)}
+		>
 			{children}
 		</Dialog.Title>
 	)
@@ -180,7 +186,11 @@ const ModalDescription = ({
 	variant = 'default',
 }: IModalDescriptionProps): ReactElement => {
 	return (
-		<p data-slot="modal-description" data-variant={variant} className={className}>
+		<p
+			data-slot="modal-description"
+			data-variant={variant}
+			className={cn(getSlotClassName('modal-description', variant), className)}
+		>
 			{children}
 		</p>
 	)
@@ -200,7 +210,11 @@ const ModalClose = ({
 	variant = 'default',
 }: IModalCloseProps): ReactElement => {
 	return (
-		<Dialog.Close data-slot="modal-close" data-variant={variant} className={className}>
+		<Dialog.Close
+			data-slot="modal-close"
+			data-variant={variant}
+			className={cn(getSlotClassName('modal-close', variant), className)}
+		>
 			{children}
 		</Dialog.Close>
 	)
@@ -229,7 +243,7 @@ const ModalCloseButton = ({
 				data-slot="modal-close-button"
 				data-variant={variant}
 				data-custom-control=""
-				className={className}
+				className={cn(getSlotClassName('modal-close-button', variant), className)}
 				aria-label={ariaLabel}
 				nativeButton={isNativeButtonTrigger(children)}
 				render={children}
@@ -242,11 +256,11 @@ const ModalCloseButton = ({
 		<Dialog.Close
 			data-slot="modal-close-button"
 			data-variant={variant}
-			className={className}
+			className={cn(getSlotClassName('modal-close-button', variant), className)}
 			aria-label={ariaLabel}
 			{...props}
 		>
-			<OverlayCloseIcon data-slot="overlay-close-icon" />
+			<OverlayCloseIcon data-slot="overlay-close-icon" className="fc-overlay-close-icon" />
 		</Dialog.Close>
 	)
 }

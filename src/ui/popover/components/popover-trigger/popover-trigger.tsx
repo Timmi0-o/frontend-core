@@ -3,7 +3,9 @@
 import { Popover as PopoverPrimitive } from '@base-ui/react/popover'
 import type { ReactNode } from 'react'
 
+import { cn } from '@/core/cn'
 import { isNativeButtonTrigger } from '@/core/is-native-button-trigger'
+import { getSlotClassName } from '@/core/slot-class-name'
 
 import { POPOVER_DISPLAY_NAMES } from '../../constants/popover.constants'
 import type { IPopoverTriggerProps } from '../../types/i-popover-props'
@@ -27,7 +29,7 @@ export const PopoverTrigger = ({
 		<PopoverPrimitive.Trigger
 			render={children}
 			nativeButton={isNativeButtonTrigger(children)}
-			className={className}
+			className={cn(getSlotClassName('popover-trigger', variant), className)}
 			data-slot="popover-trigger"
 			data-variant={variant}
 		/>

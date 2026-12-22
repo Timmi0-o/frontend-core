@@ -1,6 +1,7 @@
 import { cloneElement, type ReactElement, type Ref } from 'react'
 
 import { cn } from '@/core/cn'
+import { getSlotClassName } from '@/core/slot-class-name'
 import type { TSlotVariant } from '@/core/slot-variant'
 
 type TAnchorChildProps = {
@@ -22,7 +23,7 @@ export const mergePopoverAnchorProps = (
 ): ReactElement => {
 	return cloneElement(child, {
 		ref,
-		className: cn(child.props.className, className),
+		className: cn(getSlotClassName('popover-anchor', variant), child.props.className, className),
 		'data-slot': 'popover-anchor',
 		'data-variant': variant,
 	})

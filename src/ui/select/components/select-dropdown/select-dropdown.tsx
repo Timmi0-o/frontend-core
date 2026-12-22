@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react'
 
 import { cn } from '@/core/cn'
+import { getSlotClassName } from '@/core/slot-class-name'
 import { resolveChildSlotVariant } from '@/core/slot-variant'
 import { Popover } from '@/ui/popover/popover'
 
@@ -30,6 +31,7 @@ export const SelectDropdown = ({
 				data-variant={variant}
 				data-multiselect={isMultiselect ? '' : undefined}
 				data-vaul-no-drag=""
+				className={getSlotClassName('select-dropdown', variant)}
 			>
 				<div
 					data-slot="select-dropdown-list"
@@ -40,6 +42,7 @@ export const SelectDropdown = ({
 					onWheel={(event) => {
 						event.stopPropagation()
 					}}
+					className="fc-select-dropdown-list"
 				>
 					{children ??
 						options.map((option) => <SelectOption key={String(option.value)} option={option} />)}

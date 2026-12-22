@@ -3,6 +3,7 @@
 import type { ReactElement, ReactNode } from 'react'
 
 import { cn } from '@/core/cn'
+import { getSlotClassName } from '@/core/slot-class-name'
 import type { TSlotVariant } from '@/core/slot-variant'
 import type { ICompoundChildProps } from '@/core/types/i-create-compound-component.types'
 
@@ -97,13 +98,20 @@ const AlertBannerRoot = ({
 	const Icon = variant === 'unstyled' ? null : VARIANT_ICON[variant]
 
 	return (
-		<div data-slot="alert" data-variant={variant} className={cn(className)} role="alert">
+		<div
+			data-slot="alert"
+			data-variant={variant}
+			className={cn(getSlotClassName('alert', variant), className)}
+			role="alert"
+		>
 			{Icon ? (
-				<span data-slot="alert-icon" aria-hidden="true">
+				<span data-slot="alert-icon" aria-hidden="true" className="fc-alert-icon">
 					<Icon />
 				</span>
 			) : null}
-			<div data-slot="alert-body">{children}</div>
+			<div data-slot="alert-body" className="fc-alert-body">
+				{children}
+			</div>
 		</div>
 	)
 }
@@ -121,7 +129,11 @@ const AlertBannerTitle = ({
 	variant = 'default',
 }: IAlertBannerTitleProps): ReactElement => {
 	return (
-		<div data-slot="alert-title" data-variant={variant} className={cn(className)}>
+		<div
+			data-slot="alert-title"
+			data-variant={variant}
+			className={cn(getSlotClassName('alert-title', variant), className)}
+		>
 			{children}
 		</div>
 	)
@@ -140,7 +152,11 @@ const AlertBannerDescription = ({
 	variant = 'default',
 }: IAlertBannerDescriptionProps): ReactElement => {
 	return (
-		<div data-slot="alert-description" data-variant={variant} className={cn(className)}>
+		<div
+			data-slot="alert-description"
+			data-variant={variant}
+			className={cn(getSlotClassName('alert-description', variant), className)}
+		>
 			{children}
 		</div>
 	)
