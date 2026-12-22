@@ -1,6 +1,6 @@
 {
 	"name": "@timmi0-o/frontend-core",
-	"version": "0.0.215",
+	"version": "0.0.216",
 	"description": "Shared frontend primitives: UI kits, hooks, abstract actions, utils",
 	"repository": {
 		"type": "git",
@@ -97,7 +97,10 @@
 		"publish:patch": "bun pm version patch --no-git-tag-version && bun publish",
 		"knip": "knip",
 		"prepare": "husky",
-		"knip:check": "knip --include files,dependencies,devDependencies"
+		"knip:check": "knip --include files,dependencies,devDependencies",
+		"typecheck": "tsc --noEmit",
+		"lint": "oxlint -c oxlint.config.mjs --type-aware",
+		"lint:fix": "oxlint -c oxlint.config.mjs --type-aware --fix"
 	},
 	"dependencies": {
 		"clsx": "^2.1.1",
@@ -108,16 +111,19 @@
 		"@base-ui/react": "^1.7.0",
 		"@types/react": "^19",
 		"@types/react-dom": "^19",
+		"@typescript/native": "npm:typescript@^7.1.2",
 		"@vitejs/plugin-react": "^5.0.0",
 		"framer-motion": "^13.1.1",
 		"husky": "^9.1.7",
 		"knip": "^6.57.0",
 		"next": "16.5.0",
 		"oxfmt": "^0.78.0",
+		"oxlint": "1.99.0",
+		"oxlint-tsgolint": "7.1.2000",
 		"react": "^19.2.4",
 		"react-dom": "^19.2.4",
 		"swiper": "^14.0.5",
-		"typescript": "^5",
+		"typescript": "npm:@typescript/typescript6@^6.0.2",
 		"vaul": "^1.1.2",
 		"vite": "^7.0.0",
 		"vite-plugin-dts": "^4.5.0",

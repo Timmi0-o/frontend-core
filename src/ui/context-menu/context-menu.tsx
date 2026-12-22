@@ -1,7 +1,7 @@
-import { useMemo } from 'react'
-;('use client')
+'use client'
 
 import { ContextMenu as ContextMenuPrimitive } from '@base-ui/react/context-menu'
+import { useMemo } from 'react'
 import type { ReactElement, ReactNode } from 'react'
 
 import { cn } from '@/core/cn'

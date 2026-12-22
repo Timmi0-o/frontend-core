@@ -39,8 +39,10 @@ export const usePhotoGalleryEdgeTap = ({
 	const canGoPreviousRef = useRef(canGoPrevious)
 	const canGoNextRef = useRef(canGoNext)
 
-	canGoPreviousRef.current = canGoPrevious
-	canGoNextRef.current = canGoNext
+	useEffect(() => {
+		canGoPreviousRef.current = canGoPrevious
+		canGoNextRef.current = canGoNext
+	}, [canGoPrevious, canGoNext])
 
 	useEffect(() => {
 		if (!enabled) {

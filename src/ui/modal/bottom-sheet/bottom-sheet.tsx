@@ -168,7 +168,7 @@ const BottomSheetContent = forwardRef<
 >(function BottomSheetContent(
 	{
 		uiKit,
-		bodyClassName,
+		bodyClassName: _bodyClassName,
 		variant = 'default',
 		className,
 		style,

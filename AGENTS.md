@@ -48,3 +48,8 @@
 ## Пробелы базы знаний (KB_GAPS)
 
 Если поиск в KB (MCP `searchDocs` или `GET http://localhost:8568/v1/agent-kb/search`) ничего не нашёл или в документации не хватает важного правила/схемы/описания, зафиксируй пробел через MCP-тул `reportDocGap` (сервер `my-master-kb`: `query`, `missing`, `suggestedAddition`, опц. `repo`, `context`) или допиши вручную в `/Users/a0000/Desktop/my-master-app/KB_GAPS.md` в формате чеклиста: `- [ ] дата (UTC+3) · repo · query`, что не нашлось, что нужно добавить. KB_GAPS.md не индексируется; после добавления документации отметь пункт `- [x]` и запусти `bun run kb:index`.
+
+## Проверки перед завершением
+
+- **Обязательно после любых правок в TS/TSX-коде:** `bun run typecheck` — без зелёного тайпчека задачу не завершать.
+- Также перед завершением: `bun run lint` (Oxlint + tsgolint, type-aware), `bun run build` и `bun run knip:check`.

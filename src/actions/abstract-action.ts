@@ -36,7 +36,7 @@ interface IExecuteActionInput<TFilters> {
 
 const readResponseData = async (
 	response: Response,
-	requestWorkers: IActionRequestWorkers,
+	requestWorkers: Pick<IActionRequestWorkers<unknown, unknown>, 'streamResponseParser'>,
 	useStreamParser: boolean,
 ): Promise<unknown> => {
 	if (useStreamParser) {

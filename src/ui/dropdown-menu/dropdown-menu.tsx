@@ -1,7 +1,7 @@
-import { useMemo } from 'react'
-;('use client')
+'use client'
 
 import { Menu as MenuPrimitive } from '@base-ui/react/menu'
+import { useMemo } from 'react'
 import type { ReactElement, ReactNode } from 'react'
 
 import { cn } from '@/core/cn'

@@ -12,7 +12,15 @@ import {
 } from '../utils/date-time-picker.util'
 
 export const useDateTimePicker = (props: IDateTimePickerProps) => {
-	const { value, onChange, locale = 'ru', todayLabel = 'Сегодня', clearLabel = 'Удалить' } = props
+	const {
+		value,
+		onChange,
+		locale = 'ru',
+		previousMonth = 'Предыдущий месяц',
+		nextMonth = 'Следующий месяц',
+		todayLabel = 'Сегодня',
+		clearLabel = 'Удалить',
+	} = props
 
 	const { date, time } = splitLocalDateTime(value)
 	const [hourValue = '9', minuteValue = '0'] = time.split(':')
@@ -82,6 +90,9 @@ export const useDateTimePicker = (props: IDateTimePickerProps) => {
 
 	return {
 		...datePicker,
+		value: date,
+		previousMonth,
+		nextMonth,
 		valueString: value,
 		time,
 		hour,

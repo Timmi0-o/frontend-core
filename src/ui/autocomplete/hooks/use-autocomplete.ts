@@ -17,7 +17,6 @@ export const useAutocomplete = <T extends string | number>(props: IAutocompleteP
 		onChange,
 		onInputValueChange,
 		inputValue: inputValueProp,
-		isLoading = false,
 		minDropdownWidth = AUTOCOMPLETE_DROPDOWN_MIN_WIDTH_PX,
 		filterOptions = filterAutocompleteOptions,
 	} = props

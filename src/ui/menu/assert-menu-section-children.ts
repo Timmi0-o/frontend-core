@@ -1,5 +1,7 @@
 import { Children, isValidElement, type ElementType, type ReactNode } from 'react'
 
+declare const process: { readonly env: { readonly NODE_ENV?: string } }
+
 const getTypeLabel = (type: ElementType): string => {
 	if (typeof type === 'string') {
 		return type
