@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -32,34 +32,17 @@ const isClientChunk = (fileName: string): boolean =>
 	CLIENT_CORE_CHUNKS.has(fileName)
 
 /**
- * Собирает styles.css каждого кита в dist с разрешёнными @import.
- * `layer(components)` сохраняется: className/Tailwind перекрывают кит,
- * не сбрасывая его. Подключает CSS из kit entry, чтобы Next видел `'use client'`.
+ * Копирует покомпонентные CSS-файлы китов и общую базу из src/kits в dist/kits
+ * с сохранением относительной структуры каталогов.
  */
 const emitKitStyles = (): Plugin => {
-	const flattenCss = (filePath: string, seen = new Set<string>()): string => {
-		if (seen.has(filePath)) {
-			return ''
-		}
+	const kitsRoot = resolve(root, 'src/kits')
 
-		seen.add(filePath)
-
-		const source = readFileSync(filePath, 'utf8')
-		const directory = dirname(filePath)
-
-		return source.replace(
-			/@import\s+['"](.+)['"](?:\s+layer\(([^)]+)\))?\s*;/g,
-			(_match, importPath: string, layerName?: string) => {
-				const css = flattenCss(resolve(directory, importPath), seen)
-
-				if (layerName == null || css.trim() === '') {
-					return css
-				}
-
-				return `@layer ${layerName} {\n${css}\n}`
-			},
-		)
-	}
+	const listCssFiles = (dir: string): string[] =>
+		readdirSync(dir, { withFileTypes: true })
+			.filter((entry) => entry.isFile() && entry.name.endsWith('.css'))
+			.map((entry) => entry.name)
+			.sort()
 
 	return {
 		name: 'emit-kit-styles',
@@ -70,15 +53,24 @@ const emitKitStyles = (): Plugin => {
 				}
 			}
 
-			const socialCss = flattenCss(resolve(root, 'src/kits/social/styles.css'))
-
-			for (const kit of kits) {
+			for (const fileName of listCssFiles(kitsRoot)) {
 				this.emitFile({
 					type: 'asset',
-					fileName: `kits/${kit}/styles.css`,
-					source:
-						kit === 'social' ? socialCss : flattenCss(resolve(root, `src/kits/${kit}/styles.css`)),
+					fileName: `kits/${fileName}`,
+					source: readFileSync(resolve(kitsRoot, fileName), 'utf8'),
 				})
+			}
+
+			for (const kit of kits) {
+				const kitDir = resolve(kitsRoot, kit)
+
+				for (const fileName of listCssFiles(kitDir)) {
+					this.emitFile({
+						type: 'asset',
+						fileName: `kits/${kit}/${fileName}`,
+						source: readFileSync(resolve(kitDir, fileName), 'utf8'),
+					})
+				}
 			}
 		},
 	}

@@ -1,6 +1,6 @@
 {
 	"name": "@timmi0-o/frontend-core",
-	"version": "0.0.213",
+	"version": "0.0.214",
 	"description": "Shared frontend primitives: UI kits, hooks, abstract actions, utils",
 	"repository": {
 		"type": "git",
@@ -19,13 +19,49 @@
 			"import": "./dist/kits/ui-kit/index.js",
 			"default": "./dist/kits/ui-kit/index.js"
 		},
+		"./ui-kit/base/*.css": {
+			"style": "./dist/kits/*.css",
+			"default": "./dist/kits/*.css"
+		},
+		"./ui-kit/themes/social.css": {
+			"style": "./dist/kits/social/tokens.css",
+			"default": "./dist/kits/social/tokens.css"
+		},
+		"./ui-kit/themes/admin.css": {
+			"style": "./dist/kits/admin/tokens.css",
+			"default": "./dist/kits/admin/tokens.css"
+		},
 		"./ui-kit/social/styles.css": {
 			"style": "./dist/kits/social/styles.css",
 			"default": "./dist/kits/social/styles.css"
 		},
+		"./ui-kit/social/index.css": {
+			"style": "./dist/kits/social/styles.css",
+			"default": "./dist/kits/social/styles.css"
+		},
+		"./ui-kit/social/components/*.css": {
+			"style": "./dist/kits/social/*.css",
+			"default": "./dist/kits/social/*.css"
+		},
+		"./ui-kit/social/*.css": {
+			"style": "./dist/kits/social/*.css",
+			"default": "./dist/kits/social/*.css"
+		},
 		"./ui-kit/admin/styles.css": {
 			"style": "./dist/kits/admin/styles.css",
 			"default": "./dist/kits/admin/styles.css"
+		},
+		"./ui-kit/admin/index.css": {
+			"style": "./dist/kits/admin/styles.css",
+			"default": "./dist/kits/admin/styles.css"
+		},
+		"./ui-kit/admin/components/*.css": {
+			"style": "./dist/kits/admin/*.css",
+			"default": "./dist/kits/admin/*.css"
+		},
+		"./ui-kit/admin/*.css": {
+			"style": "./dist/kits/admin/*.css",
+			"default": "./dist/kits/admin/*.css"
 		},
 		"./hooks": {
 			"types": "./dist/hooks/index.d.ts",
