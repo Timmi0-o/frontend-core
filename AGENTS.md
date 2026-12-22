@@ -38,6 +38,13 @@
 - Не складывай в один файл несколько компонентов и крупное состояние (редьюсеры, `dispatch`-логику): выноси их в профильные подпапки (`components/`, `hooks/` и т.д.) с `index.ts` для реэкспорта.
 
 
+## Именование хуков данных, API и мутаций
+
+- В названии каждого data/API/mutation-хука сразу после `use` обязан стоять явный глагол действия, чтобы из имени было сразу понятно, какую операцию выполняет хук:
+  - Чтение и запросы: `useGet...` (или `useList...` там, где это соответствует конвенции списка) — например, `useGetWalletPayouts`, `useGetCurrentWallet`, `useGetWalletLedger`, `useGetWalletPayoutAccounts`. Запрещены имена-существительные без глагола (`useWalletPayouts`, `useWallet`, `useWalletLedger`, `useWalletPayoutAccounts`).
+  - Мутации и изменения: `useCreate...`, `useUpdate...`, `useEdit...`, `useDelete...`, `useSet...`, `useRequest...` и т.п. — например, `useCreateWalletPayoutAccount`, `useSetDefaultWalletPayoutAccount`, `useDeleteWalletPayoutAccount`, `useRequestWalletPayout`. Запрещены имена без явного глагола действия вроде `useWalletPayoutRequest`.
+- Имя файла хука должно совпадать с именем хука в kebab-case, по одному хуку на файл (например, `use-get-wallet-payouts.ts` → `useGetWalletPayouts`, `use-request-wallet-payout.ts` → `useRequestWalletPayout`). Не складывать несколько мутаций в один файл вроде `use-*-mutations.ts`.
+
 ## Пробелы базы знаний (KB_GAPS)
 
 Если поиск в KB (MCP `searchDocs` или `GET http://localhost:8568/v1/agent-kb/search`) ничего не нашёл или в документации не хватает важного правила/схемы/описания, зафиксируй пробел через MCP-тул `reportDocGap` (сервер `my-master-kb`: `query`, `missing`, `suggestedAddition`, опц. `repo`, `context`) или допиши вручную в `/Users/a0000/Desktop/my-master-app/KB_GAPS.md` в формате чеклиста: `- [ ] дата (UTC+3) · repo · query`, что не нашлось, что нужно добавить. KB_GAPS.md не индексируется; после добавления документации отметь пункт `- [x]` и запусти `bun run kb:index`.
