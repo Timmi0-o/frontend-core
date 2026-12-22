@@ -1,7 +1,7 @@
 'use client'
 
 import { Tabs as TabsPrimitive } from '@base-ui/react/tabs'
-import type { ReactElement, ReactNode } from 'react'
+import { useEffect, useState, type ReactElement, type ReactNode } from 'react'
 
 import { cn } from '@/core/cn'
 import { getSlotClassName } from '@/core/slot-class-name'
@@ -224,9 +224,32 @@ const TabsTab = ({
 
 TabsTab.displayName = 'Tabs.Tab'
 
+/**
+ * rAF-гейт индикатора: на SSR и первом клиентском рендере false (без transition),
+ * после первого кадра true, дальше переключения анимируются как обычно.
+ */
+const useIsIndicatorReady = (): boolean => {
+	const [isIndicatorReady, setIsIndicatorReady] = useState(false)
+
+	useEffect(() => {
+		const frame = requestAnimationFrame(() => {
+			setIsIndicatorReady(true)
+		})
+
+		return () => {
+			cancelAnimationFrame(frame)
+		}
+	}, [])
+
+	return isIndicatorReady
+}
+
 const TabsIndicator = ({ className, variant = 'default' }: ITabsIndicatorProps): ReactElement => {
+	const isIndicatorReady = useIsIndicatorReady()
+
 	return (
 		<TabsPrimitive.Indicator
+			data-animation-ready={isIndicatorReady ? '' : undefined}
 			data-slot="tabs-indicator"
 			data-variant={variant}
 			className={cn(getSlotClassName('tabs-indicator', variant), className)}

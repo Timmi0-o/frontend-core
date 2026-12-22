@@ -86,6 +86,11 @@
 	display: none;
 }
 
+/* rAF-гейт: до первого клиентского кадра индикатор встаёт на место без анимации */
+.fc-tabs-indicator:not([data-animation-ready]) {
+	transition: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.fc-tabs-indicator {
 		transition: none;
