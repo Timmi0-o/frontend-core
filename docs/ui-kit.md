@@ -106,6 +106,37 @@ import { uiKit, Button, Card, Modal, Switch, Input, toast } from '@timmi0-o/fron
 
 Ещё есть `TextField`, `Textarea`, `InputGroup`, `InputOTP`, `Select`/`AdaptiveSelect`, `AutoComplete`, `Checkbox`, `DatePicker`, `TimePicker`. Уведомления — `<Toaster />` один раз в layout и `toast(...)`.
 
+## Карусель / слайдер слайдов (SwiperCarousel)
+
+Горизонтальная лента карточек, фото, тарифов/планов и т.п. — только `SwiperCarousel` из UI-kit (обёртка над Swiper), не свой overflow-scroll и не прямой импорт `swiper/react`. CSS Swiper (`swiper/css`, `free-mode`) подключается внутри компонента.
+
+Пропсы (`ISwiperCarouselProps`): все опции `SwiperProps` (`slidesPerView`, `spaceBetween`, `breakpoints`, `freeMode` — модуль `FreeMode` добавится сам, `onSlideChange`, `onSwiper`…) плюс:
+
+- `showNavigation` (по умолчанию `true`) — стрелки «назад/вперёд»; скрываются сами на краях и когда всё влезает (`watchOverflow`).
+- `previousLabel` / `nextLabel` (aria-label, дефолт «Предыдущий слайд» / «Следующий слайд»), `previousIcon` / `nextIcon`.
+- `className` (корень), `swiperClassName`, `slideClassName`, `navigationButtonClassName`, `variant`.
+
+Каждый прямой ребёнок автоматически становится слайдом (оборачивать в `SwiperSlide` не нужно, `key` берётся с ребёнка). Слоты: `carousel`, `carousel-slide`, `carousel-previous`, `carousel-next`.
+
+```tsx
+<SwiperCarousel slidesPerView="auto" spaceBetween={12} freeMode>
+  {plans.map((plan) => (
+    <Card key={plan.id}>…</Card>
+  ))}
+</SwiperCarousel>
+
+<SwiperCarousel slidesPerView={1} breakpoints={{ 768: { slidesPerView: 3 } }} showNavigation={false}>
+  {photos.map((photo) => <img key={photo.id} src={photo.src} alt="" />)}
+</SwiperCarousel>
+```
+
+- Фото с полноэкранным просмотром — `PhotoGallery` (`PhotoGallery.Grid` превью + оверлей через `open` / `onOpenChange`).
+- Выбор числа/диапазона ползунком (цена, радиус) — это `Slider` (не карусель): `value` / `defaultValue` / `onValueChange` (`number | number[]`), `size: 'sm' | 'md' | 'lg'`, `orientation`, слоты `Slider.Header`, `Slider.Label`, `Slider.Value`, `Slider.Control`, `Slider.Track`, `Slider.Indicator`.
+
+## Прочие компоненты UI-kit
+
+Не расписаны выше, но есть в `@timmi0-o/frontend-core/ui-kit` — сначала ищи готовый компонент, потом пиши свой: `Accordion`, `AlertBanner`, `Avatar`, `Badge`, `Chip`, `Breadcrumbs`, `ButtonGroup`, `Tabs`, `Table`, `Popover`, `Tooltip`, `DropdownMenu`/`AdaptiveDropdownMenu`, `ContextMenu`, `AdaptiveAutocomplete`, `Calendar`, `DateTimePicker`, `RangeDatePicker`, `Label`, `Separator`, `Skeleton`, `Spinner`, `ScrollShadow`. Точные пропсы — в `src/ui/<component>/<component>.tsx`.
+
 ## Недоступные действия (скрытие vs disabled)
 
 Правило для кнопок, переключателей и пунктов меню:
