@@ -1,0 +1,125 @@
+.fc-pagination {
+	display: flex;
+	width: fit-content;
+	max-width: 100%;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.fc-pagination-summary {
+	margin: 0;
+	padding-inline: 0.25rem;
+	font-size: 0.75rem;
+	line-height: 1rem;
+	white-space: nowrap;
+	color: var(--muted);
+}
+
+.fc-pagination-content {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 0.25rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.fc-pagination-item {
+	display: flex;
+}
+
+.fc-pagination-link,
+.fc-pagination-previous,
+.fc-pagination-next {
+	box-sizing: border-box;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.375rem;
+	min-width: 2rem;
+	height: 2rem;
+	margin: 0;
+	border: 0;
+	border-radius: var(--radius-xl);
+	padding: 0 0.5rem;
+	background: transparent;
+	font: inherit;
+	font-size: 0.875rem;
+	font-weight: 500;
+	line-height: 1.25rem;
+	font-variant-numeric: tabular-nums;
+	color: var(--foreground);
+	white-space: nowrap;
+	cursor: pointer;
+	outline: none;
+	user-select: none;
+	-webkit-tap-highlight-color: transparent;
+	transition:
+		background-color var(--motion-duration-fast) var(--motion-easing-control),
+		color var(--motion-duration-fast) var(--motion-easing-control);
+}
+
+.fc-pagination[data-size='sm'] .fc-pagination-link,
+.fc-pagination[data-size='sm'] .fc-pagination-previous,
+.fc-pagination[data-size='sm'] .fc-pagination-next {
+	min-width: 1.75rem;
+	height: 1.75rem;
+	font-size: 0.75rem;
+}
+
+.fc-pagination-previous,
+.fc-pagination-next {
+	padding-inline: 0.625rem;
+}
+
+@media (hover: hover) {
+	.fc-pagination-link:hover:not(:disabled):not([data-active]),
+	.fc-pagination-previous:hover:not(:disabled),
+	.fc-pagination-next:hover:not(:disabled) {
+		background: var(--default);
+	}
+}
+
+.fc-pagination-link:focus-visible,
+.fc-pagination-previous:focus-visible,
+.fc-pagination-next:focus-visible {
+	box-shadow: var(--focus-ring);
+}
+
+.fc-pagination-link[data-active] {
+	background: var(--accent);
+	color: var(--accent-foreground);
+	cursor: default;
+}
+
+.fc-pagination-link:disabled,
+.fc-pagination-previous:disabled,
+.fc-pagination-next:disabled {
+	cursor: not-allowed;
+	opacity: var(--disabled-opacity);
+}
+
+.fc-pagination-icon {
+	display: inline-flex;
+	width: 1rem;
+	height: 1rem;
+	flex-shrink: 0;
+}
+
+.fc-pagination-icon svg {
+	width: 100%;
+	height: 100%;
+}
+
+.fc-pagination-ellipsis {
+	display: inline-flex;
+	min-width: 1.5rem;
+	height: 2rem;
+	align-items: center;
+	justify-content: center;
+	font-size: 0.875rem;
+	color: var(--muted);
+}

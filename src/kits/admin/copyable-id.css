@@ -1,0 +1,83 @@
+.fc-copyable-id {
+	display: inline-flex;
+	max-width: 100%;
+	align-items: center;
+	gap: 0.25rem;
+	margin: 0;
+	border: 0;
+	border-radius: var(--radius-sm);
+	padding: 0.0625rem 0.25rem;
+	background: transparent;
+	font: inherit;
+	color: var(--foreground);
+	vertical-align: middle;
+	cursor: pointer;
+	outline: none;
+	-webkit-tap-highlight-color: transparent;
+	transition:
+		background-color var(--motion-duration-fast) var(--motion-easing-control),
+		color var(--motion-duration-fast) var(--motion-easing-control);
+}
+
+span.fc-copyable-id {
+	cursor: default;
+}
+
+.fc-copyable-id[data-empty] {
+	color: var(--muted);
+}
+
+@media (hover: hover) {
+	button.fc-copyable-id:hover {
+		background: var(--surface-secondary);
+	}
+}
+
+button.fc-copyable-id:focus-visible {
+	box-shadow: var(--focus-ring);
+}
+
+.fc-copyable-id-value {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+	font-size: 0.75rem;
+	line-height: 1rem;
+	font-variant-numeric: tabular-nums;
+}
+
+.fc-copyable-id-icon {
+	display: inline-flex;
+	width: 0.875rem;
+	height: 0.875rem;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	color: var(--muted);
+	transition: color var(--motion-duration-fast) var(--motion-easing-control);
+}
+
+.fc-copyable-id-icon svg {
+	width: 100%;
+	height: 100%;
+}
+
+.fc-copyable-id[data-copied] .fc-copyable-id-icon {
+	color: var(--success);
+}
+
+.fc-copyable-id-status,
+.fc-json-block-status {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+button.fc-copyable-id {
+	position: relative;
+}

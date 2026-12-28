@@ -39,5 +39,10 @@
 @import './accordion.css' layer(components);
 @import './photo-gallery.css' layer(components);
 @import './scroll-shadow.css' layer(components);
+@import './description-list.css' layer(components);
+@import './copyable-id.css' layer(components);
+@import './json-block.css' layer(components);
+@import './radio-group.css' layer(components);
+@import './pagination.css' layer(components);
 @import '../control-field-metrics.css' layer(components);
 @import '../toast-anchor.css';
