@@ -1,6 +1,6 @@
 'use client'
 
-import { Children, isValidElement, useMemo, type ReactElement, type ReactNode } from 'react'
+import { Children, isValidElement, useMemo, useRef, type ReactElement, type ReactNode } from 'react'
 
 import { cn } from '@/core/cn'
 import { getSlotClassName } from '@/core/slot-class-name'
@@ -10,6 +10,7 @@ import { AdaptiveDialog } from '@/ui/adaptive-dialog/adaptive-dialog'
 import { SelectClear } from '../select/components/select-clear/select-clear'
 import { SelectIndicator } from '../select/components/select-indicator/select-indicator'
 import { SelectLabel } from '../select/components/select-label/select-label'
+import { SelectLoadMoreSentinel } from '../select/components/select-load-more-sentinel/select-load-more-sentinel'
 import { SelectOption } from '../select/components/select-option/select-option'
 import { SelectValue } from '../select/components/select-value/select-value'
 import { SELECT_DISPLAY_NAMES } from '../select/constants/select.constants'
@@ -94,7 +95,12 @@ const AdaptiveSelectSheet = <T extends string | number = string>(
 		isLoading = false,
 		loadingLabel = 'Загрузка...',
 		indicatorIcon,
+		hasLoadMore = false,
+		isLoadingMore = false,
+		onLoadMore,
 	} = props
+
+	const listRef = useRef<HTMLDivElement | null>(null)
 
 	const {
 		isOpen,
@@ -149,8 +155,11 @@ const AdaptiveSelectSheet = <T extends string | number = string>(
 			isDisabled,
 			isLoading,
 			handleClear,
+			hasLoadMore,
+			isLoadingMore,
+			onLoadMore,
 		}),
-		[isOpen, isDisabled, isLoading, handleClear],
+		[isOpen, isDisabled, isLoading, handleClear, hasLoadMore, isLoadingMore, onLoadMore],
 	)
 
 	const selectionContextValue = useMemo<ISelectSelectionContextValue>(
@@ -218,6 +227,7 @@ const AdaptiveSelectSheet = <T extends string | number = string>(
 								</AdaptiveDialog.Header>
 								<div data-slot="adaptive-select-sheet" className="fc-adaptive-select-sheet">
 									<div
+										ref={listRef}
 										data-slot="select-dropdown-list"
 										role="listbox"
 										data-vaul-no-drag=""
@@ -227,6 +237,7 @@ const AdaptiveSelectSheet = <T extends string | number = string>(
 											options.map((option) => (
 												<SelectOption key={String(option.value)} option={option} />
 											))}
+										<SelectLoadMoreSentinel listRef={listRef} />
 									</div>
 								</div>
 							</AdaptiveDialog.Content>

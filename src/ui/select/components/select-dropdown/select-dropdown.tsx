@@ -1,6 +1,6 @@
 'use client'
 
-import type { ReactNode } from 'react'
+import { useRef, type ReactNode } from 'react'
 
 import { cn } from '@/core/cn'
 import { getSlotClassName } from '@/core/slot-class-name'
@@ -10,6 +10,7 @@ import { Popover } from '@/ui/popover/popover'
 import { SELECT_DISPLAY_NAMES } from '../../constants/select.constants'
 import { useSelectChrome } from '../../context/select-context'
 import type { ISelectDropdownProps } from '../../types/i-select-props'
+import { SelectLoadMoreSentinel } from '../select-load-more-sentinel/select-load-more-sentinel'
 import { SelectOption } from '../select-option/select-option'
 
 export const SelectDropdown = ({
@@ -19,6 +20,7 @@ export const SelectDropdown = ({
 }: ISelectDropdownProps): ReactNode => {
 	const { options, isMultiselect, minDropdownWidth, variant: contextVariant } = useSelectChrome()
 	const variant = resolveChildSlotVariant(variantProp, contextVariant, 'default')
+	const listRef = useRef<HTMLDivElement | null>(null)
 
 	return (
 		<Popover.Content
@@ -34,6 +36,7 @@ export const SelectDropdown = ({
 				className={getSlotClassName('select-dropdown', variant)}
 			>
 				<div
+					ref={listRef}
 					data-slot="select-dropdown-list"
 					role="listbox"
 					onTouchMove={(event) => {
@@ -46,6 +49,7 @@ export const SelectDropdown = ({
 				>
 					{children ??
 						options.map((option) => <SelectOption key={String(option.value)} option={option} />)}
+					<SelectLoadMoreSentinel listRef={listRef} />
 				</div>
 			</div>
 		</Popover.Content>

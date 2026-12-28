@@ -30,6 +30,9 @@ export interface ISelectInteractionContextValue {
 	isDisabled: boolean
 	isLoading: boolean
 	handleClear: () => void
+	hasLoadMore: boolean
+	isLoadingMore: boolean
+	onLoadMore?: () => void | Promise<void>
 }
 
 /** Выбранные значения и обработчики пунктов — не зависят от isOpen. */

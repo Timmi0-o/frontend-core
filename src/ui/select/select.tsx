@@ -72,6 +72,9 @@ const SelectRoot = <T extends string | number = string>(props: ISelectProps<T>):
 		isLoading = false,
 		loadingLabel = 'Загрузка...',
 		indicatorIcon,
+		hasLoadMore = false,
+		isLoadingMore = false,
+		onLoadMore,
 	} = props
 
 	const {
@@ -125,8 +128,11 @@ const SelectRoot = <T extends string | number = string>(props: ISelectProps<T>):
 			isDisabled,
 			isLoading,
 			handleClear,
+			hasLoadMore,
+			isLoadingMore,
+			onLoadMore,
 		}),
-		[isOpen, isDisabled, isLoading, handleClear],
+		[isOpen, isDisabled, isLoading, handleClear, hasLoadMore, isLoadingMore, onLoadMore],
 	)
 
 	const selectionContextValue = useMemo<ISelectSelectionContextValue>(

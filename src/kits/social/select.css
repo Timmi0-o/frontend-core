@@ -304,3 +304,17 @@
 		-webkit-backdrop-filter: none;
 	}
 }
+
+.fc-select-load-more {
+	display: flex;
+	width: 100%;
+	align-items: center;
+	justify-content: center;
+	padding: calc(var(--spacing) * 2) 0;
+}
+
+.fc-select-load-more-sentinel {
+	height: 1px;
+	width: 100%;
+	flex-shrink: 0;
+}

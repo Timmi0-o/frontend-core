@@ -57,6 +57,9 @@ export interface ISelectBaseProps<T extends string | number = string> {
 	indicatorIcon?: ReactNode
 	isLoading?: boolean
 	loadingLabel?: string
+	onLoadMore?: () => void | Promise<void>
+	hasLoadMore?: boolean
+	isLoadingMore?: boolean
 }
 
 export interface ISelectSingleProps<
