@@ -269,3 +269,45 @@
 	line-height: 1.5;
 	color: var(--muted);
 }
+
+/* Закреплённые (sticky) колонки: включаются только при pinned на HeaderCell/Cell. */
+.fc-table-root:not([data-variant='secondary']) .fc-table:has([data-pinned]) {
+	overflow: visible;
+}
+
+.fc-table-cell[data-pinned] {
+	position: sticky;
+	z-index: 1;
+	background: var(--surface);
+}
+
+.fc-table-header-cell[data-pinned] {
+	position: sticky;
+	z-index: 2;
+	background: var(--surface-secondary);
+}
+
+.fc-table-root[data-variant='secondary'] .fc-table-cell[data-pinned] {
+	background: var(--surface);
+}
+
+@media (hover: hover) {
+	.fc-table-row:hover > .fc-table-cell[data-pinned],
+	.fc-table-root[data-variant='secondary'] .fc-table-row:hover > .fc-table-cell[data-pinned] {
+		background: color-mix(in oklab, var(--foreground) 4%, var(--surface));
+	}
+}
+
+.fc-table-header-cell[data-pinned='left'][data-pinned-edge],
+.fc-table-cell[data-pinned='left'][data-pinned-edge] {
+	border-inline-end: 1px solid var(--separator);
+	box-shadow: 6px 0 8px -6px color-mix(in oklab, var(--foreground) 18%, transparent);
+	clip-path: inset(0 -12px 0 0);
+}
+
+.fc-table-header-cell[data-pinned='right'][data-pinned-edge],
+.fc-table-cell[data-pinned='right'][data-pinned-edge] {
+	border-inline-start: 1px solid var(--separator);
+	box-shadow: -6px 0 8px -6px color-mix(in oklab, var(--foreground) 18%, transparent);
+	clip-path: inset(0 0 0 -12px);
+}
