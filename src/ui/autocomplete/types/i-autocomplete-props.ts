@@ -28,6 +28,9 @@ export interface IAutocompleteProps<T extends string | number = string> {
 	label?: string
 	minDropdownWidth?: number
 	isLoading?: boolean
+	onLoadMore?: () => void | Promise<void>
+	hasLoadMore?: boolean
+	isLoadingMore?: boolean
 	loadingLabel?: string
 	noResultsLabel?: string
 	filterOptions?: (

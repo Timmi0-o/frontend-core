@@ -9,6 +9,7 @@ import { AdaptiveDialog } from '@/ui/adaptive-dialog/adaptive-dialog'
 import { Spinner } from '@/ui/spinner/spinner'
 
 import { AutoComplete } from '../autocomplete/autocomplete'
+import { AutocompleteLoadMoreSentinel } from '../autocomplete/components/autocomplete-load-more-sentinel/autocomplete-load-more-sentinel'
 import { AutocompleteOption } from '../autocomplete/components/autocomplete-option/autocomplete-option'
 import { AutocompleteContext } from '../autocomplete/context/autocomplete-context'
 import { useAutocomplete } from '../autocomplete/hooks/use-autocomplete'
@@ -35,6 +36,9 @@ const AdaptiveAutocompleteSheet = <T extends string | number = string>(
 		error,
 		label,
 		isLoading = false,
+		onLoadMore,
+		hasLoadMore = false,
+		isLoadingMore = false,
 		loadingLabel = 'Загрузка...',
 		noResultsLabel = 'Ничего не найдено',
 		value,
@@ -42,6 +46,7 @@ const AdaptiveAutocompleteSheet = <T extends string | number = string>(
 
 	const [isSheetOpen, setIsSheetOpen] = useState(false)
 	const searchRef = useRef<HTMLInputElement>(null)
+	const listRef = useRef<HTMLDivElement | null>(null)
 
 	const {
 		isOpen,
@@ -70,6 +75,9 @@ const AdaptiveAutocompleteSheet = <T extends string | number = string>(
 			isOpen,
 			isDisabled,
 			isLoading,
+			onLoadMore,
+			hasLoadMore,
+			isLoadingMore,
 			selectedValue: value,
 			placeholder,
 			loadingLabel,
@@ -91,6 +99,9 @@ const AdaptiveAutocompleteSheet = <T extends string | number = string>(
 			isOpen,
 			isDisabled,
 			isLoading,
+			onLoadMore,
+			hasLoadMore,
+			isLoadingMore,
 			value,
 			placeholder,
 			loadingLabel,
@@ -194,6 +205,7 @@ const AdaptiveAutocompleteSheet = <T extends string | number = string>(
 								className={getSlotClassName('autocomplete-input', visualVariant)}
 							/>
 							<div
+								ref={listRef}
 								id={listboxId}
 								role="listbox"
 								data-slot="autocomplete-dropdown-list"
@@ -221,6 +233,7 @@ const AdaptiveAutocompleteSheet = <T extends string | number = string>(
 											/>
 										))
 									: null}
+								{!isLoading ? <AutocompleteLoadMoreSentinel listRef={listRef} /> : null}
 							</div>
 						</div>
 					</AdaptiveDialog.Content>

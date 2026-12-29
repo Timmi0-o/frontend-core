@@ -200,3 +200,17 @@
 	max-height: min(50dvh, 24rem);
 	overflow-y: auto;
 }
+
+.fc-autocomplete-load-more {
+	display: flex;
+	width: 100%;
+	align-items: center;
+	justify-content: center;
+	padding: calc(var(--spacing) * 2) 0;
+}
+
+.fc-autocomplete-load-more-sentinel {
+	height: 1px;
+	width: 100%;
+	flex-shrink: 0;
+}

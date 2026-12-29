@@ -15,6 +15,9 @@ export interface IAutocompleteContextValue {
 	isOpen: boolean
 	isDisabled: boolean
 	isLoading: boolean
+	onLoadMore?: () => void | Promise<void>
+	hasLoadMore: boolean
+	isLoadingMore: boolean
 	selectedValue: TAutocompleteValue | null | undefined
 	placeholder: string
 	loadingLabel: string

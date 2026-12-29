@@ -1,6 +1,6 @@
 'use client'
 
-import type { ReactNode } from 'react'
+import { useRef, type ReactNode } from 'react'
 
 import { cn } from '@/core/cn'
 import { getSlotClassName } from '@/core/slot-class-name'
@@ -11,6 +11,7 @@ import { Spinner } from '@/ui/spinner/spinner'
 import { AUTOCOMPLETE_DISPLAY_NAMES } from '../../constants/autocomplete.constants'
 import { useAutocompleteContext } from '../../context/autocomplete-context'
 import type { IAutocompleteDropdownProps } from '../../types/i-autocomplete-props'
+import { AutocompleteLoadMoreSentinel } from '../autocomplete-load-more-sentinel/autocomplete-load-more-sentinel'
 import { AutocompleteOption } from '../autocomplete-option/autocomplete-option'
 
 export const AutocompleteDropdown = ({
@@ -29,6 +30,7 @@ export const AutocompleteDropdown = ({
 		variant: contextVariant,
 	} = useAutocompleteContext()
 	const variant = resolveChildSlotVariant(variantProp, contextVariant, 'default')
+	const listRef = useRef<HTMLDivElement | null>(null)
 
 	return (
 		<Popover.Content
@@ -45,6 +47,7 @@ export const AutocompleteDropdown = ({
 				className={getSlotClassName('autocomplete-dropdown', variant)}
 			>
 				<div
+					ref={listRef}
 					data-slot="autocomplete-dropdown-list"
 					id={listboxId}
 					role="listbox"
@@ -79,6 +82,8 @@ export const AutocompleteDropdown = ({
 								/>
 							))
 						: null}
+
+					{!isLoading ? <AutocompleteLoadMoreSentinel listRef={listRef} /> : null}
 				</div>
 			</div>
 		</Popover.Content>
