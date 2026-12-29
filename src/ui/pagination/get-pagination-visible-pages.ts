@@ -6,8 +6,9 @@ export interface IGetPaginationVisiblePagesOptions {
 }
 
 /**
- * Возвращает номера страниц для пагинации с многоточиями: всегда первая и последняя,
- * текущая и `neighborRadius` соседей. Если страниц мало, возвращает их все без многоточий.
+ * Возвращает фиксированное число слотов пагинации: первая и последняя страницы,
+ * текущая страница с соседями и многоточия. У краёв окна отображаются подряд идущие страницы.
+ * Если страниц не больше числа слотов, возвращает их все без многоточий.
  */
 export const getPaginationVisiblePages = (
 	currentPage: number,
@@ -18,39 +19,34 @@ export const getPaginationVisiblePages = (
 		return []
 	}
 
-	const maxCompactLength = neighborRadius * 2 + 5
+	const slotCount = neighborRadius * 2 + 5
 
-	if (totalPages <= maxCompactLength) {
+	if (totalPages <= slotCount) {
 		return Array.from({ length: totalPages }, (_, index) => index + 1)
 	}
 
-	const pageSet = new Set<number>([1, totalPages])
+	const page = Math.min(Math.max(currentPage, 1), totalPages)
+	const startPage = page - neighborRadius
+	const endPage = page + neighborRadius
+	const edgeLength = slotCount - 2
 
-	for (
-		let pageNumber = currentPage - neighborRadius;
-		pageNumber <= currentPage + neighborRadius;
-		pageNumber++
-	) {
-		if (pageNumber >= 1 && pageNumber <= totalPages) {
-			pageSet.add(pageNumber)
-		}
+	if (startPage <= 3) {
+		return [...Array.from({ length: edgeLength }, (_, index) => index + 1), 'ellipsis', totalPages]
 	}
 
-	const sortedPages = Array.from(pageSet).sort((leftPage, rightPage) => leftPage - rightPage)
-	const slots: TPaginationPageSlot[] = []
-
-	for (let index = 0; index < sortedPages.length; index++) {
-		const pageNumber = sortedPages[index]
-		const previousPage = sortedPages[index - 1]
-
-		if (previousPage !== undefined && pageNumber - previousPage === 2) {
-			slots.push(previousPage + 1)
-		} else if (previousPage !== undefined && pageNumber - previousPage > 2) {
-			slots.push('ellipsis')
-		}
-
-		slots.push(pageNumber)
+	if (endPage >= totalPages - 2) {
+		return [
+			1,
+			'ellipsis',
+			...Array.from({ length: edgeLength }, (_, index) => totalPages - edgeLength + 1 + index),
+		]
 	}
 
-	return slots
+	return [
+		1,
+		'ellipsis',
+		...Array.from({ length: neighborRadius * 2 + 1 }, (_, index) => startPage + index),
+		'ellipsis',
+		totalPages,
+	]
 }
